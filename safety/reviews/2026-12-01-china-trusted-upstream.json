@@ -1,0 +1,45 @@
+{
+  "list": "China",
+  "reviewed_at": "2026-12-01T00:29:22+00:00",
+  "baseline_commit": "756be07eb7144a5c6ca18af39ff10f6607c80514",
+  "decision": "trusted_upstream",
+  "authorization": "The user asked to replace China.list with the Rabbit-Spec China.list, accepted that its domain rules are not reviewed one by one, and chose to drop the reviewed IP-CIDR and USER-AGENT rules because their Surge configuration follows China with GEOIP,CN,DIRECT.",
+  "source": {
+    "url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/China.list",
+    "repository_commit": "c8e902721a831efae20c97da6f029fafd53b80cc",
+    "sha256": "2d185c867a0109fe94f503383a318ebc9a7baf4bf0fb114d2e209d6e20dbf09d",
+    "composition": "Loyalsoldier surge-rules release/ruleset/direct.txt plus the maintainer's Rules/Manual/China.txt additions, generated daily by Rabbit-Spec/Surge .github/workflows/auto-rules.yml"
+  },
+  "guards": {
+    "types": [
+      "DOMAIN",
+      "DOMAIN-SUFFIX",
+      "DOMAIN-KEYWORD"
+    ],
+    "min_rules": 80000,
+    "max_rules": 200000,
+    "max_drop_fraction": 0.1,
+    "never_direct_hosts": 43,
+    "also_applied": [
+      "safety/excluded.list",
+      "safety/quarantine/China.list",
+      "sources.json min_rules and must_contain",
+      "sync.check 50% drop floor"
+    ]
+  },
+  "previous": {
+    "allowlist": "safety/approved/China.list (kept pinned for rollback)",
+    "published_rules": 10311,
+    "dropped_rule_types": {
+      "IP-CIDR": 3849,
+      "IP-CIDR6": 4,
+      "USER-AGENT": 30
+    }
+  },
+  "notes": [
+    "The source maintainer marks the repository as a personal backup (\"请不要fork，自行同步\").",
+    "Its manual additions route some services DIRECT, for example 1password.com, asus.com, avermedia.com, immersivetranslate.com, petkit.com.",
+    "Rules overlap with proxy lists for China CDNs (for example Apple a1.mzstatic.com, Google 2mdn-cn.net); keep China after the service rule sets in the client configuration.",
+    "None of the never-direct hosts matched the source at review time."
+  ]
+}

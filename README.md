@@ -24,7 +24,13 @@ PR 会自动运行离线单元测试（`.github/workflows/test.yml`），不下�
 
 - `rules/<名称>.list`：通过本地审核白名单过滤后的规则，注释里的类型计数会重新生成。
 - [GlobalAI.list](https://raw.githubusercontent.com/Soulleslie/surge-rules/refs/heads/main/rules/GlobalAI.list) 用于 GlobalAI 分流，Clash 使用同名的域名、IP 和经典规则文件。Gemini 跳转的 `URL-REGEX` 仅在 Surge 产物中保留。
-- `rules/China.list`：China 规则。当前批准的 IP 规则带 `no-resolve`，不含 `GEOIP`；`no_geoip` 配置已移除，匹配类型和参数的变化由固定白名单阻止。可同时用于分流和 DNS 映射：
+- `rules/China.list`：China 规则。自 2026-12-01 起，按用户的决定改用 [Rabbit-Spec/Surge 的 China.list](https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/China.list)，即 Loyalsoldier `direct.txt` 加上其维护者手动补充的规则，约 11 万条域名规则。**这个列表不再逐条审核**（`safety/policy.json` 中 China 的 `trusted_upstream`），改为结构检查：
+  - 只接受 DOMAIN、DOMAIN-SUFFIX、DOMAIN-KEYWORD，出现其他类型即拦截；
+  - 条数须在 8 万到 20 万之间，单次减少不得超过 10%，并且必须包含 `qq.com`、`jd.com`、`baidu.com`；
+  - `safety/never-direct.list` 中的主机（OpenAI、Google、Telegram、GitHub 等）一旦会被这份直连列表匹配，即拦截；
+  - 全局排除和 China 隔离条目照常移除，但已为 China 单独批准的规则保留。
+
+  旧的 IP 和 USER-AGENT 规则已移除，国内 IP 由配置中随后的 `GEOIP,CN,DIRECT` 处理，Clash 也不再提供 `China-IP.mrs`。上游托管在 GitHub 上，GitHub Actions 能直接下载，因此 China 每天自动更新。部分国内 CDN 规则（如 Apple、Google、Microsoft 的国内节点）会与服务分组重叠，请把 China 放在各服务规则集之后。旧白名单 `safety/approved/China.list` 保留，删除 `trusted_upstream` 即可回到逐条审核。用法：
 
 ```
 [Rule]
@@ -34,6 +40,8 @@ GEOIP,CN,DIRECT
 [Host]
 RULE-SET:https://raw.githubusercontent.com/Soulleslie/surge-rules/refs/heads/main/rules/China.list = server:system
 ```
+
+列表约 3 MB、11 万条，用于 `[Host]` DNS 映射时负担比原来大得多；如设备性能有限，可只在 `[Rule]` 中使用。
 
 同步前可以先只读预检：按正式同步的同一流程下载、校验和清理每个列表，再与已发布的 Surge 规则比对。它列出新增、删除、待审核的条目和过期提示，不修改仓库，也不需要 mihomo；有列表会被拦截时退出码为 1。
 

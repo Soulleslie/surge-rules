@@ -6,6 +6,7 @@ import json
 import re
 from collections import Counter
 from pathlib import Path
+from urllib.parse import urlsplit
 
 TYPES = {'DOMAIN', 'DOMAIN-SUFFIX', 'DOMAIN-KEYWORD', 'IP-CIDR', 'IP-CIDR6',
          'IP-ASN', 'PROCESS-NAME', 'USER-AGENT', 'URL-REGEX'}
@@ -80,6 +81,92 @@ class Policy:
                 if len(rules) != excluded['count']:
                     raise UnsafeRules(f'{name}: 隔离条数与记录不符')
                 self.list_excluded[name] = rules
+        self.trusted = {}
+        for name, item in self.config['lists'].items():
+            if 'trusted_upstream' in item:
+                self.trusted[name] = self._trusted_config(name, item['trusted_upstream'])
+
+    TRUSTED_TYPES = frozenset({'DOMAIN', 'DOMAIN-SUFFIX', 'DOMAIN-KEYWORD'})
+
+    def _trusted_config(self, name, cfg):
+        """A list whose domain rules come unreviewed from one pinned upstream URL.
+
+        The decision lives here, under the checksum-pinned safety/ data, so CI can
+        never enable or widen it. Only domain rule types are accepted.
+        """
+        url = cfg.get('url')
+        parts = urlsplit(url) if isinstance(url, str) else None
+        if (parts is None or parts.scheme != 'https' or parts.hostname != 'raw.githubusercontent.com'
+                or parts.port is not None or parts.username or parts.password or parts.query or parts.fragment
+                or not parts.path.endswith('.list')):
+            raise UnsafeRules(f'{name}: trusted_upstream 地址必须是固定的 raw.githubusercontent.com .list 文件')
+        types = cfg.get('types')
+        if not isinstance(types, list) or not types or not set(types) <= self.TRUSTED_TYPES:
+            raise UnsafeRules(f'{name}: trusted_upstream 只允许域名类规则')
+        low, high, drop = cfg.get('min_rules'), cfg.get('max_rules'), cfg.get('max_drop_fraction')
+        if (type(low) is not int or type(high) is not int or not 1000 <= low < high
+                or not isinstance(drop, (int, float)) or not 0 < drop <= 0.1):
+            raise UnsafeRules(f'{name}: trusted_upstream 的条数范围或最大降幅设置不合法')
+        hosts = [h.strip().lower() for h in self.read_verified(cfg['never_direct']).splitlines()
+                 if h.strip() and not h.startswith('#')]
+        if (len(hosts) != cfg['never_direct']['count'] or len(set(hosts)) != len(hosts)
+                or not all(re.fullmatch(r'[a-z0-9.-]+', h) for h in hosts)):
+            raise UnsafeRules(f'{name}: never_direct 列表条数或格式与记录不符')
+        return {'url': url, 'types': frozenset(types), 'min_rules': low, 'max_rules': high,
+                'max_drop_fraction': float(drop), 'never_direct': tuple(hosts)}
+
+    @staticmethod
+    def _matches(rule, host):
+        kind, value = rule.split(',', 2)[:2]
+        if kind == 'DOMAIN':
+            return host == value
+        if kind == 'DOMAIN-SUFFIX':
+            return host == value or host.endswith('.' + value)
+        return value in host  # DOMAIN-KEYWORD
+
+    def clean_trusted(self, name: str, text: str, *, previous=None) -> tuple[str, dict]:
+        """Publish an unreviewed upstream domain list behind fixed structural guards.
+
+        Any guard failure keeps the previous output. `previous` is the rule count
+        currently published, used for the per-run drop limit.
+        """
+        cfg = self.trusted.get(name)
+        if cfg is None:
+            raise UnsafeRules(f'{name}: 没有 trusted_upstream 配置')
+        lines = parse(text)
+        disallowed = [line for line in lines if line.split(',', 1)[0] not in cfg['types']]
+        if disallowed:
+            raise UnsafeRules(f'上游出现 {len(disallowed)} 条不允许的规则类型，保留旧版', unknown=disallowed)
+        # As in clean(): a per-list approval overrides the global exclusion list.
+        excluded = (self.excluded | self.list_excluded.get(name, set())) - self.approved.get(name, set())
+        quarantined = sorted(set(lines) & excluded)
+        kept = [line for line in lines if line not in excluded]
+        direct_hits = sorted({line for line in kept for host in cfg['never_direct'] if self._matches(line, host)})
+        if direct_hits:
+            raise UnsafeRules(f'{len(direct_hits)} 条规则会让禁止直连的域名直连，保留旧版',
+                              unknown=direct_hits, quarantined=quarantined)
+        if not cfg['min_rules'] <= len(kept) <= cfg['max_rules']:
+            raise UnsafeRules(f'清理后 {len(kept)} 条，超出 {cfg["min_rules"]}–{cfg["max_rules"]} 的允许范围',
+                              quarantined=quarantined)
+        if previous and len(kept) < previous * (1 - cfg['max_drop_fraction']):
+            raise UnsafeRules(f'条数从 {previous} 降到 {len(kept)}，超过 {cfg["max_drop_fraction"]:.0%} 的单次降幅',
+                              quarantined=quarantined)
+        updated = 'unknown'
+        for line in text.splitlines():
+            match = re.fullmatch(r'# UPDATED: (\d{4})[-.](\d\d)[-.](\d\d) (\d\d:\d\d:\d\d)', line.strip())
+            if match:
+                updated = f'{match[1]}-{match[2]}-{match[3]} {match[4]}'
+                break
+        counts = Counter(line.split(',', 1)[0] for line in kept)
+        header = [f'# NAME: {name}', '# AUTHOR: trusted upstream (structure-checked, not per-rule reviewed)',
+                  f'# REPO: {cfg["url"]}', f'# UPDATED: {updated}',
+                  '# SAFETY: domain types only; count bounds; never-direct guard; known exclusions removed']
+        header += [f'# {kind}: {count}' for kind, count in sorted(counts.items())]
+        return '\n'.join(header + [''] + kept) + '\n', {
+            'upstream_rules': len(lines), 'accepted_rules': len(kept),
+            'filtered_rules': len(lines) - len(kept), 'updated': updated,
+            'quarantined_rules': quarantined, 'excluded_by_config': [], 'trusted_upstream': True,
+        }
 
     def read_verified(self, item):
         path = Path(item['path'])
