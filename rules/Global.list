@@ -4,7 +4,7 @@
 # SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
 # DOMAIN: 3563
 # DOMAIN-KEYWORD: 53
-# DOMAIN-SUFFIX: 28879
+# DOMAIN-SUFFIX: 28878
 # IP-CIDR: 65
 # IP-CIDR6: 3
 # PROCESS-NAME: 8
@@ -17955,7 +17955,6 @@ DOMAIN-SUFFIX,jokerlu.asia
 DOMAIN-SUFFIX,jokerlu.world
 DOMAIN-SUFFIX,jokerlu1.cc
 DOMAIN-SUFFIX,jokerlu1.info
-DOMAIN-SUFFIX,joox.com
 DOMAIN-SUFFIX,jornaldacidadeonline.com.br
 DOMAIN-SUFFIX,jorropo.net
 DOMAIN-SUFFIX,jos.com

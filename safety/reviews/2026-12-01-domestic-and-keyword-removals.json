@@ -1,0 +1,72 @@
+{
+  "reviewed_at": "2026-12-01",
+  "baseline_commit": "6f72aff",
+  "summary": "用户要求：从 GlobalMedia（及 Global）移除 4 个国内服务域名，从 Microsoft 移除 5 个过宽的关键词；全部移出白名单并隔离，以后重建也不会再发布。",
+  "authorization": "user request in session on 2026-12-01",
+  "notes": [
+    "snssdk.com（抖音、头条接口）在 GlobalMedia 中走代理，用户反馈上月约 563 次请求。",
+    "这些规则移出白名单后，2026-12-01 审核记录中对 Microsoft 关键词的批准不再生效（保护只对仍在白名单中的规则有效）。"
+  ],
+  "decisions": [
+    {
+      "list": "GlobalMedia",
+      "rule": "DOMAIN-SUFFIX,iq.com",
+      "decision": "quarantined",
+      "reason": "国内服务域名，China 列表已收录；放在 GlobalMedia 会让它走代理"
+    },
+    {
+      "list": "GlobalMedia",
+      "rule": "DOMAIN-SUFFIX,joox.com",
+      "decision": "quarantined",
+      "reason": "国内服务域名，China 列表已收录；放在 GlobalMedia 会让它走代理"
+    },
+    {
+      "list": "GlobalMedia",
+      "rule": "DOMAIN-SUFFIX,snssdk.com",
+      "decision": "quarantined",
+      "reason": "国内服务域名，China 列表已收录；放在 GlobalMedia 会让它走代理"
+    },
+    {
+      "list": "GlobalMedia",
+      "rule": "DOMAIN-SUFFIX,wetv.vip",
+      "decision": "quarantined",
+      "reason": "国内服务域名，China 列表已收录；放在 GlobalMedia 会让它走代理"
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,joox.com",
+      "decision": "quarantined",
+      "reason": "国内服务域名，China 列表已收录；与 GlobalMedia 一并移除，否则仍走代理"
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,bing",
+      "decision": "quarantined",
+      "reason": "关键词范围过宽，会误匹配无关网站"
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,here",
+      "decision": "quarantined",
+      "reason": "关键词范围过宽，会误匹配无关网站"
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,msn",
+      "decision": "quarantined",
+      "reason": "关键词范围过宽，会误匹配无关网站"
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,office",
+      "decision": "quarantined",
+      "reason": "关键词范围过宽，会误匹配无关网站"
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,windows",
+      "decision": "quarantined",
+      "reason": "关键词范围过宽，会误匹配无关网站"
+    }
+  ]
+}
