@@ -1,4 +1,4 @@
-"""Rebuild lists from their original sources instead of MagicRule.
+"""Rebuild lists from their original sources (the providers MagicRule used to aggregate).
 
 `safety/providers.json` (pinned by checksum in `safety/policy.json`) names each
 list's sources. This module only downloads, parses and filters them into a
@@ -104,6 +104,7 @@ class RebuildContext:
         self._built = {}
         self._reject = None
         self._published_index = None
+        self._parent_index = None
 
     def text(self, url):
         if url not in self._files:
@@ -237,6 +238,20 @@ class RebuildContext:
         cfg = self.providers['lists'][name]
         return {'skip_new_covered': cfg.get('skip_new_covered') is True,
                 'skip_new_rejected': cfg.get('skip_new_rejected') is True}
+
+    def covered_lists(self, rule):
+        """Published lists with a DOMAIN/DOMAIN-SUFFIX rule under this new suffix (it would take their hosts)."""
+        kind, value = rule.split(',')[:2]
+        if kind != 'DOMAIN-SUFFIX':
+            return set()
+        if self._parent_index is None:
+            parents = {}
+            for (_, host), lists in self.published_index().items():
+                labels = host.split('.')
+                for i in range(len(labels)):
+                    parents.setdefault('.'.join(labels[i:]), set()).update(lists)
+            self._parent_index = parents
+        return set(self._parent_index.get(value, set()))
 
     def config_exclusions(self, name):
         """Rules removed on purpose by providers.json: other rebuilt lists and lists that cover them."""
