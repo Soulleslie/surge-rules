@@ -40,12 +40,7 @@ def fetch_trusted(url):
     if (p.scheme != 'https' or p.hostname != 'raw.githubusercontent.com' or p.port is not None
             or p.username or p.password or p.query or p.fragment):
         raise UnsafeRules('拒绝非预期的 trusted_upstream 地址')
-    req = urllib.request.Request(url, headers={'User-Agent': 'surge-rules-updater', 'Cache-Control': 'no-cache'})
-    with urllib.request.build_opener(NoRedirect()).open(req, timeout=60) as resp:
-        data = resp.read(16 * 1024 * 1024 + 1)
-    if len(data) > 16 * 1024 * 1024:
-        raise UnsafeRules('下载超过 16 MiB 上限')
-    return data
+    return rebuild.download(url, NoRedirect(), label='下载')
 
 
 def clash_enabled(entry):
@@ -188,13 +183,21 @@ def prepare(entry, policy, names, *, root=ROOT, trusted_fetcher=None, rebuild_ct
     return prepare_rebuilt(entry, policy, names, rebuild_ctx, root)
 
 
+GONE = {404, 410}
+
+
 def upstream_unavailable(exc) -> bool:
     """True when the download itself failed: HTTP errors, refused or lost connections, timeouts.
 
     These keep the old output like any failure, but are reported as warnings so the
-    daily run is not red because a source was briefly unreachable. TLS verification
-    failures are not counted: they may mean the connection was tampered with.
+    daily run is not red because a source was briefly unreachable (rebuild.download
+    has already retried the transient ones). Not counted, so the run turns red:
+    TLS verification failures, which may mean the connection was tampered with, and
+    404/410, which mean a pinned source file was removed or moved and
+    safety/providers.json (or the trusted URL) needs a person.
     """
+    if isinstance(exc, urllib.error.HTTPError) and exc.code in GONE:
+        return False
     if isinstance(exc, urllib.error.URLError) and isinstance(getattr(exc, 'reason', None), ssl.SSLError):
         return False
     if isinstance(exc, ssl.SSLError):

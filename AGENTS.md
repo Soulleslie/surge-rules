@@ -44,7 +44,8 @@ A failure in one list keeps all of its old outputs, and the other lists still up
 
 `scripts/rebuild.py` downloads and parses sources:
 
-- `fetch_source` accepts only raw.githubusercontent.com and refuses redirects.
+- `fetch_source` accepts only raw.githubusercontent.com and refuses redirects. `download` (also used by `update.fetch_trusted`) retries transient failures (429, 5xx, timeouts, dropped connections; never TLS or other 4xx) after 5 s and 20 s, or the server's `Retry-After` capped at 60 s. `rebuild.sleep` is patched in tests.
+- `RebuildContext.text` caches downloads and failures for the run, so a shared file that failed is not requested again.
 - `RebuildContext.build` parses Surge/classical, Clash payload, Quantumult X and Sukka domainset files and v2fly data. For v2fly it follows `include:`, ignores `@attr` and skips `regexp:`. It also drops `*.skk.moe` and lower-cases keywords.
 - `covering_lists` gives the published lists that already match a rule's host. `covered_lists` gives the published lists that a new suffix would take hosts from.
 - `config_exclusions` applies `exclude_rebuilt` and `exclude_covered_by`.
@@ -103,5 +104,6 @@ A new list needs a `sources.json` entry, an allowlist, a `policy.json` entry, a 
 ## Current operational constraints (as of 2026-12-01)
 
 - **Schedule.** `sync.yml` runs daily at 16:00 UTC (midnight China time), and on merges that touch `scripts/`, `safety/`, `tests/`, `custom/` or `sources.json`. A PR with only `rules/` and `clash/` changes does not trigger it.
-- **Failure classes.** `update.upstream_unavailable()` treats HTTP errors, refused or lost connections and timeouts as `unavailable`: old output kept, a `::warning::` and a job-summary line, exit code unaffected. Everything else (held rules, guard or checksum failures, conversion errors, TLS verification failures) exits 1 and turns the run red. `preview.py` exits 1 for both.
+- **Failure classes.** After the retries, `update.upstream_unavailable()` treats HTTP errors, refused or lost connections and timeouts as `unavailable`: old output kept, a `::warning::` and a job-summary line, exit code unaffected. HTTP 404/410 (a pinned source file was removed or moved) and TLS verification failures are not `unavailable`. They, and everything else (held rules, guard or checksum failures, conversion errors), exit 1 and turn the run red. `preview.py` exits 1 for both.
+- **Dependabot.** `.github/dependabot.yml` opens weekly PRs for the GitHub Actions used in the workflows. Those PRs touch only `.github/`, run the tests and don't trigger `sync.yml`; merge only when the user asks.
 - **Don't route around blocking.** No other User-Agents, no proxies, no hosts other than the pinned raw.githubusercontent.com URLs.
