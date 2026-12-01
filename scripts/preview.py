@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""只读预检：按正式同步的同一流程下载、校验和清理每个列表，与已发布的 Surge 规则比对。
+"""只读预检：按正式同步的同一流程下载、重建和检查每个列表，与已发布的 Surge 规则比对。
 
-不修改仓库中的任何文件（只在指定 --json 时写出报告），也不需要 mihomo。用于在同步前查看待审核的新增条目、上游删除和过期提示。
+不修改仓库中的任何文件（只在指定 --json 时写出报告），也不需要 mihomo。用于在同步前查看待审核的新增条目和来源中的删除。
 
 用法：python3 -B scripts/preview.py [--json 报告路径]
 退出码：0 表示全部列表可以同步；1 表示有列表被拦截（例如出现未审核的新增）或无法下载。
@@ -12,27 +12,24 @@ import json
 import sys
 from pathlib import Path
 
-import rebuild
 import update
 from safety import Policy, parse
 
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def preview(config, *, root=ROOT, fetcher=update.fetch, trusted_fetcher=None, source_fetcher=None):
-    trusted_fetcher = trusted_fetcher or (update.fetch_trusted if fetcher is update.fetch else fetcher)
-    source_fetcher = source_fetcher or (rebuild.fetch_source if fetcher is update.fetch else fetcher)
+def preview(config, *, root=ROOT, fetcher=None, trusted_fetcher=None):
+    source_fetcher, trusted_fetcher = update.fetchers(fetcher, trusted_fetcher)
     policy = Policy(root)
     entries, names = update.validated_entries(config, policy, root)
     rebuild_ctx = update.rebuild_context(policy, entries, source_fetcher, root)
-    index, available = update.load_index(config, entries, fetcher, frozenset(policy.trusted))
-    report = {'index_available': available, 'lists': {}}
+    report = {'lists': {}}
     for entry in entries:
         name = entry['name']
         published = set(parse((root / entry['output']).read_text(encoding='utf-8')))
         item = {}
         try:
-            clean, detail = update.prepare(entry, index, fetcher, policy, names, root=root,
+            clean, detail = update.prepare(entry, policy, names, root=root,
                                            trusted_fetcher=trusted_fetcher, rebuild_ctx=rebuild_ctx)
             item.update(detail)
             fresh = set(parse(clean))
@@ -63,10 +60,6 @@ def show(report):
             print(f'    新增    {rule}')
         for rule in item.get('removed', []):
             print(f'    删除    {rule}')
-        if item.get('stale_hint'):
-            print(f'    提示    {item["stale_hint"]}')
-    if not report['index_available']:
-        print('注意：上游索引不可用，未检查固定产物是否过期。')
 
 
 def main():

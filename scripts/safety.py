@@ -1,4 +1,9 @@
-"""Fail-closed, per-list reviewed rules. Network input cannot grant approval."""
+"""Fail-closed rule policy.
+
+Pinned per-list allowlists and exclusions, the source-rebuild decision (clean_rebuilt)
+and the structural guards of the trusted China upstream (clean_trusted). Network input
+can only publish what these fixed rules allow; it can never change safety/.
+"""
 
 import hashlib
 import ipaddress
@@ -194,13 +199,14 @@ class Policy:
         return kind == 'DOMAIN' or (kind == 'DOMAIN-SUFFIX' and '.' in value)
 
     def clean_rebuilt(self, name, candidate, *, published, excluded_by_config=frozenset(),
-                      reject_match, covering_lists, overlap_ignored=frozenset(),
+                      reject_match, covering_lists, covered_lists=lambda rule: set(), overlap_ignored=frozenset(),
                       skip_new_covered=False, skip_new_rejected=False):
         """Publish a list rebuilt from its pinned original sources (safety/providers.json).
 
         - Rules in the reviewed allowlist, or already published in this list, pass.
         - A new DOMAIN or multi-label DOMAIN-SUFFIX passes when no Sukka reject list
-          matches it and no other published list (except `overlap_ignored`) covers it.
+          matches it, no other published list (except `overlap_ignored`) covers it, and
+          (for a suffix) it would not take hosts another list already lists.
         - Any other new rule blocks the list for review, like clean().
         - Known exclusions are quarantined; rules missing from the sources are dropped,
           except rules approved for this list by name in a pinned review file.
@@ -222,13 +228,17 @@ class Policy:
         skipped = {}
         auto = set()
         for rule in rules - approved - published:
-            others = covering_lists(rule) - {name} - set(overlap_ignored) if self.auto_approvable(rule) else set()
             if not self.auto_approvable(rule):
                 held[rule] = '类型需人工审核'
-            elif reject_match(rule):
+                continue
+            ignored = {name} | set(overlap_ignored)
+            covering, covered = covering_lists(rule) - ignored, covered_lists(rule) - ignored
+            if reject_match(rule):
                 (skipped if skip_new_rejected else held)[rule] = '命中 Sukka 拒绝列表'
-            elif others:
-                (skipped if skip_new_covered else held)[rule] = '已被其他列表覆盖：' + '、'.join(sorted(others))
+            elif covering:
+                (skipped if skip_new_covered else held)[rule] = '已被其他列表覆盖：' + '、'.join(sorted(covering))
+            elif covered:
+                (skipped if skip_new_covered else held)[rule] = '会覆盖其他列表的规则：' + '、'.join(sorted(covered))
             else:
                 auto.add(rule)
         rules -= set(skipped)
@@ -270,40 +280,3 @@ class Policy:
         if hashlib.sha256(data).hexdigest() != item['sha256']:
             raise UnsafeRules(f'审核文件校验和不符: {path}')
         return data.decode('utf-8')
-
-    def clean(self, name: str, text: str, *, excluded_by_config=frozenset()) -> tuple[str, dict]:
-        """`excluded_by_config` are rules removed on purpose (sources.json exclude_lists).
-
-        They can only shrink the output, and they do not count as missing for the
-        retention floor.
-        """
-        if name not in self.approved:
-            raise UnsafeRules(f'{name}: 缺少独立审核白名单')
-        parsed = parse(text)
-        lines = [line for line in parsed if line not in excluded_by_config]
-        excluded_here = sorted(set(parsed) - set(lines))
-        approved = self.approved[name] - set(excluded_by_config)
-        unapproved = set(lines) - approved
-        excluded = self.excluded | self.list_excluded.get(name, set())
-        unknown = unapproved - excluded
-        quarantined = sorted(unapproved & excluded)
-        # Never silently bless an unknown rule, even a single rule or a small growth.
-        if unknown:
-            raise UnsafeRules(f'{len(unknown)} 条未经审核的新规则，保留旧版', unknown=unknown, quarantined=quarantined)
-        kept = [line for line in lines if line in approved]
-        if len(kept) < len(approved) * self.config['minimum_retained_fraction']:
-            raise UnsafeRules(f'清理后只剩 {len(kept)}/{len(approved)} 条，疑似不完整', quarantined=quarantined)
-        if not kept:
-            raise UnsafeRules('清理后规则为空')
-        counts = Counter(line.split(',', 1)[0] for line in kept)
-        updated = next((line.removeprefix('# UPDATED: ') for line in text.splitlines()
-                        if re.fullmatch(r'# UPDATED: \d{4}-\d\d-\d\d \d\d:\d\d:\d\d', line)), 'unknown')
-        header = [f'# NAME: {name}', '# AUTHOR: MagicRule (review-filtered)',
-                  '# REPO: https://magicrule.pages.dev', f'# UPDATED: {updated}',
-                  '# SAFETY: exact per-list reviewed allowlist; unknown additions require review']
-        header += [f'# {kind}: {count}' for kind, count in sorted(counts.items())]
-        return '\n'.join(header + [''] + kept) + '\n', {
-            'upstream_rules': len(lines), 'accepted_rules': len(kept),
-            'filtered_rules': len(lines) - len(kept), 'updated': updated,
-            'quarantined_rules': quarantined, 'excluded_by_config': excluded_here,
-        }
