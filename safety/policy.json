@@ -192,12 +192,12 @@
     },
     "Global": {
       "path": "safety/approved/Global.list",
-      "sha256": "f37832e2e27cee14d23edf589d8d176224efe7a83b3dd273b55c4e03d06a3f41",
-      "count": 24533,
+      "sha256": "22aa84de987f65433dc6571d1ffc0a700a340a81500b53dc15dcc3a96e7a549e",
+      "count": 24612,
       "excluded": {
         "path": "safety/quarantine/Global.list",
-        "sha256": "e6e8665baea6ac1566ddcdd4c3ecb15c9d543fc5effd5c054909b06d38d0226e",
-        "count": 41
+        "sha256": "0fadc165cb22f8f2ae03bfe7099fc703cd52b211f9374c93f128524a392ba554",
+        "count": 60
       }
     },
     "GlobalAI": {
@@ -228,8 +228,8 @@
   },
   "providers": {
     "path": "safety/providers.json",
-    "sha256": "b3eee6739c3d6bf5e4e1033685c96cd8e782cbbd30729d92605f785b7d18c803",
-    "count": 29
+    "sha256": "26762fa7da6662cfca989a61ada1ce614b4b564a1f9369a741a080216370800e",
+    "count": 30
   },
   "reviews": [
     {
@@ -358,6 +358,12 @@
       "sha256": "f218deb5d3c345b152dc17e9c232857fceb59ecc85a650897bb854e8d474cedb",
       "approved": 131,
       "quarantined": 14
+    },
+    {
+      "path": "safety/reviews/2026-12-01-global-rebuild-review.json",
+      "sha256": "35132db39514c8980b5b8eea0fb5042d66479a4958eba2d16349e858ab1e9e80",
+      "approved": 79,
+      "quarantined": 19
     }
   ]
 }

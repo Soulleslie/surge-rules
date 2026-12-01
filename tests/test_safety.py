@@ -883,6 +883,38 @@ class RebuildTests(RepositoryCase):
         self.assertEqual((code, report['lists']['One']['status']), (0, 'unavailable'))
         self.assertEqual((self.root / 'rules/One.list').read_text(), 'DOMAIN,old.invalid\n')
 
+    def test_global_skip_options_leave_out_new_covered_and_rejected_rules(self):
+        approved = {'Global': 'DOMAIN-SUFFIX,old.invalid\n', 'Two': 'DOMAIN-SUFFIX,two.invalid\n'}
+        source = ('DOMAIN-SUFFIX,old.invalid\nDOMAIN,a.two.invalid\nDOMAIN,x.adserver.invalid\n'
+                  'DOMAIN,new.invalid\nDOMAIN-KEYWORD,held\n')
+        config, network = self.setup_rebuild(approved, {}, {'Global': source},
+                                             providers_extra={'Global': {'skip_new_covered': True, 'skip_new_rejected': True}})
+        code, report = self.execute(config, network)
+        # The keyword still needs a person; skipped rules never block or publish.
+        self.assertEqual(report['lists']['Global']['held_reasons'], {'DOMAIN-KEYWORD,held': '类型需人工审核'})
+        network[self.GH + 'Global.list'] = source.replace('DOMAIN-KEYWORD,held\n', '').encode()
+        code, report = self.execute(config, network)
+        self.assertEqual(code, 0, report)
+        self.assertEqual(self.published('Global'), {'DOMAIN-SUFFIX,old.invalid', 'DOMAIN,new.invalid'})
+        self.assertEqual(set(report['lists']['Global']['skipped_new_rules']),
+                         {'DOMAIN,a.two.invalid', 'DOMAIN,x.adserver.invalid'})
+
+    def test_skip_options_must_be_boolean(self):
+        config, network = self.setup_rebuild({'One': 'DOMAIN,old.invalid\n'}, {}, {'One': 'DOMAIN,old.invalid\n'},
+                                             providers_extra={'One': {'skip_new_covered': 'yes'}})
+        code, report = self.execute(config, network)
+        self.assertIn('skip_new_covered 必须是 true 或 false', report['fatal_error'])
+
+    def test_job_summary_lists_rules_waiting_for_review(self):
+        config, network = self.setup_rebuild({'One': 'DOMAIN,old.invalid\n'}, {},
+                                             {'One': 'DOMAIN,old.invalid\nDOMAIN-KEYWORD,new\n'})
+        summary = self.root / 'summary.md'
+        with patch.dict(os.environ, {'GITHUB_STEP_SUMMARY': str(summary)}):
+            self.execute(config, network)
+        text = summary.read_text()
+        self.assertIn('### One：', text)
+        self.assertIn('- `DOMAIN-KEYWORD,new`（类型需人工审核）', text)
+
     def test_preview_shows_held_rules_with_reasons(self):
         config, network = self.setup_rebuild({'One': 'DOMAIN,old.invalid\n'}, {},
                                              {'One': 'DOMAIN,old.invalid\nDOMAIN-KEYWORD,new\nDOMAIN,add.invalid\n'})
@@ -969,11 +1001,14 @@ class ReviewedRepositoryTests(unittest.TestCase):
                 for other in e.get('exclude_lists', []):
                     self.assertFalse(set(parse(text)) & policy.approved[other], other)
 
-    def test_pinned_providers_cover_every_list_except_china_and_global(self):
+    def test_pinned_providers_cover_every_list_except_china(self):
         root = Path(__file__).resolve().parents[1]
         policy = Policy(root)
         providers = rebuild.load_providers(policy)
-        self.assertEqual(set(providers['lists']), set(policy.approved) - set(policy.trusted) - {'Global'})
+        self.assertEqual(set(providers['lists']), set(policy.approved) - set(policy.trusted))
+        # The silent skips exist for the catch-all Global list only.
+        skipping = {n for n, c in providers['lists'].items() if c.get('skip_new_covered') or c.get('skip_new_rejected')}
+        self.assertEqual(skipping, {'Global'})
         config = json.loads((root / 'sources.json').read_text())
         entries, _ = update.validated_entries(config, policy, root)
         self.assertTrue(all(update.rebuild_enabled(e) <= (e['name'] in providers['lists']) for e in entries))
