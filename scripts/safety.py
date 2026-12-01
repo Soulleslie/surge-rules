@@ -81,6 +81,7 @@ class Policy:
                 if len(rules) != excluded['count']:
                     raise UnsafeRules(f'{name}: 隔离条数与记录不符')
                 self.list_excluded[name] = rules
+        self.protected = self._protected_rules()
         self.trusted = {}
         for name, item in self.config['lists'].items():
             if 'trusted_upstream' in item:
@@ -166,6 +167,88 @@ class Policy:
             'upstream_rules': len(lines), 'accepted_rules': len(kept),
             'filtered_rules': len(lines) - len(kept), 'updated': updated,
             'quarantined_rules': quarantined, 'excluded_by_config': [], 'trusted_upstream': True,
+        }
+
+    def _protected_rules(self):
+        """{list: rules} approved by name for that list in a pinned review file."""
+        protected = {}
+        for item in self.config.get('reviews', []):
+            record = json.loads(self.read_verified(item))
+            decisions = record.get('decisions')
+            if not isinstance(decisions, list):
+                continue
+            for decision in decisions:
+                if not isinstance(decision, dict) or not str(decision.get('decision', '')).endswith('approved'):
+                    continue
+                name, rule = decision.get('list') or record.get('list'), decision.get('rule')
+                if isinstance(name, str) and isinstance(rule, str):
+                    protected.setdefault(name, set()).update(parse(rule))
+        return protected
+
+    AUTO_TYPES = frozenset({'DOMAIN', 'DOMAIN-SUFFIX'})
+
+    @classmethod
+    def auto_approvable(cls, rule):
+        """Only exact hosts and multi-label suffixes; keywords, TLDs, IPs and the rest need a person."""
+        kind, value = rule.split(',', 2)[:2]
+        return kind == 'DOMAIN' or (kind == 'DOMAIN-SUFFIX' and '.' in value)
+
+    def clean_rebuilt(self, name, candidate, *, published, excluded_by_config=frozenset(),
+                      reject_match, covering_lists, overlap_ignored=frozenset()):
+        """Publish a list rebuilt from its pinned original sources (safety/providers.json).
+
+        - Rules in the reviewed allowlist, or already published in this list, pass.
+        - A new DOMAIN or multi-label DOMAIN-SUFFIX passes when no Sukka reject list
+          matches it and no other published list (except `overlap_ignored`) covers it.
+        - Any other new rule blocks the list for review, like clean().
+        - Known exclusions are quarantined; rules missing from the sources are dropped,
+          except rules approved for this list by name in a pinned review file.
+        - At least the retention fraction of the published list must stay.
+        """
+        if name not in self.approved:
+            raise UnsafeRules(f'{name}: 缺少独立审核白名单')
+        approved = self.approved[name]
+        excluded_by_config = set(excluded_by_config)
+        rules = set(candidate) - excluded_by_config
+        known_bad = (self.excluded | self.list_excluded.get(name, set())) - approved
+        quarantined = sorted(rules & known_bad)
+        rules -= known_bad
+        held = {}
+        auto = set()
+        for rule in rules - approved - published:
+            if not self.auto_approvable(rule):
+                held[rule] = '类型需人工审核'
+            elif reject_match(rule):
+                held[rule] = '命中 Sukka 拒绝列表'
+            elif covering_lists(rule) - {name} - set(overlap_ignored):
+                held[rule] = '已被其他列表覆盖：' + '、'.join(sorted(covering_lists(rule) - {name} - set(overlap_ignored)))
+            else:
+                auto.add(rule)
+        if held:
+            exc = UnsafeRules(f'{len(held)} 条原始来源新增需要人工审核，保留旧版', unknown=held, quarantined=quarantined)
+            exc.held_reasons = dict(sorted(held.items()))
+            raise exc
+        kept_protected = (published - rules - excluded_by_config) & self.protected.get(name, set()) & approved
+        final = rules | kept_protected
+        base = published - excluded_by_config
+        retained = len(base & final)
+        if retained < len(base) * self.config['minimum_retained_fraction']:
+            raise UnsafeRules(f'重建后只保留了 {retained}/{len(base)} 条已发布规则，疑似来源不完整',
+                              quarantined=quarantined)
+        if not final:
+            raise UnsafeRules('重建后规则为空')
+        kept = sorted(final)
+        counts = Counter(line.split(',', 1)[0] for line in kept)
+        header = [f'# NAME: {name}', '# AUTHOR: rebuilt from original sources (source-checked)',
+                  '# REPO: https://github.com/Soulleslie/surge-rules/blob/main/safety/providers.json',
+                  '# SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review']
+        header += [f'# {kind}: {count}' for kind, count in sorted(counts.items())]
+        return '\n'.join(header + [''] + kept) + '\n', {
+            'upstream_rules': len(candidate), 'accepted_rules': len(kept),
+            'filtered_rules': len(quarantined), 'quarantined_rules': quarantined,
+            'excluded_by_config': sorted(set(candidate) & excluded_by_config),
+            'auto_approved_rules': sorted(auto), 'protected_rules_kept': sorted(kept_protected),
+            'dropped_rules': sorted(base - final), 'rebuilt': True,
         }
 
     def read_verified(self, item):

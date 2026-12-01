@@ -4,6 +4,7 @@ import os
 import sys
 import tempfile
 import unittest
+import urllib.error
 from pathlib import Path
 from unittest.mock import patch
 
@@ -11,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import artifacts
 import clash
 import preview
+import rebuild
 import update
 from safety import Policy, UnsafeRules, parse
 
@@ -677,6 +679,218 @@ class PipelineTests(RepositoryCase):
         self.assertEqual(before, {str(p): p.read_bytes() for p in (self.root / 'safety').rglob('*') if p.is_file()})
 
 
+class RebuildTests(RepositoryCase):
+    GH = 'https://raw.githubusercontent.com/Example/Rules/master/'
+    V2 = 'https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/'
+    REJECT = [GH + 'domainset/reject.conf', GH + 'non_ip/reject.conf']
+
+    def setup_rebuild(self, approved, published, sources, *, providers_extra=None, reviews=None, entries=None):
+        """Lists in `sources` rebuild from one fake source file each; returns (config, network)."""
+        self.policy(approved)
+        lists = {name: {'sources': [self.GH + f'{name}.list']} for name in sources}
+        for name, extra in (providers_extra or {}).items():
+            lists[name].update(extra)
+        providers = {'version': 1, 'v2fly_base': self.V2, 'reject_sources': self.REJECT,
+                     'overlap_ignored_lists': [n for n in approved if n == 'Global'], 'lists': lists}
+        data = self.write('safety/providers.json', json.dumps(providers))
+        config = json.loads((self.root / 'safety/policy.json').read_text())
+        config['providers'] = {'path': 'safety/providers.json',
+                               'sha256': hashlib.sha256(data.read_bytes()).hexdigest(), 'count': len(lists)}
+        if reviews is not None:
+            review = self.write('safety/reviews/r.json', json.dumps(reviews))
+            config['reviews'] = [{'path': 'safety/reviews/r.json',
+                                  'sha256': hashlib.sha256(review.read_bytes()).hexdigest()}]
+        self.write('safety/policy.json', json.dumps(config))
+        network = {self.REJECT[0]: b'# reject\n.adserver.invalid\n',
+                   self.REJECT[1]: b'DOMAIN,tracker.invalid\n'}
+        rules = []
+        for name in approved:
+            self.write(f'rules/{name}.list', published.get(name, approved[name]))
+            entry = {'name': name, 'output': f'rules/{name}.list', 'artifact': 'rules'}
+            if name in sources:
+                entry['rebuild'] = True
+                network[self.GH + f'{name}.list'] = sources[name].encode()
+            else:
+                entry['artifact_url'] = PipelineTests.FIXED.format(name)
+                network[entry['artifact_url']] = (PipelineTests.HEADER.replace('# NAME: One', f'# NAME: {name}') + approved[name]).encode()
+            entry.update((entries or {}).get(name, {}))
+            rules.append(entry)
+        return {'index': 'https://magicrule.pages.dev/data/index.json', 'rules': rules}, network
+
+    def execute(self, config, network):
+        def convert(mihomo, behavior, lines, out):
+            out.write_bytes((behavior + '\n' + '\n'.join(lines)).encode())
+        with patch.object(clash, 'convert', side_effect=convert):
+            code = update.run(config, 'fake', self.root / 'report.json', root=self.root, fetcher=network.__getitem__)
+        return code, json.loads((self.root / 'report.json').read_text())
+
+    def published(self, name):
+        return set(parse((self.root / f'rules/{name}.list').read_text()))
+
+    def test_parse_source_reads_every_supported_format(self):
+        text = ('payload:\n  - DOMAIN-SUFFIX,a.invalid\n  - "+.b.invalid"\n  - \'c.invalid\'\n'
+                'host-suffix, d.invalid, Proxy\nHOST-KEYWORD,Key,Proxy\nIP-CIDR,1.2.3.0/24\n'
+                '10.0.0.0/8\nUSER-AGENT,App*\nGEOIP,CN\nDOMAIN,bad host\n# comment\n')
+        self.assertEqual(rebuild.parse_source(text, self.GH + 'x.yaml'), {
+            'DOMAIN-SUFFIX,a.invalid', 'DOMAIN-SUFFIX,b.invalid', 'DOMAIN,c.invalid', 'DOMAIN-SUFFIX,d.invalid',
+            'DOMAIN-KEYWORD,Key', 'IP-CIDR,1.2.3.0/24,no-resolve', 'IP-CIDR,10.0.0.0/8,no-resolve', 'USER-AGENT,App*'})
+        self.assertEqual(rebuild.parse_source('.a.invalid\nb.invalid\n', self.GH + 'List/domainset/x.conf'),
+                         {'DOMAIN-SUFFIX,a.invalid', 'DOMAIN,b.invalid'})
+
+    def test_v2fly_follows_includes_and_skips_regexp(self):
+        network = {self.V2 + 'top': b'include:sub @cn\nfull:a.invalid\nkeyword:Key\nregexp:^x$\nb.invalid @ads # c\n',
+                   self.V2 + 'sub': b'domain:c.invalid\ninclude:top\n'}
+        context = rebuild.RebuildContext({'v2fly_base': self.V2}, [], fetcher=network.__getitem__)
+        self.assertEqual(context.v2fly('top'), {'DOMAIN,a.invalid', 'DOMAIN-KEYWORD,Key',
+                                                'DOMAIN-SUFFIX,b.invalid', 'DOMAIN-SUFFIX,c.invalid'})
+
+    def test_source_urls_must_be_raw_github_without_redirects(self):
+        for url in ['https://example.com/x.list', 'http://raw.githubusercontent.com/x', 'https://raw.githubusercontent.com:8443/x',
+                    'https://raw.githubusercontent.com/x?y=1']:
+            with self.subTest(url=url), self.assertRaises(UnsafeRules):
+                rebuild.checked_source_url(url)
+        with self.assertRaises(UnsafeRules):
+            rebuild.NoRedirect().redirect_request(None, None, 302, 'Found', {}, 'https://raw.githubusercontent.com/y')
+
+    def test_source_backed_domains_are_published_without_review(self):
+        config, network = self.setup_rebuild({'One': 'DOMAIN,old.invalid\n'}, {}, {
+            'One': 'DOMAIN,old.invalid\nDOMAIN,new.invalid\nDOMAIN-SUFFIX,sub.example.invalid\n'})
+        code, report = self.execute(config, network)
+        self.assertEqual(code, 0)
+        self.assertEqual(self.published('One'), {'DOMAIN,old.invalid', 'DOMAIN,new.invalid',
+                                                 'DOMAIN-SUFFIX,sub.example.invalid'})
+        self.assertEqual(report['lists']['One']['auto_approved_rules'],
+                         ['DOMAIN,new.invalid', 'DOMAIN-SUFFIX,sub.example.invalid'])
+        self.assertTrue((self.root / 'clash/One.mrs').exists())
+        # Stable header: an unchanged rebuild produces the same bytes.
+        before = (self.root / 'rules/One.list').read_bytes()
+        self.execute(config, network)
+        self.assertEqual((self.root / 'rules/One.list').read_bytes(), before)
+        self.assertNotIn(b'UPDATED', before)
+
+    def test_other_new_rule_types_block_the_list_for_review(self):
+        for rule in ['DOMAIN-KEYWORD,new', 'DOMAIN-SUFFIX,tld', 'IP-CIDR,1.2.3.0/24,no-resolve',
+                     'PROCESS-NAME,App', 'USER-AGENT,App*']:
+            with self.subTest(rule=rule):
+                config, network = self.setup_rebuild({'One': 'DOMAIN,old.invalid\n'}, {},
+                                                     {'One': f'DOMAIN,old.invalid\n{rule}\n'})
+                code, report = self.execute(config, network)
+                self.assertEqual(code, 1)
+                self.assertEqual(report['lists']['One']['unknown_rules'], [parse(rule)[0]])
+                self.assertEqual(report['lists']['One']['held_reasons'], {parse(rule)[0]: '类型需人工审核'})
+                self.assertEqual((self.root / 'rules/One.list').read_text(), 'DOMAIN,old.invalid\n')
+
+    def test_reject_list_and_other_list_hits_are_held(self):
+        approved = {'One': 'DOMAIN,old.invalid\n', 'Two': 'DOMAIN-SUFFIX,two.invalid\n',
+                    'Global': 'DOMAIN-SUFFIX,global.invalid\n'}
+        cases = {'DOMAIN,x.adserver.invalid': '命中 Sukka 拒绝列表', 'DOMAIN,tracker.invalid': '命中 Sukka 拒绝列表',
+                 'DOMAIN,a.two.invalid': '已被其他列表覆盖：Two'}
+        for rule, reason in cases.items():
+            with self.subTest(rule=rule):
+                config, network = self.setup_rebuild(approved, {}, {'One': f'DOMAIN,old.invalid\n{rule}\n'})
+                code, report = self.execute(config, network)
+                self.assertEqual(report['lists']['One']['held_reasons'], {rule: reason})
+        # Overlap with the catch-all Global list is expected and does not hold a rule.
+        config, network = self.setup_rebuild(approved, {}, {'One': 'DOMAIN,old.invalid\nDOMAIN,a.global.invalid\n'})
+        code, report = self.execute(config, network)
+        self.assertEqual(report['lists']['One']['status'], 'updated')
+        self.assertIn('DOMAIN,a.global.invalid', self.published('One'))
+
+    def test_missing_rules_drop_except_reviewed_approvals(self):
+        approved = ''.join(f'DOMAIN,r{i}.invalid\n' for i in range(20))
+        reviews = {'decisions': [{'list': 'One', 'rule': 'DOMAIN,r0.invalid', 'decision': 'user-approved'},
+                                 {'list': 'Two', 'rule': 'DOMAIN,r1.invalid', 'decision': 'approved'}]}
+        source = ''.join(f'DOMAIN,r{i}.invalid\n' for i in range(2, 20))
+        config, network = self.setup_rebuild({'One': approved, 'Two': 'DOMAIN,two.invalid\n'}, {},
+                                             {'One': source}, reviews=reviews)
+        code, report = self.execute(config, network)
+        self.assertEqual(code, 0)
+        self.assertIn('DOMAIN,r0.invalid', self.published('One'))
+        self.assertNotIn('DOMAIN,r1.invalid', self.published('One'))
+        self.assertEqual(report['lists']['One']['protected_rules_kept'], ['DOMAIN,r0.invalid'])
+        self.assertEqual(report['lists']['One']['dropped_rules'], ['DOMAIN,r1.invalid'])
+
+    def test_retention_floor_still_applies(self):
+        approved = ''.join(f'DOMAIN,r{i}.invalid\n' for i in range(20))
+        config, network = self.setup_rebuild({'One': approved}, {}, {'One': 'DOMAIN,r0.invalid\nDOMAIN,new.invalid\n'})
+        code, report = self.execute(config, network)
+        self.assertEqual(code, 1)
+        self.assertIn('疑似来源不完整', report['lists']['One']['error'])
+        self.assertEqual((self.root / 'rules/One.list').read_text(), approved)
+
+    def test_known_exclusions_are_quarantined(self):
+        config, network = self.setup_rebuild({'One': 'DOMAIN,old.invalid\n'}, {},
+                                             {'One': 'DOMAIN,old.invalid\nDOMAIN-SUFFIX,ad.invalid\n'})
+        code, report = self.execute(config, network)
+        self.assertEqual(code, 0)
+        self.assertEqual(report['lists']['One']['quarantined_rules'], ['DOMAIN-SUFFIX,ad.invalid'])
+        self.assertEqual(self.published('One'), {'DOMAIN,old.invalid'})
+
+    def test_configured_exclusions_do_not_count_for_retention(self):
+        shared = ''.join(f'DOMAIN,s{i}.invalid\n' for i in range(5))
+        approved = {'Big': shared + 'DOMAIN,big.invalid\n', 'Small': shared}
+        config, network = self.setup_rebuild(
+            approved, {}, {'Big': shared + 'DOMAIN,big.invalid\n', 'Small': shared},
+            providers_extra={'Big': {'exclude_rebuilt': ['Small']}})
+        code, report = self.execute(config, network)
+        self.assertEqual(code, 0, report)
+        self.assertEqual(self.published('Big'), {'DOMAIN,big.invalid'})
+        self.assertEqual(len(report['lists']['Big']['excluded_by_config']), 5)
+
+    def test_covered_by_exclusion_uses_the_published_list(self):
+        config, network = self.setup_rebuild(
+            {'One': 'DOMAIN,old.invalid\nDOMAIN,x.cn.invalid\n', 'China': 'DOMAIN-SUFFIX,cn.invalid\n'}, {},
+            {'One': 'DOMAIN,old.invalid\nDOMAIN,x.cn.invalid\nDOMAIN,y.cn.invalid\n'},
+            providers_extra={'One': {'exclude_covered_by': ['China']}})
+        code, report = self.execute(config, network)
+        self.assertEqual(code, 0, report)
+        self.assertEqual(self.published('One'), {'DOMAIN,old.invalid'})
+
+    def test_rebuild_requires_valid_switch_and_pinned_sources(self):
+        for extra, message in [({'rebuild': 'yes'}, 'rebuild 开关'),
+                               ({'artifact_url': PipelineTests.FIXED.format('One')}, '不能同时配置')]:
+            with self.subTest(extra=extra):
+                config, network = self.setup_rebuild({'One': 'DOMAIN,old.invalid\n'}, {},
+                                                     {'One': 'DOMAIN,old.invalid\n'}, entries={'One': extra})
+                code, report = self.execute(config, network)
+                self.assertEqual(code, 1)
+                self.assertIn(message, report['fatal_error'])
+        config, network = self.setup_rebuild({'One': 'DOMAIN,old.invalid\n'}, {}, {'One': 'DOMAIN,old.invalid\n'})
+        data = json.loads((self.root / 'safety/providers.json').read_text())
+        data['lists']['One']['sources'] = ['https://example.com/One.list']
+        (self.root / 'safety/providers.json').write_text(json.dumps(data))
+        code, report = self.execute(config, network)
+        self.assertIn('校验和不符', report['fatal_error'])
+
+    def test_unpinned_foreign_source_is_rejected_even_when_pinned(self):
+        config, network = self.setup_rebuild({'One': 'DOMAIN,old.invalid\n'}, {}, {'One': 'DOMAIN,old.invalid\n'},
+                                             providers_extra={'One': {'sources': ['https://example.com/One.list']}})
+        code, report = self.execute(config, network)
+        self.assertEqual(code, 1)
+        self.assertIn('拒绝非预期的原始来源地址', report['fatal_error'])
+
+    def test_download_failure_is_unavailable_and_keeps_old_output(self):
+        config, network = self.setup_rebuild({'One': 'DOMAIN,old.invalid\n'}, {}, {'One': 'DOMAIN,old.invalid\n'})
+        def fetcher(url):
+            if url == self.GH + 'One.list':
+                raise urllib.error.HTTPError(url, 404, 'Not Found', {}, None)
+            return network[url]
+        def convert(mihomo, behavior, lines, out):
+            out.write_bytes(b'x')
+        with patch.object(clash, 'convert', side_effect=convert):
+            code = update.run(config, 'fake', self.root / 'report.json', root=self.root, fetcher=fetcher)
+        report = json.loads((self.root / 'report.json').read_text())
+        self.assertEqual((code, report['lists']['One']['status']), (0, 'unavailable'))
+        self.assertEqual((self.root / 'rules/One.list').read_text(), 'DOMAIN,old.invalid\n')
+
+    def test_preview_shows_held_rules_with_reasons(self):
+        config, network = self.setup_rebuild({'One': 'DOMAIN,old.invalid\n'}, {},
+                                             {'One': 'DOMAIN,old.invalid\nDOMAIN-KEYWORD,new\nDOMAIN,add.invalid\n'})
+        report = preview.preview(config, root=self.root, fetcher=network.__getitem__)
+        self.assertEqual(report['lists']['One']['status'], 'blocked')
+        self.assertEqual(report['lists']['One']['held_reasons'], {'DOMAIN-KEYWORD,new': '类型需人工审核'})
+
+
 class ArtifactTests(RepositoryCase):
     def test_publish_rolls_back_replacement_failure(self):
         a, b = self.write('a', 'old a'), self.write('b', 'old b')
@@ -741,11 +955,28 @@ class ReviewedRepositoryTests(unittest.TestCase):
                     clean, _ = policy.clean_trusted(e['name'], text)
                     self.assertEqual(set(parse(clean)), set(parse(text)))
                     continue
+                if e.get('rebuild'):
+                    # Rebuilt lists may add source-backed hosts; nothing else unreviewed, nothing excluded.
+                    self.assertIn('# AUTHOR: rebuilt from original sources', text)
+                    extra = set(parse(text)) - policy.approved[e['name']]
+                    self.assertTrue(all(Policy.auto_approvable(r) for r in extra), extra)
+                    known_bad = policy.excluded | policy.list_excluded.get(e['name'], set())
+                    self.assertFalse(extra & known_bad)
+                    continue
                 self.assertLessEqual(set(parse(text)), policy.approved[e['name']])
                 excluded = update.excluded_rules(e, policy, [x['name'] for x in config['rules']])
                 policy.clean(e['name'], text, excluded_by_config=excluded)
                 for other in e.get('exclude_lists', []):
                     self.assertFalse(set(parse(text)) & policy.approved[other], other)
+
+    def test_pinned_providers_cover_every_list_except_china_and_global(self):
+        root = Path(__file__).resolve().parents[1]
+        policy = Policy(root)
+        providers = rebuild.load_providers(policy)
+        self.assertEqual(set(providers['lists']), set(policy.approved) - set(policy.trusted) - {'Global'})
+        config = json.loads((root / 'sources.json').read_text())
+        entries, _ = update.validated_entries(config, policy, root)
+        self.assertTrue(all(update.rebuild_enabled(e) <= (e['name'] in providers['lists']) for e in entries))
 
     def test_known_ad_examples_absent_from_five_cleaned_lists(self):
         root = Path(__file__).resolve().parents[1]

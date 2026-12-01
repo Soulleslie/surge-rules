@@ -16,7 +16,7 @@ PR 会自动运行离线单元测试（`.github/workflows/test.yml`），不下�
 - 清理后剩余条数不能低于固定白名单的 90%，防止逐次减少绕过检查。
 - 网络任务只提交 `rules/` 和 `clash/`，不能自动修改或扩大审核白名单。
 
-这是一种保守的自动同步：允许已批准内容的更新和小范围删除；新的域名、IP 或匹配类型必须先人工审核。不能保证每个历史条目的业务归属永远正确，也不能保证上游永不出错。任何新增项都不会因为上游重新生成而自动获得信任。
+这是一种保守的自动同步：允许已批准内容的更新和小范围删除；新的域名、IP 或匹配类型必须先人工审核。唯一的例外是下文启用了“原始来源重建”的列表：原始来源中新出现的普通域名（DOMAIN 和多级 DOMAIN-SUFFIX）在通过检查后可以直接发布，但同样不会写入白名单。不能保证每个历史条目的业务归属永远正确，也不能保证上游永不出错。任何新增项都不会因为上游重新生成而自动获得信任。
 
 每次运行把隔离数量、完整的 `quarantined_rules` 域名/IP 清单、`unknown_rules` 待审核新增条目和失败原因上传为 Actions 的 `sync-review-*` artifact；有列表被拦截（出现未审核新增、校验或转换失败）时任务标红；只是上游拒绝访问或无法连接时记为警告，不标红；其余成功列表都可正常提交。TLS 证书校验失败不算“上游不可用”，仍会标红。同步必须通过测试、白名单校验和 Clash 转换，才一起替换单个列表的 Surge/Clash 产物。
 
@@ -43,7 +43,26 @@ RULE-SET:https://raw.githubusercontent.com/Soulleslie/surge-rules/refs/heads/mai
 
 列表约 3 MB、11 万条，用于 `[Host]` DNS 映射时负担比原来大得多；如设备性能有限，可只在 `[Rule]` 中使用。
 
-同步前可以先只读预检：按正式同步的同一流程下载、校验和清理每个列表，再与已发布的 Surge 规则比对。它列出新增、删除、待审核的条目和过期提示，不修改仓库，也不需要 mihomo；有列表会被拦截时退出码为 1。
+## 原始来源重建（准备中，尚未启用）
+
+按用户 2026-12-01 的决定，除 China 外的列表将不再经过 MagicRule，改为直接从 MagicRule 当初汇总的原始来源重建，以便 GitHub Actions 每天自动更新，同时尽量保持现有分流不变。Global 暂不迁移，等单独研究后再定。
+
+- 来源清单是 `safety/providers.json`，列出 29 个列表各自的来源文件（Sukka、Loyalsoldier、blackmatrix7、ACL4SSR 等共 110 个文件，另有 24 个列表使用 v2fly 的对应类别），由 `safety/policy.json` 固定校验和。来源取自 MagicRule 索引 2026-11-27 的 `providers` 字段；Sukka 的来源改用内容相同的 GitHub 镜像 SukkaLab/ruleset.skk.moe，Telegram 官方 CIDR 地址因已被其他来源完整包含而不再使用，TestFlight 使用 blackmatrix7。
+- 只从 `raw.githubusercontent.com` 下载，不允许重定向，单个文件不超过 16 MiB。GitHub Actions 可以正常访问。
+- 在 `sources.json` 中给列表加上 `"rebuild": true` 即改用重建，此时不能再配置 `artifact_url`。**目前还没有任何列表启用。** 计划分步切换：先切换重建结果与现在完全相同的 15 个列表；再把其余 14 个列表中暂扣的 145 条一次性人工审核后切换；最后移除对 MagicRule 的依赖。
+
+重建时，每条规则按以下方式处理：
+
+- 已在白名单中，或该列表已经发布过的规则：照常发布。
+- 原始来源新增的 DOMAIN、多级 DOMAIN-SUFFIX（如 `example.com`，不含 `com` 这类单级后缀）：不在 Sukka 的拒绝（广告）列表中，并且没有被其他已发布列表覆盖（Global 除外）时，**自动发布**，报告中记为 `auto_approved_rules`。这是用户授权的自动批准，不写入白名单。
+- 其他新增规则：DOMAIN-KEYWORD、单级后缀、IP、IP-ASN、PROCESS-NAME、USER-AGENT 等，以及命中拒绝列表或已被其他列表覆盖的域名。出现任何一条，该列表就暂停更新、保留旧版，报告和预检中列出每条规则及原因（`held_reasons`），等待人工审核。
+- 已知排除项照常隔离。来源中已经没有的规则会被删除，但在历次审核记录（`safety/reviews/*.json`）中为该列表明确批准过的规则保留。
+- 删除后仍须至少保留已发布规则的 90%，否则视为来源不完整，保留旧版。
+- 配置排除（不计入保留比例）：Google 去掉 YouTube、YouTubeMusic 的重建规则；Apple 去掉 TestFlight 的重建规则（`exclude_lists` 照常生效）；GlobalAI 去掉 China 列表已覆盖的国内 AI 域名。
+
+重建产物的文件头不含运行时间，规则不变时不会产生提交。这一机制已在仓库副本上对 29 个列表强制重建：结果与事先的模拟逐条一致，连续运行两次结果不变；用当前线上来源再跑一次也没有差异。
+
+同步前可以先只读预检：按正式同步的同一流程下载、校验和清理每个列表，再与已发布的 Surge 规则比对。它列出新增、删除、待审核的条目（重建列表会附带暂扣原因）和过期提示，不修改仓库，也不需要 mihomo；有列表会被拦截时退出码为 1。
 
 ```bash
 python3 -B scripts/preview.py
