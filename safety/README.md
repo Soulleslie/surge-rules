@@ -6,6 +6,17 @@
 
 所有网络下载的新增项都不能自动成为批准数据。CI 只提交 `rules/` 与 `clash/`；`safety/` 必须通过独立代码审核更新。即使某次上游彻底修复，也不能自动从当前产物反推和扩大白名单。
 
+## 原始来源重建
+
+`providers.json` 列出除 China 和 Global 外每个列表的原始来源（只允许 `raw.githubusercontent.com`）、Sukka 拒绝列表、可忽略重叠的列表（Global）和各列表的配置排除；它在 `policy.json` 的 `providers` 中固定 SHA-256 和列表数。在 `sources.json` 中设置 `"rebuild": true` 的列表改由 `Policy.clean_rebuilt` 判定（目前尚无列表启用）：
+
+- 白名单中的规则和该列表已发布的规则照常发布；
+- 新增的 DOMAIN、多级 DOMAIN-SUFFIX 在不命中拒绝列表、且不被其他已发布列表（Global 除外）覆盖时自动发布——这是用户 2026-12-01 授权的例外，自动发布的规则不写入白名单；
+- 其他新增条目暂停该列表，等待按下文流程人工审核；
+- 已知排除项隔离；来源中已没有的规则删除，但 `reviews/*.json` 中为该列表批准过的规则保留；保留比例下限照常适用。
+
+修改 `providers.json` 后须重新计算 `policy.json` 中的 SHA-256；增加来源或放宽自动批准范围须经用户同意。
+
 ## 本次来源审核
 
 - 原工作区基于 `policy.json` 的 `baseline_commit`。
@@ -37,7 +48,7 @@ python3 -B scripts/sync.py --mihomo /path/to/mihomo --report /tmp/recovery.json 
 
 ## 以后审核新规则
 
-1. 从 Actions 的 `sync-review-*` 报告取得被拦截的新增条目。
+1. 从 Actions 的 `sync-review-*` 报告（或 `scripts/preview.py`）取得被拦截的新增条目；重建列表还附有暂扣原因 `held_reasons`。
 2. 对照对应列表的独立原始来源、规则含义和此次串表特征；不能仅凭名字像服务域名就放行。
 3. 只在目标 `approved/<名称>.list` 中加入人工批准的精确条目，并重新计算相应 SHA-256 与 count；保存本次审核证据。不要用全量上游覆盖白名单。
 4. 运行全部测试、安全同步和真实 mihomo 转换，检查差异，再提交审核数据与产物。CI 不代替这个审批过程。

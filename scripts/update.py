@@ -2,16 +2,21 @@
 
 import argparse
 import hashlib
+import http.client
 import json
+import os
 import re
+import ssl
 import sys
 import tempfile
+import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 
 import clash
+import rebuild
 import sync
 from artifacts import publish
 from safety import Policy, UnsafeRules, parse
@@ -259,6 +264,30 @@ def stale_hint(text, row):
     return None
 
 
+def rebuild_enabled(entry):
+    """`"rebuild": true` in sources.json builds the list from safety/providers.json sources."""
+    value = entry.get('rebuild', False)
+    if type(value) is not bool:
+        raise UnsafeRules('配置的 rebuild 开关必须是 true 或 false')
+    return value
+
+
+def rebuild_context(policy, entries, fetcher, root):
+    """The run's source cache, or None when no list rebuilds. Validates providers.json first."""
+    providers = rebuild.load_providers(policy)
+    wanted = [e['name'] for e in entries if rebuild_enabled(e)]
+    if not wanted:
+        return None
+    if providers is None:
+        raise UnsafeRules('配置了 rebuild 的列表，但 policy.json 中没有固定 providers.json')
+    missing = [n for n in wanted if n not in providers['lists']]
+    if missing:
+        raise UnsafeRules(f'providers.json 中没有这些列表的原始来源: {missing}')
+    context = rebuild.RebuildContext(providers, entries, fetcher=fetcher, root=root)
+    context.published_index()  # Snapshot before any list of this run is installed.
+    return context
+
+
 def validated_entries(config, policy, root):
     entries = config['rules']
     names = [e['name'] for e in entries]
@@ -274,19 +303,23 @@ def validated_entries(config, policy, root):
         clash_enabled(entry)
         excluded_rules(entry, policy, names)
         configured_artifact(entry)
+        if rebuild_enabled(entry):
+            if name in policy.trusted or 'artifact_url' in entry:
+                raise UnsafeRules(f'{name}: rebuild 列表不能同时配置 artifact_url 或 trusted_upstream')
         if name in policy.trusted and any(k in entry for k in ('artifact_url', 'exclude_lists', 'drop_bare_suffix')):
             raise UnsafeRules(f'{name}: trusted_upstream 列表不能同时配置 artifact_url、exclude_lists 或 drop_bare_suffix')
     return entries, names
 
 
 def load_index(config, entries, fetcher, trusted=frozenset()):
-    """Return (index, available). Required only for lists without artifact_url or trusted_upstream."""
+    """Return (index, available). Required only for lists without artifact_url, trusted_upstream or rebuild."""
     index = {}
     try:
         for row in json.loads(fetcher(checked_url(config['index']))).get('rules', []):
             index.setdefault(row.get('name'), []).append(row)
     except Exception:
-        if any(configured_artifact(e) is None and e['name'] not in trusted for e in entries):
+        if any(configured_artifact(e) is None and e['name'] not in trusted and not rebuild_enabled(e)
+               for e in entries):
             raise
         return {}, False
     return index, True
@@ -311,11 +344,39 @@ def prepare_trusted(entry, policy, trusted_fetcher, root):
     return clean, detail
 
 
-def prepare(entry, index, fetcher, policy, names, *, root=ROOT, trusted_fetcher=None):
+def prepare_rebuilt(entry, policy, names, context, root):
+    """Build one list from its pinned original sources and apply clean_rebuilt."""
+    name = entry['name']
+    detail = {'source': 'safety/providers.json', 'integrity_verification': 'rebuilt-from-sources'}
+    try:
+        candidate = context.build(name)
+        excluded = set(context.config_exclusions(name)) | excluded_rules(entry, policy, names)
+        published = root / entry['output']
+        previous = set(parse(published.read_text(encoding='utf-8'))) if published.exists() else set()
+        clean, counts = policy.clean_rebuilt(
+            name, candidate, published=previous, excluded_by_config=excluded,
+            reject_match=context.reject_match(), covering_lists=context.covering_lists,
+            overlap_ignored=context.overlap_ignored())
+        detail.update(counts)
+        with tempfile.TemporaryDirectory() as tmp:
+            sync.check(entry, clean, Path(tmp) / 'not-written')
+    except Exception as exc:
+        if getattr(exc, 'held_reasons', None):
+            detail['held_reasons'] = exc.held_reasons
+        exc.detail = detail
+        raise
+    return clean, detail
+
+
+def prepare(entry, index, fetcher, policy, names, *, root=ROOT, trusted_fetcher=None, rebuild_ctx=None):
     """Download, verify and clean one list. Writes nothing."""
     name = entry['name']
     if name in policy.trusted:
         return prepare_trusted(entry, policy, trusted_fetcher or fetch_trusted, root)
+    if rebuild_enabled(entry):
+        if rebuild_ctx is None:
+            raise UnsafeRules(f'{name}: 缺少原始来源重建上下文')
+        return prepare_rebuilt(entry, policy, names, rebuild_ctx, root)
     text, url, verification = candidate(entry, index, fetcher)
     detail = {'source': url, 'integrity_verification': verification}
     if verification == 'fixed-artifact' and len(index.get(name, [])) == 1:
@@ -336,37 +397,60 @@ def prepare(entry, index, fetcher, policy, names, *, root=ROOT, trusted_fetcher=
     return clean, detail
 
 
-def run(config, mihomo, report_path, *, root=ROOT, fetcher=fetch, trusted_fetcher=None):
+def upstream_unavailable(exc) -> bool:
+    """True when the download itself failed: HTTP errors, refused or lost connections, timeouts.
+
+    These keep the old output like any failure, but are reported as warnings so the
+    daily run is not red while an upstream refuses GitHub runners. TLS verification
+    failures are not counted: they may mean the connection was tampered with.
+    """
+    if isinstance(exc, urllib.error.URLError) and isinstance(getattr(exc, 'reason', None), ssl.SSLError):
+        return False
+    if isinstance(exc, ssl.SSLError):
+        return False
+    return isinstance(exc, (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException))
+
+
+def run(config, mihomo, report_path, *, root=ROOT, fetcher=fetch, trusted_fetcher=None, source_fetcher=None):
     report = {'lists': {}, 'fatal_error': None}
     failed = False
     # Tests pass one fake fetcher for everything; production uses the separate trusted fetcher.
     trusted_fetcher = trusted_fetcher or (fetch_trusted if fetcher is fetch else fetcher)
+    source_fetcher = source_fetcher or (rebuild.fetch_source if fetcher is fetch else fetcher)
     try:
         policy = Policy(root)
         entries, names = validated_entries(config, policy, root)
+        rebuild_ctx = rebuild_context(policy, entries, source_fetcher, root)
         index, report['index_available'] = load_index(config, entries, fetcher, frozenset(policy.trusted))
         for entry in entries:
             name = entry['name']
             detail = {'status': 'failed'}
             report['lists'][name] = detail
             try:
-                clean, prepared = prepare(entry, index, fetcher, policy, names,
-                                          root=root, trusted_fetcher=trusted_fetcher)
+                clean, prepared = prepare(entry, index, fetcher, policy, names, root=root,
+                                          trusted_fetcher=trusted_fetcher, rebuild_ctx=rebuild_ctx)
                 detail.update(prepared)
                 if 'stale_hint' in detail:
                     print(f'::warning title={name} may be stale::{detail["stale_hint"]}')
                 install(root, name, clean, mihomo, with_clash=clash_enabled(entry))
                 detail['status'] = 'updated'
-                print(f'OK {name}: {detail["accepted_rules"]} accepted, {detail["filtered_rules"]} quarantined')
+                print(f'OK {name}: {detail["accepted_rules"]} accepted, {detail["filtered_rules"]} quarantined'
+                      + (f', {len(detail["auto_approved_rules"])} source-approved' if detail.get('rebuilt') else ''))
             except Exception as exc:
-                failed = True
                 detail.update(getattr(exc, 'detail', {}))
                 if 'stale_hint' in detail:
                     print(f'::warning title={name} may be stale::{detail["stale_hint"]}')
                 detail['error'] = str(exc)
                 detail['unknown_rules'] = getattr(exc, 'unknown', [])
                 detail.setdefault('quarantined_rules', getattr(exc, 'quarantined', []))
-                print(f'FAIL {name}: {exc}', file=sys.stderr)
+                if upstream_unavailable(exc):
+                    # Old output kept; a warning, not a failure (the upstream refused or was unreachable).
+                    detail['status'] = 'unavailable'
+                    report.setdefault('upstream_unavailable', []).append(name)
+                    print(f'::warning title={name} upstream unavailable::{exc}（保留旧版）')
+                else:
+                    failed = True
+                    print(f'FAIL {name}: {exc}', file=sys.stderr)
         # custom/ is locally maintained, never fetched or modified by this updater.
         for source in sorted((root / 'custom').glob('*.list')):
             try:
@@ -380,7 +464,29 @@ def run(config, mihomo, report_path, *, root=ROOT, fetcher=fetch, trusted_fetche
         print(f'FAIL setup: {exc}', file=sys.stderr)
     finally:
         publish({Path(report_path): (json.dumps(report, ensure_ascii=False, indent=2) + '\n').encode()})
+        write_summary(report)
     return 1 if failed else 0
+
+
+def write_summary(report):
+    """Append a short Markdown summary to the GitHub Actions job page, when running there."""
+    path = os.environ.get('GITHUB_STEP_SUMMARY')
+    if not path:
+        return
+    groups = {}
+    for name, detail in report['lists'].items():
+        groups.setdefault(detail.get('status', 'failed'), []).append(name)
+    lines = ['## 规则同步结果', '']
+    for status, label in (('updated', '已更新'), ('unavailable', '上游不可用，保留旧版'), ('failed', '被拦截或出错，保留旧版')):
+        if groups.get(status):
+            lines.append(f'- **{label}**（{len(groups[status])}）：{"、".join(groups[status])}')
+    if report.get('fatal_error'):
+        lines.append(f'- **整体失败**：{report["fatal_error"]}')
+    try:
+        with open(path, 'a', encoding='utf-8') as stream:
+            stream.write('\n'.join(lines) + '\n')
+    except OSError:
+        pass
 
 
 def main():

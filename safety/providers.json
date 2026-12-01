@@ -1,0 +1,273 @@
+{
+  "version": 1,
+  "description": "Original sources for rebuilding lists without MagicRule. Snapshot of the providers field of the MagicRule index generated 2026-11-27T21:17:27Z (the field was removed upstream on 2026-11-28); ruleset.skk.moe mapped to its identical GitHub mirror SukkaLab/ruleset.skk.moe; core.telegram.org dropped because the other Telegram sources contain all of its CIDRs; TestFlight uses blackmatrix7 (no MagicRule providers).",
+  "v2fly_base": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/",
+  "reject_sources": [
+    "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/domainset/reject.conf",
+    "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/reject.conf",
+    "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/ip/reject.conf"
+  ],
+  "overlap_ignored_lists": [
+    "Global"
+  ],
+  "lists": {
+    "Anthropic": {
+      "sources": [
+        "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/anthropic.list",
+        "https://raw.githubusercontent.com/jinxinkai/clash-ai-rules/refs/heads/master/Anthropic.yaml"
+      ],
+      "v2fly": "anthropic"
+    },
+    "Apple": {
+      "sources": [
+        "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Apple.yaml",
+        "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Apple.list",
+        "https://raw.githubusercontent.com/GeQ1an/Rules/master/QuantumultX/Filter/Apple.list",
+        "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/apple.txt",
+        "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/apple.txt",
+        "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/apple_services.conf",
+        "https://raw.githubusercontent.com/dler-io/Rules/main/Clash/Provider/Apple.yaml",
+        "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Apple.list"
+      ],
+      "v2fly": "apple",
+      "exclude_rebuilt": [
+        "TestFlight"
+      ]
+    },
+    "Bybit": {
+      "sources": [],
+      "v2fly": "bybit"
+    },
+    "Cloudflare": {
+      "sources": [
+        "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/PROXY/Cloudflare.yaml",
+        "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Cloudflare.list",
+        "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Cloudflare.list"
+      ],
+      "v2fly": "cloudflare"
+    },
+    "Cryptocurrency": {
+      "sources": [],
+      "v2fly": "category-cryptocurrency"
+    },
+    "Discord": {
+      "sources": [
+        "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Discord.list",
+        "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/PROXY/Discord.yaml",
+        "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Discord.list"
+      ],
+      "v2fly": "discord"
+    },
+    "Epic": {
+      "sources": [
+        "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Epic.yaml",
+        "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Epic.list",
+        "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Game/Epicgames.list",
+        "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Games/Epic.list"
+      ],
+      "v2fly": "epicgames"
+    },
+    "Facebook": {
+      "sources": [
+        "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Facebook.list",
+        "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/PROXY/Facebook.yaml",
+        "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Facebook.list",
+        "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/SNS/Facebook.list",
+        "https://raw.githubusercontent.com/tkzc11/QX-Rules/main/Meta.list"
+      ],
+      "v2fly": "facebook"
+    },
+    "GitHub": {
+      "sources": [
+        "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Github.list",
+        "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/PROXY/Github.yaml",
+        "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Github.list"
+      ],
+      "v2fly": "github"
+    },
+    "GlobalAI": {
+      "sources": [
+        "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/ai.conf",
+        "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list"
+      ],
+      "v2fly": "category-ai-!cn",
+      "exclude_covered_by": [
+        "China"
+      ]
+    },
+    "GlobalMedia": {
+      "sources": [
+        "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list",
+        "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/ip/stream.conf",
+        "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Media/ForeignMedia.list"
+      ]
+    },
+    "Google": {
+      "sources": [
+        "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Google.yaml",
+        "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Google.list",
+        "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/PROXY/Google.yaml",
+        "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+        "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/google.txt",
+        "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/google.txt",
+        "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Google.list"
+      ],
+      "v2fly": "google",
+      "exclude_rebuilt": [
+        "YouTube",
+        "YouTubeMusic"
+      ]
+    },
+    "Lan": {
+      "sources": [
+        "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/LocalAreaNetwork.list",
+        "https://raw.githubusercontent.com/GeQ1an/Rules/master/QuantumultX/Filter/LAN.list",
+        "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/lancidr.txt",
+        "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/private.txt",
+        "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/private.txt",
+        "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/ip/lan.conf",
+        "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/lan.conf",
+        "https://raw.githubusercontent.com/dler-io/Rules/main/Clash/Provider/LAN.yaml"
+      ]
+    },
+    "Microsoft": {
+      "sources": [
+        "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Microsoft.list",
+        "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Microsoft.yaml",
+        "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Microsoft.list",
+        "https://raw.githubusercontent.com/dler-io/Rules/main/Clash/Provider/Microsoft.yaml",
+        "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+      ],
+      "v2fly": "microsoft"
+    },
+    "Nintendo": {
+      "sources": [
+        "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Nintendo.yaml",
+        "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Nintendo.list",
+        "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Game/Nintendo.list"
+      ],
+      "v2fly": "nintendo"
+    },
+    "OpenAI": {
+      "sources": [
+        "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/openai.list",
+        "https://raw.githubusercontent.com/jinxinkai/clash-ai-rules/refs/heads/master/OpenAI.yaml"
+      ],
+      "v2fly": "openai"
+    },
+    "PayPal": {
+      "sources": [
+        "https://raw.githubusercontent.com/GeQ1an/Rules/master/QuantumultX/Filter/Optional/PayPal.list",
+        "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/PROXY/PayPal.yaml",
+        "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/PayPal.list",
+        "https://raw.githubusercontent.com/dler-io/Rules/main/Clash/Provider/PayPal.yaml",
+        "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Paypal.list"
+      ],
+      "v2fly": "paypal"
+    },
+    "Reddit": {
+      "sources": [
+        "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Reddit.list",
+        "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/PROXY/Reddit.yaml",
+        "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Reddit.list"
+      ],
+      "v2fly": "reddit"
+    },
+    "Sony": {
+      "sources": [
+        "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Sony.yaml",
+        "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Sony.list",
+        "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/PROXY/Sony.yaml",
+        "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Global-Services/Sony.list",
+        "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Sony.list"
+      ],
+      "v2fly": "sony"
+    },
+    "Speedtest": {
+      "sources": [
+        "https://raw.githubusercontent.com/GeQ1an/Rules/master/QuantumultX/Filter/Speedtest.list",
+        "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/domainset/speedtest.conf",
+        "https://raw.githubusercontent.com/dler-io/Rules/main/Clash/Provider/Speedtest.yaml"
+      ],
+      "v2fly": "category-speedtest"
+    },
+    "Spotify": {
+      "sources": [
+        "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Spotify.yaml",
+        "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Spotify.list",
+        "https://raw.githubusercontent.com/GeQ1an/Rules/master/QuantumultX/Filter/Optional/Spotify.list",
+        "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Global-Services/Spotify.list"
+      ],
+      "v2fly": "spotify"
+    },
+    "Steam": {
+      "sources": [
+        "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Steam.yaml",
+        "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Steam.list",
+        "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Game/Steam.list",
+        "https://raw.githubusercontent.com/dler-io/Rules/main/Clash/Provider/Steam.yaml"
+      ],
+      "v2fly": "steam"
+    },
+    "SteamCN": {
+      "sources": [
+        "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/SteamCN.yaml",
+        "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/SteamCN.list"
+      ]
+    },
+    "Telegram": {
+      "sources": [
+        "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Telegram.yaml",
+        "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Telegram.list",
+        "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Telegram.list",
+        "https://raw.githubusercontent.com/GeQ1an/Rules/master/QuantumultX/Filter/Optional/Telegram.list",
+        "https://raw.githubusercontent.com/Hackl0us/SS-Rule-Snippet/master/Rulesets/Surge/App/social/Telegram.list",
+        "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/PROXY/Telegram.yaml",
+        "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Telegram.list",
+        "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/telegramcidr.txt",
+        "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/telegramcidr.txt",
+        "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/ip/telegram.conf",
+        "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/telegram.conf",
+        "https://raw.githubusercontent.com/dler-io/Rules/main/Clash/Provider/Telegram.yaml",
+        "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/SNS/Telegram.list"
+      ],
+      "v2fly": "telegram"
+    },
+    "TestFlight": {
+      "sources": [
+        "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/TestFlight/TestFlight.list"
+      ]
+    },
+    "Twitch": {
+      "sources": [
+        "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Twitch.list",
+        "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/PROXY/Twitch.yaml",
+        "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Twitch.list"
+      ],
+      "v2fly": "twitch"
+    },
+    "Twitter": {
+      "sources": [
+        "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Twitter.list",
+        "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/PROXY/Twitter.yaml",
+        "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Twitter.list",
+        "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/SNS/Twitter.list"
+      ],
+      "v2fly": "twitter"
+    },
+    "YouTube": {
+      "sources": [
+        "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/YouTube.yaml",
+        "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/YouTube.list",
+        "https://raw.githubusercontent.com/GeQ1an/Rules/master/QuantumultX/Filter/Optional/YouTube.list",
+        "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Global-Services/YouTube.list"
+      ],
+      "v2fly": "youtube"
+    },
+    "YouTubeMusic": {
+      "sources": [
+        "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/YouTubeMusic.list"
+      ]
+    }
+  }
+}
