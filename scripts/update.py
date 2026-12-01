@@ -2,10 +2,14 @@
 
 import argparse
 import hashlib
+import http.client
 import json
+import os
 import re
+import ssl
 import sys
 import tempfile
+import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -336,6 +340,20 @@ def prepare(entry, index, fetcher, policy, names, *, root=ROOT, trusted_fetcher=
     return clean, detail
 
 
+def upstream_unavailable(exc) -> bool:
+    """True when the download itself failed: HTTP errors, refused or lost connections, timeouts.
+
+    These keep the old output like any failure, but are reported as warnings so the
+    daily run is not red while an upstream refuses GitHub runners. TLS verification
+    failures are not counted: they may mean the connection was tampered with.
+    """
+    if isinstance(exc, urllib.error.URLError) and isinstance(getattr(exc, 'reason', None), ssl.SSLError):
+        return False
+    if isinstance(exc, ssl.SSLError):
+        return False
+    return isinstance(exc, (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException))
+
+
 def run(config, mihomo, report_path, *, root=ROOT, fetcher=fetch, trusted_fetcher=None):
     report = {'lists': {}, 'fatal_error': None}
     failed = False
@@ -359,14 +377,20 @@ def run(config, mihomo, report_path, *, root=ROOT, fetcher=fetch, trusted_fetche
                 detail['status'] = 'updated'
                 print(f'OK {name}: {detail["accepted_rules"]} accepted, {detail["filtered_rules"]} quarantined')
             except Exception as exc:
-                failed = True
                 detail.update(getattr(exc, 'detail', {}))
                 if 'stale_hint' in detail:
                     print(f'::warning title={name} may be stale::{detail["stale_hint"]}')
                 detail['error'] = str(exc)
                 detail['unknown_rules'] = getattr(exc, 'unknown', [])
                 detail.setdefault('quarantined_rules', getattr(exc, 'quarantined', []))
-                print(f'FAIL {name}: {exc}', file=sys.stderr)
+                if upstream_unavailable(exc):
+                    # Old output kept; a warning, not a failure (the upstream refused or was unreachable).
+                    detail['status'] = 'unavailable'
+                    report.setdefault('upstream_unavailable', []).append(name)
+                    print(f'::warning title={name} upstream unavailable::{exc}（保留旧版）')
+                else:
+                    failed = True
+                    print(f'FAIL {name}: {exc}', file=sys.stderr)
         # custom/ is locally maintained, never fetched or modified by this updater.
         for source in sorted((root / 'custom').glob('*.list')):
             try:
@@ -380,7 +404,29 @@ def run(config, mihomo, report_path, *, root=ROOT, fetcher=fetch, trusted_fetche
         print(f'FAIL setup: {exc}', file=sys.stderr)
     finally:
         publish({Path(report_path): (json.dumps(report, ensure_ascii=False, indent=2) + '\n').encode()})
+        write_summary(report)
     return 1 if failed else 0
+
+
+def write_summary(report):
+    """Append a short Markdown summary to the GitHub Actions job page, when running there."""
+    path = os.environ.get('GITHUB_STEP_SUMMARY')
+    if not path:
+        return
+    groups = {}
+    for name, detail in report['lists'].items():
+        groups.setdefault(detail.get('status', 'failed'), []).append(name)
+    lines = ['## 规则同步结果', '']
+    for status, label in (('updated', '已更新'), ('unavailable', '上游不可用，保留旧版'), ('failed', '被拦截或出错，保留旧版')):
+        if groups.get(status):
+            lines.append(f'- **{label}**（{len(groups[status])}）：{"、".join(groups[status])}')
+    if report.get('fatal_error'):
+        lines.append(f'- **整体失败**：{report["fatal_error"]}')
+    try:
+        with open(path, 'a', encoding='utf-8') as stream:
+            stream.write('\n'.join(lines) + '\n')
+    except OSError:
+        pass
 
 
 def main():

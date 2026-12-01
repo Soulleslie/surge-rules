@@ -569,6 +569,59 @@ class PipelineTests(RepositoryCase):
         self.assertIn('SHA-256', report['lists']['One']['error'])
         self.assertEqual(before, self.snapshot())
 
+    def refusing(self, network, refused, error=None):
+        from urllib.error import HTTPError
+        def fetcher(url):
+            if url in refused:
+                raise error or HTTPError(url, 404, 'Not Found', None, None)
+            return network[url]
+        return fetcher
+
+    def test_refused_download_is_a_warning_not_a_failure(self):
+        c, n = self.setup_remote({'One': 'DOMAIN,good.invalid\n', 'Two': 'DOMAIN,other.invalid\n'},
+                                 {'One': 'DOMAIN,good.invalid\n', 'Two': 'DOMAIN,other.invalid\n'})
+        old_one = (self.root / 'rules/One.list').read_bytes()
+        summary = self.root / 'summary.md'
+        with patch.dict(os.environ, {'GITHUB_STEP_SUMMARY': str(summary)}):
+            code, report = self.execute_with(c, self.refusing(n, {'https://magicrule.pages.dev/data/One.list'}))
+        self.assertEqual(code, 0)
+        self.assertEqual(report['lists']['One']['status'], 'unavailable')
+        self.assertEqual(report['upstream_unavailable'], ['One'])
+        self.assertEqual(report['lists']['Two']['status'], 'updated')
+        self.assertEqual((self.root / 'rules/One.list').read_bytes(), old_one)
+        text = summary.read_text(encoding='utf-8')
+        self.assertIn('上游不可用，保留旧版', text)
+        self.assertIn('One', text)
+
+    def test_refused_download_does_not_hide_a_blocked_list(self):
+        c, n = self.setup_remote({'One': 'DOMAIN,good.invalid\n', 'Two': 'DOMAIN,other.invalid\n'},
+                                 {'One': 'DOMAIN,good.invalid\n', 'Two': 'DOMAIN,other.invalid\nDOMAIN,new.invalid\n'})
+        code, report = self.execute_with(c, self.refusing(n, {'https://magicrule.pages.dev/data/One.list'}))
+        self.assertEqual(code, 1)
+        self.assertEqual(report['lists']['One']['status'], 'unavailable')
+        self.assertEqual(report['lists']['Two']['unknown_rules'], ['DOMAIN,new.invalid'])
+
+    def test_tls_failure_is_never_treated_as_unavailable(self):
+        import ssl
+        from urllib.error import URLError
+        tls = URLError(ssl.SSLCertVerificationError('certificate verify failed'))
+        self.assertFalse(update.upstream_unavailable(tls))
+        self.assertFalse(update.upstream_unavailable(ssl.SSLError('bad')))
+        self.assertFalse(update.upstream_unavailable(UnsafeRules('x')))
+        self.assertFalse(update.upstream_unavailable(KeyError('x')))
+        self.assertTrue(update.upstream_unavailable(URLError('refused')))
+        self.assertTrue(update.upstream_unavailable(TimeoutError()))
+        c, n = self.setup_remote({'One': 'DOMAIN,good.invalid\n'}, {'One': 'DOMAIN,good.invalid\n'})
+        code, report = self.execute_with(c, self.refusing(n, {'https://magicrule.pages.dev/data/One.list'}, tls))
+        self.assertEqual(code, 1)
+        self.assertEqual(report['lists']['One']['status'], 'failed')
+
+    def test_preview_labels_refused_downloads(self):
+        c, n = self.setup_remote({'One': 'DOMAIN,good.invalid\n'}, {'One': 'DOMAIN,good.invalid\n'})
+        self.write('rules/One.list', 'DOMAIN,good.invalid\n')
+        report = preview.preview(c, root=self.root, fetcher=self.refusing(n, {'https://magicrule.pages.dev/data/One.list'}))
+        self.assertEqual(report['lists']['One']['status'], 'unavailable')
+
     def test_network_failure_keeps_previous_group(self):
         c, n = self.setup_remote({'One': 'DOMAIN,good.invalid\n'}, {'One': 'DOMAIN,good.invalid\n'})
         before = self.snapshot()

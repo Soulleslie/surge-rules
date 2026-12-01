@@ -55,7 +55,7 @@ Per-list options in `sources.json` (stored as single-line compact JSON):
 CI must never change `safety/`, and nothing may widen an allowlist automatically. To approve or quarantine rules:
 
 1. Run `scripts/preview.py` (or read the `sync-review-*` Actions report) to get `unknown_rules`.
-2. Gather evidence from the original sources named in the upstream index row's `providers`, for example v2fly, Sukka `ruleset.skk.moe`, Loyalsoldier, blackmatrix7 or ACL4SSR. Earlier decisions in `safety/reviews/*.json` show the expected standard:
+2. Gather evidence from the list's original sources, for example v2fly, Sukka `ruleset.skk.moe`, Loyalsoldier, blackmatrix7 or ACL4SSR. The upstream index no longer has a `providers` field (removed 2026-11-28); use the `source_catalog` and evidence URLs in earlier `safety/reviews/*.json` for the same list. Earlier decisions in `safety/reviews/*.json` show the expected standard:
    - Approve only when a source contains the exact rule, it has no Sukka reject-list match, and the domain resolves in public DNS.
    - For China IPs, APNIC RDAP and GeoLite must both say CN.
    - Keywords and broadened parent suffixes need explicit corroboration.
@@ -66,9 +66,10 @@ CI must never change `safety/`, and nothing may widen an allowlist automatically
 
 A new list needs a `sources.json` entry, an allowlist, a `policy.json` entry and an existing `rules/<Name>.list`. The pre-sync tests require every configured list to have published output; `Policy.clean` can generate it.
 
-## Current operational constraints (as of 2026-11-28)
+## Current operational constraints (as of 2026-12-01)
 
-- **Upstream access.** MagicRule manifests return 403 with `x-magicrule-block-reason: turnstile-required`, so every MagicRule list uses `artifact_url`. GitHub Actions runners get 403 even for artifacts (and other environments have seen 429), so the scheduled sync (00:17 UTC) fails closed every day for those lists. China comes from GitHub (Rabbit-Spec/Surge) and does update in Actions.
+- **Upstream access.** MagicRule manifests return 403 with `x-magicrule-block-reason: turnstile-required`, and since 2026-11-28 the index has no `manifest` or `providers` fields, so every MagicRule list uses `artifact_url`. GitHub Actions runners get errors even for artifacts (403, then 404 from 2026-12-01; other environments have seen 429), so the scheduled sync (00:17 UTC) keeps the old output for those lists every day. China comes from GitHub (Rabbit-Spec/Surge) and does update in Actions.
+- **Failure classes.** `update.upstream_unavailable()` treats HTTP errors, refused or lost connections and timeouts as `unavailable`: old output kept, a `::warning::` and a job-summary line, exit code unaffected. Everything else (unknown rules, guard or checksum failures, conversion errors, TLS verification failures) still exits 1 and turns the run red. `preview.py` exits 1 for both.
 - **Manual sync.** Run the real sync elsewhere and open a PR containing only `rules/` and `clash/` changes. Such a PR does not trigger `sync.yml`. Merging changes under `scripts/`, `safety/`, `tests/`, `custom/` or `sources.json` does trigger it.
 - **Don't route around upstream blocking.** No other User-Agents, no probing alternate hosts for manifests, no proxies.
 - **Stale hints.** The upstream index can run ahead of the published file. A `stale_hint` with the same link still on the site means the upstream hasn't published yet; it doesn't mean the URL is stale.

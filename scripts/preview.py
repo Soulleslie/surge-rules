@@ -38,7 +38,8 @@ def preview(config, *, root=ROOT, fetcher=update.fetch, trusted_fetcher=None):
             item['status'] = 'changed' if fresh != published else 'same'
         except Exception as exc:
             item.update(getattr(exc, 'detail', {}))
-            item.update(status='blocked', error=str(exc), unknown_rules=list(getattr(exc, 'unknown', [])))
+            status = 'unavailable' if update.upstream_unavailable(exc) else 'blocked'
+            item.update(status=status, error=str(exc), unknown_rules=list(getattr(exc, 'unknown', [])))
         report['lists'][name] = item
     return report
 
@@ -49,7 +50,7 @@ def show(report):
         line = f'{status.upper():8} {name}'
         if status == 'changed':
             line += f'  +{len(item["added"])} -{len(item["removed"])}'
-        elif status == 'blocked':
+        elif status in ('blocked', 'unavailable'):
             line += f'  {item["error"]}'
         print(line)
         for rule in item.get('unknown_rules', []):
@@ -76,7 +77,8 @@ def main():
     show(report)
     if args.json:
         Path(args.json).write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    return 1 if any(item['status'] == 'blocked' for item in report['lists'].values()) else 0
+    # Locally a failed download needs attention too, so both count.
+    return 1 if any(item['status'] in ('blocked', 'unavailable') for item in report['lists'].values()) else 0
 
 
 if __name__ == '__main__':

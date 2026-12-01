@@ -2,7 +2,7 @@
 
 每天北京时间 08:17 从 [MagicRule](https://magicrule.pages.dev/) 同步经过本地审核的 Surge 规则，并生成 Clash 产物。GitHub Actions 调度可能延迟，也可在 Actions → Sync rules → Run workflow 手动运行。
 
-> 自 2026-11-28 起，上游对 GitHub Actions 运行环境的下载请求返回 HTTP 403，定时同步会失败并保留旧版。在此期间改为在其他环境中按下文“本地手动同步”运行，通过 PR 提交 `rules/` 和 `clash/` 的变化。
+> 自 2026-11-28 起，MagicRule 拒绝 GitHub Actions 运行环境的下载请求（先是 HTTP 403，2026-12-01 起为 404），这些列表在定时同步中下载失败、保留旧版；同步把这类“上游不可用”记为警告，并写入运行页面的摘要，不再把整个任务标红。在此期间改为在其他环境中按下文“本地手动同步”运行，通过 PR 提交 `rules/` 和 `clash/` 的变化。China 改用 GitHub 上的来源（见下文），仍会每天自动更新。另外，2026-11-28 起上游索引不再提供 `manifest` 和 `providers` 字段；同步不依赖它们，过期提示所需的更新时间和条数仍在。
 
 PR 会自动运行离线单元测试（`.github/workflows/test.yml`），不下载上游，也不提交文件。
 
@@ -18,7 +18,7 @@ PR 会自动运行离线单元测试（`.github/workflows/test.yml`），不下�
 
 这是一种保守的自动同步：允许已批准内容的更新和小范围删除；新的域名、IP 或匹配类型必须先人工审核。不能保证每个历史条目的业务归属永远正确，也不能保证上游永不出错。任何新增项都不会因为上游重新生成而自动获得信任。
 
-每次运行把隔离数量、完整的 `quarantined_rules` 域名/IP 清单、`unknown_rules` 待审核新增条目和失败原因上传为 Actions 的 `sync-review-*` artifact；有列表被拦截时任务标红，其余成功列表可正常提交。同步必须通过测试、白名单校验和 Clash 转换，才一起替换单个列表的 Surge/Clash 产物。
+每次运行把隔离数量、完整的 `quarantined_rules` 域名/IP 清单、`unknown_rules` 待审核新增条目和失败原因上传为 Actions 的 `sync-review-*` artifact；有列表被拦截（出现未审核新增、校验或转换失败）时任务标红；只是上游拒绝访问或无法连接时记为警告，不标红；其余成功列表都可正常提交。TLS 证书校验失败不算“上游不可用”，仍会标红。同步必须通过测试、白名单校验和 Clash 转换，才一起替换单个列表的 Surge/Clash 产物。
 
 要同步哪些规则，在 `sources.json` 里配置：
 
@@ -59,7 +59,7 @@ python3 -B scripts/sync.py --mihomo /path/to/mihomo --report /tmp/sync-report.js
 python3 -B tests/smoke_mihomo.py --mihomo /path/to/mihomo
 ```
 
-此命令同时生成 Surge 与 Clash。旧的无参数 `python3 scripts/sync.py` 不再允许只覆盖 Surge 文件。每个列表下载失败、校验不符、出现未审核新增或转换失败时保留旧版，其他列表照常处理，退出码为 1。请检查报告和 Git 差异后再提交。
+此命令同时生成 Surge 与 Clash。旧的无参数 `python3 scripts/sync.py` 不再允许只覆盖 Surge 文件。每个列表下载失败、校验不符、出现未审核新增或转换失败时保留旧版，其他列表照常处理。出现校验不符、未审核新增或转换失败时退出码为 1；仅因上游拒绝访问或无法连接而下载失败的列表记为 `unavailable` 并打印警告，不影响退出码。请检查报告和 Git 差异后再提交。
 
 ## Clash（mihomo）
 
