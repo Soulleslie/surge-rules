@@ -2,19 +2,17 @@
 
 每天北京时间 0:00 在 GitHub Actions 中自动同步 31 个 Surge 规则列表，并同时生成 Clash（mihomo）产物：
 
-- 除 China 外的 30 个列表从原始来源重建：即 [MagicRule](https://magicrule.pages.dev/) 当初汇总的 v2fly、Sukka、Loyalsoldier、blackmatrix7、ACL4SSR 等来源，见下文“原始来源重建”。
+- 除 China 外的 30 个列表从各自的原始来源（v2fly、Sukka、Loyalsoldier、blackmatrix7、ACL4SSR 等）重建，见下文“规则来源与重建”。
 - China 来自 Rabbit-Spec，见下文。
-- 所有来源都从 GitHub 下载，不再依赖 MagicRule。
+- 所有来源都从 GitHub（`raw.githubusercontent.com`）下载。
 
 GitHub Actions 调度可能延迟，整点最拥挤，常延后几分钟到几十分钟。也可以在 Actions → Sync rules → Run workflow 手动运行。
-
-> 2026-11-28 起，MagicRule 拒绝 GitHub Actions 的下载请求，并要求人机验证。因此 2026-12-01 起改为从原始来源重建，MagicRule 的下载和校验代码已经移除。
 
 PR 会自动运行离线单元测试（`.github/workflows/test.yml`），不下载任何来源，也不提交文件。Dependabot（`.github/dependabot.yml`）每周检查工作流用到的 GitHub Actions 是否有新版本，有则开 PR，需要你确认后合并。
 
 ## 安全设计
 
-上游曾把广告规则追加到 Apple、Lan、Telegram、GlobalMedia、Speedtest，所以每个列表都有 `safety/approved/` 中独立、固定的逐条白名单。五个受影响列表已对照各自原始来源重审，记录在 `safety/review.json`。
+曾有上游把广告规则混进 Apple、Lan、Telegram、GlobalMedia、Speedtest，所以每个列表都有 `safety/approved/` 中独立、固定的逐条白名单。五个受影响列表已对照各自原始来源重审，记录在 `safety/review.json`。
 
 - `safety/` 中的白名单、隔离文件、来源清单和审核记录都在 `safety/policy.json` 中固定了 SHA-256。同步任务只提交 `rules/` 和 `clash/`，不能修改或扩大白名单。
 - 规则类型和 `no-resolve` 参数也是审核身份的一部分，审核结果只对指定的列表有效。
@@ -53,20 +51,16 @@ RULE-SET:https://raw.githubusercontent.com/Soulleslie/surge-rules/refs/heads/mai
 
 列表约 3 MB、11 万条，用于 `[Host]` DNS 映射时负担比原来大得多；如设备性能有限，可只在 `[Rule]` 中使用。
 
-## 原始来源重建
+## 规则来源与重建
 
-按用户 2026-12-01 的决定，除 China 外的列表不再经过 MagicRule，改为直接从 MagicRule 当初汇总的原始来源重建，以便 GitHub Actions 每天自动更新，同时尽量保持现有分流不变。
+自 2026-12-01 起，按用户的决定，除 China 外的列表都直接从原始来源重建，以便 GitHub Actions 每天自动更新，同时尽量保持原有分流不变。
 
 - 来源清单是 `safety/providers.json`，由 `safety/policy.json` 固定校验和。
   - 共列出 30 个列表的 118 个来源文件（Sukka、Loyalsoldier、blackmatrix7、ACL4SSR 等），其中 24 个列表另外使用 v2fly 的对应类别。
-  - 来源取自 MagicRule 索引 2026-11-27 的 `providers` 字段。Sukka 的来源改用内容相同的 GitHub 镜像 SukkaLab/ruleset.skk.moe；Telegram 官方 CIDR 地址已被其他来源完整包含，不再使用；TestFlight 使用 blackmatrix7。
+  - Sukka 的规则使用其 GitHub 镜像 SukkaLab/ruleset.skk.moe；TestFlight 使用 blackmatrix7。
 - 只从 `raw.githubusercontent.com` 下载，不允许重定向，单个文件不超过 16 MiB。
 - 在 `sources.json` 中，除 China 外的每个列表都必须配置 `"rebuild": true`，并且只能使用下文列出的配置项。
-- 切换分四步完成，每一步都单独开 PR，由用户确认后合并：
-  - 先切换无需审核、也不删除规则的 15 个列表（Bybit、Cloudflare、Cryptocurrency、Discord、Epic、Facebook、Nintendo、PayPal、Reddit、Sony、Spotify、Twitch、Twitter、YouTube、YouTubeMusic）；
-  - 再由用户一次性审核其余 14 个列表中暂扣的 145 条，批准 131 条、隔离 14 条（`safety/reviews/2026-12-01-rebuild-held-review.json`），然后切换这 14 个列表。来源中已没有、且没有其他规则覆盖的 12 条规则，按用户决定删除；
-  - 然后切换 Global，见下文；
-  - 最后移除 MagicRule 的下载代码和说明。
+- 改为重建时，用户一次性审核了各列表暂扣的 145 条规则，批准 131 条、隔离 14 条（`safety/reviews/2026-12-01-rebuild-held-review.json`）。来源中已没有、且没有其他规则覆盖的 12 条规则，按用户决定删除。
 
 重建时，每条规则按以下方式处理：
 
@@ -83,14 +77,14 @@ RULE-SET:https://raw.githubusercontent.com/Soulleslie/surge-rules/refs/heads/mai
 
 Global 是兜底前的大列表（用户的兜底规则 FINAL 走代理），规则略有不同：
 
-- **来源：** MagicRule 索引记录的 8 个来源，加上 ACL4SSR 的 `ProxyGFWlist.list`。索引里漏记了这个来源，现有 Global 中 2,092 条规则只能在它里面找到。
+- **来源：** Hackl0us `foreign.list`、Loyalsoldier `proxy.txt`、sve1r `Global.list`、Sukka 的 5 个文件（`cdn` 两个、`global`、`apple_services`、`microsoft`），以及 ACL4SSR 的 `ProxyGFWlist.list`（原有 Global 中有 2,092 条规则只出现在这个文件里）。
 - **跳过而不拦截：** Global 的来源每天变化大。新出现的规则如果已被其他列表（含 China）覆盖、会吸走其他列表的域名，或命中广告拒绝列表，就直接跳过、不发布，不会拦下 Global；报告中记为 `skipped_new_rules`。这两个开关（`skip_new_covered`、`skip_new_rejected`）只用于 Global。其他类型的新增照常暂停等审核。
-- **切换时的结果（2026-12-01）：**
+- **改为重建时的结果（2026-12-01）：**
   - 自动新增 8,210 条，其中 3,231 条是新的匹配；跳过 2,470 条。
   - 暂扣的 98 条由用户审核：批准 79 条单级后缀（如 `hk`、`jp`、`google`），隔离 16 条 IP 段和 3 个关键词（`safety/reviews/2026-12-01-global-rebuild-review.json`）。
   - 来源中已没有、也不被其他列表覆盖的 28 条被删除，它们会由走代理的兜底规则处理。
 
-重建产物的文件头不含运行时间，规则不变时不会产生提交。切换前已在仓库副本上对各列表强制重建：结果与事先的模拟逐条一致，连续运行两次结果不变；切换后的产物也与“模拟结果加上审核批准的规则”逐条一致。
+重建产物的文件头不含运行时间，规则不变时不会产生提交。改为重建前已在仓库副本上对各列表强制重建：结果与事先的模拟逐条一致，连续运行两次结果不变；正式发布的产物也与“模拟结果加上审核批准的规则”逐条一致。
 
 一次同步要从 `raw.githubusercontent.com` 下载约 230 个文件（包括 v2fly 类别递归引用的约 110 个文件）。同一环境短时间内多次运行可能被 GitHub 限流（HTTP 429）；重试后仍失败的列表记为“上游不可用”、保留旧版，下次同步再更新。
 
