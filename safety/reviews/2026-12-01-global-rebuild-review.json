@@ -1,0 +1,1209 @@
+{
+  "reviewed_at": "2026-12-01",
+  "baseline_commit": "f8dae44",
+  "list": "Global",
+  "summary": "Global 改为原始来源重建：8 个 MagicRule 索引来源加 ACL4SSR ProxyGFWlist；一次性审核暂扣的 98 条（批准 79 条单级后缀，隔离 16 条 IP 段和 3 个关键词）。",
+  "authorization": "user decision in session on 2026-12-01: FINAL goes through the proxy; sources = 8 indexed + ACL4SSR ProxyGFWlist; new Global rules covered by another list or matching a reject list are skipped; approve the 79 single-label suffixes, quarantine the other 19",
+  "notes": [
+    "重建后 28 条规则在来源中已没有、也不被其他列表覆盖，会被删除；兜底规则走代理，实际走向不变。"
+  ],
+  "source_catalog": {
+    "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list": "c54881610a8c4c6d83289688514de097726ed1239afd652ff813bb85efa65560",
+    "https://raw.githubusercontent.com/Hackl0us/SS-Rule-Snippet/master/Rulesets/Surge/Basic/foreign.list": "0e9fa5ace2917751ea1c34bcf25feb1c8c44952b39078d211dfacd2624247be7",
+    "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt": "338150ec9cd2f18dc9c3d5d9e1dafc0908ccd58dc0f4451d23aeb9da66109ef2",
+    "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/domainset/cdn.conf": "2852c74e021a89614594db9dfb07034ef5b9dfb4233083201ad04aa1b2ada48f",
+    "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/apple_services.conf": "b667482fb6d54a362d366f64c8cbc7156666e86a6c3d4e78ebd5d902bfd049a9",
+    "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/cdn.conf": "1c2ed9e3409a11d783f9320d7a5e6036bf35ac9e4d74c7bc9722d6db4977cd7a",
+    "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/global.conf": "2b3274c7908b319133f49b5acc838bbb791d6e0d000756e540eebc6897bea519",
+    "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/microsoft.conf": "3de90401acbd7b9d4ea9cd4b81569ad719060530e7018a0ad5b4aa26d8341f76",
+    "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Region/Global.list": "9dbd5581cb3b553036f09fc458ef7c91a6414b3968194ecf4c10f43c703471ec"
+  },
+  "decisions": [
+    {
+      "list": "Global",
+      "rule": "DOMAIN-KEYWORD,-cdn.eporner.com",
+      "decision": "quarantined",
+      "reason": "关键词范围过宽或写法异常",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/cdn.conf"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-KEYWORD,-thumbs.pornhost.com",
+      "decision": "quarantined",
+      "reason": "关键词范围过宽或写法异常",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/cdn.conf"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-KEYWORD,microsoft",
+      "decision": "quarantined",
+      "reason": "关键词范围过宽或写法异常",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/microsoft.conf"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,adult",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,amazon",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,android",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,apple",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,azure",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,bbc",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,bing",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,bloomberg",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,bmw",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,bridgestone",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,ca",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list",
+          "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/global.conf"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,canon",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,cern",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,cisco",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,dclk",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,dell",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,eu",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list",
+          "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/global.conf"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,flickr",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,fox",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,gbiz",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,gmail",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,gmo",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,godaddy",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,google",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list",
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,gucci",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,guge",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,hangout",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,hbo",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,hk",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list",
+          "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/global.conf"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,hkt",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,hotmail",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,hsbc",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,ibm",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,imdb",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,intuit",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,java",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,jp",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list",
+          "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/global.conf"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,kindle",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,kr",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list",
+          "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/global.conf"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,microsoft",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,mini",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,mit",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,ms",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/global.conf"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,nexus",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,nhk",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,nico",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,nike",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,office",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,oracle",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,panasonic",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,pccw",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,playstation",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,porn",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,samsung",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,sg",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list",
+          "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/global.conf"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,sky",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,skype",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,softbank",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,sony",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,target",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,tw",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list",
+          "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/global.conf"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,uk",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list",
+          "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/global.conf"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,us",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list",
+          "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/global.conf"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,volvo",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,walmart",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,weather",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,weatherchannel",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,windows",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,xbox",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,xn--cckwcxetd",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,xn--cg4bki",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,xn--flw351e",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,xn--jlq480n2rg",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,xn--qcka1pmc",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,yahoo",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,yamaxun",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,yandex",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,youtube",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "DOMAIN-SUFFIX,zappos",
+      "decision": "user-approved",
+      "reason": "用户决定保留：单级后缀（兜底规则走代理，影响有限）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "IP-CIDR,103.2.28.0/24,no-resolve",
+      "decision": "quarantined",
+      "reason": "来自 ACL4SSR 的旧 IP 段，范围或写法不可靠（含苹果整段 17.0.0.0/8）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "IP-CIDR,103.2.30.0/23,no-resolve",
+      "decision": "quarantined",
+      "reason": "来自 ACL4SSR 的旧 IP 段，范围或写法不可靠（含苹果整段 17.0.0.0/8）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "IP-CIDR,108.168.174.0/16,no-resolve",
+      "decision": "quarantined",
+      "reason": "来自 ACL4SSR 的旧 IP 段，范围或写法不可靠（含苹果整段 17.0.0.0/8）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "IP-CIDR,119.235.224.0/24,no-resolve",
+      "decision": "quarantined",
+      "reason": "来自 ACL4SSR 的旧 IP 段，范围或写法不可靠（含苹果整段 17.0.0.0/8）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "IP-CIDR,119.235.232.0/24,no-resolve",
+      "decision": "quarantined",
+      "reason": "来自 ACL4SSR 的旧 IP 段，范围或写法不可靠（含苹果整段 17.0.0.0/8）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "IP-CIDR,13.32.0.0/15,no-resolve",
+      "decision": "quarantined",
+      "reason": "来自 ACL4SSR 的旧 IP 段，范围或写法不可靠（含苹果整段 17.0.0.0/8）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "IP-CIDR,17.0.0.0/8,no-resolve",
+      "decision": "quarantined",
+      "reason": "来自 ACL4SSR 的旧 IP 段，范围或写法不可靠（含苹果整段 17.0.0.0/8）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/apple_services.conf"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "IP-CIDR,173.252.64.0/18,no-resolve",
+      "decision": "quarantined",
+      "reason": "来自 ACL4SSR 的旧 IP 段，范围或写法不可靠（含苹果整段 17.0.0.0/8）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "IP-CIDR,174.37.243.0/16,no-resolve",
+      "decision": "quarantined",
+      "reason": "来自 ACL4SSR 的旧 IP 段，范围或写法不可靠（含苹果整段 17.0.0.0/8）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "IP-CIDR,203.104.128.0/19,no-resolve",
+      "decision": "quarantined",
+      "reason": "来自 ACL4SSR 的旧 IP 段，范围或写法不可靠（含苹果整段 17.0.0.0/8）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "IP-CIDR,203.208.40.0/24,no-resolve",
+      "decision": "quarantined",
+      "reason": "来自 ACL4SSR 的旧 IP 段，范围或写法不可靠（含苹果整段 17.0.0.0/8）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "IP-CIDR,203.208.41.0/24,no-resolve",
+      "decision": "quarantined",
+      "reason": "来自 ACL4SSR 的旧 IP 段，范围或写法不可靠（含苹果整段 17.0.0.0/8）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "IP-CIDR,208.43.122.128/27,no-resolve",
+      "decision": "quarantined",
+      "reason": "来自 ACL4SSR 的旧 IP 段，范围或写法不可靠（含苹果整段 17.0.0.0/8）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "IP-CIDR,69.171.235.0/16,no-resolve",
+      "decision": "quarantined",
+      "reason": "来自 ACL4SSR 的旧 IP 段，范围或写法不可靠（含苹果整段 17.0.0.0/8）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "IP-CIDR,75.126.150.0/16,no-resolve",
+      "decision": "quarantined",
+      "reason": "来自 ACL4SSR 的旧 IP 段，范围或写法不可靠（含苹果整段 17.0.0.0/8）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list"
+        ]
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "IP-CIDR,91.108.0.0/16,no-resolve",
+      "decision": "quarantined",
+      "reason": "来自 ACL4SSR 的旧 IP 段，范围或写法不可靠（含苹果整段 17.0.0.0/8）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list"
+        ]
+      }
+    }
+  ]
+}

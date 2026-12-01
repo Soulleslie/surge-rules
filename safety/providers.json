@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "Original sources for rebuilding lists without MagicRule. Snapshot of the providers field of the MagicRule index generated 2026-11-27T21:17:27Z (the field was removed upstream on 2026-11-28); ruleset.skk.moe mapped to its identical GitHub mirror SukkaLab/ruleset.skk.moe; core.telegram.org dropped because the other Telegram sources contain all of its CIDRs; TestFlight uses blackmatrix7 (no MagicRule providers).",
+  "description": "Original sources for rebuilding lists without MagicRule. Snapshot of the providers field of the MagicRule index generated 2026-11-27T21:17:27Z (the field was removed upstream on 2026-11-28); ruleset.skk.moe mapped to its identical GitHub mirror SukkaLab/ruleset.skk.moe; core.telegram.org dropped because the other Telegram sources contain all of its CIDRs; TestFlight uses blackmatrix7 (no MagicRule providers). Global (added 2026-12-01 by user decision): its 8 indexed providers plus ACL4SSR ProxyGFWlist, which explains most Global rules missing from those 8; new rules covered by another list or matching a reject list are skipped.",
   "v2fly_base": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/",
   "reject_sources": [
     "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/domainset/reject.conf",
@@ -268,6 +268,21 @@
       "sources": [
         "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/YouTubeMusic.list"
       ]
+    },
+    "Global": {
+      "sources": [
+        "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list",
+        "https://raw.githubusercontent.com/Hackl0us/SS-Rule-Snippet/master/Rulesets/Surge/Basic/foreign.list",
+        "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt",
+        "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/domainset/cdn.conf",
+        "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/apple_services.conf",
+        "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/cdn.conf",
+        "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/global.conf",
+        "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/microsoft.conf",
+        "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Region/Global.list"
+      ],
+      "skip_new_covered": true,
+      "skip_new_rejected": true
     }
   }
 }

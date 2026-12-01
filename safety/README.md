@@ -8,11 +8,12 @@
 
 ## 原始来源重建
 
-`providers.json` 列出除 China 和 Global 外每个列表的原始来源（只允许 `raw.githubusercontent.com`）、Sukka 拒绝列表、可忽略重叠的列表（Global）和各列表的配置排除；它在 `policy.json` 的 `providers` 中固定 SHA-256 和列表数。在 `sources.json` 中设置 `"rebuild": true` 的列表改由 `Policy.clean_rebuilt` 判定（目前除 China 和 Global 外的 29 个列表都已启用）：
+`providers.json` 列出除 China 外每个列表的原始来源（只允许 `raw.githubusercontent.com`）、Sukka 拒绝列表、可忽略重叠的列表（Global）和各列表的配置排除；它在 `policy.json` 的 `providers` 中固定 SHA-256 和列表数。在 `sources.json` 中设置 `"rebuild": true` 的列表改由 `Policy.clean_rebuilt` 判定（目前除 China 外的 30 个列表都已启用）：
 
 - 白名单中的规则和该列表已发布的规则照常发布；
 - 新增的 DOMAIN、多级 DOMAIN-SUFFIX 在不命中拒绝列表、且不被其他已发布列表（Global 除外）覆盖时自动发布——这是用户 2026-12-01 授权的例外，自动发布的规则不写入白名单；
 - 其他新增条目暂停该列表，等待按下文流程人工审核；
+- 只有 Global 设置了 `skip_new_covered`、`skip_new_rejected`：它的新增规则若已被其他列表覆盖或命中拒绝列表，直接跳过、不发布，也不暂停列表；
 - 已知排除项隔离；来源中已没有的规则删除，但 `reviews/*.json` 中为该列表批准过的规则保留；保留比例下限照常适用。
 
 修改 `providers.json` 后须重新计算 `policy.json` 中的 SHA-256；增加来源或放宽自动批准范围须经用户同意。

@@ -194,7 +194,8 @@ class Policy:
         return kind == 'DOMAIN' or (kind == 'DOMAIN-SUFFIX' and '.' in value)
 
     def clean_rebuilt(self, name, candidate, *, published, excluded_by_config=frozenset(),
-                      reject_match, covering_lists, overlap_ignored=frozenset()):
+                      reject_match, covering_lists, overlap_ignored=frozenset(),
+                      skip_new_covered=False, skip_new_rejected=False):
         """Publish a list rebuilt from its pinned original sources (safety/providers.json).
 
         - Rules in the reviewed allowlist, or already published in this list, pass.
@@ -204,6 +205,10 @@ class Policy:
         - Known exclusions are quarantined; rules missing from the sources are dropped,
           except rules approved for this list by name in a pinned review file.
         - At least the retention fraction of the published list must stay.
+
+        `skip_new_covered` / `skip_new_rejected` (providers.json, Global only) leave
+        such new domain rules out silently instead of blocking the list. They only
+        ever drop new rules, never admit one.
         """
         if name not in self.approved:
             raise UnsafeRules(f'{name}: 缺少独立审核白名单')
@@ -214,16 +219,19 @@ class Policy:
         quarantined = sorted(rules & known_bad)
         rules -= known_bad
         held = {}
+        skipped = {}
         auto = set()
         for rule in rules - approved - published:
+            others = covering_lists(rule) - {name} - set(overlap_ignored) if self.auto_approvable(rule) else set()
             if not self.auto_approvable(rule):
                 held[rule] = '类型需人工审核'
             elif reject_match(rule):
-                held[rule] = '命中 Sukka 拒绝列表'
-            elif covering_lists(rule) - {name} - set(overlap_ignored):
-                held[rule] = '已被其他列表覆盖：' + '、'.join(sorted(covering_lists(rule) - {name} - set(overlap_ignored)))
+                (skipped if skip_new_rejected else held)[rule] = '命中 Sukka 拒绝列表'
+            elif others:
+                (skipped if skip_new_covered else held)[rule] = '已被其他列表覆盖：' + '、'.join(sorted(others))
             else:
                 auto.add(rule)
+        rules -= set(skipped)
         if held:
             exc = UnsafeRules(f'{len(held)} 条原始来源新增需要人工审核，保留旧版', unknown=held, quarantined=quarantined)
             exc.held_reasons = dict(sorted(held.items()))
@@ -248,6 +256,7 @@ class Policy:
             'filtered_rules': len(quarantined), 'quarantined_rules': quarantined,
             'excluded_by_config': sorted(set(candidate) & excluded_by_config),
             'auto_approved_rules': sorted(auto), 'protected_rules_kept': sorted(kept_protected),
+            'skipped_new_rules': dict(sorted(skipped.items())),
             'dropped_rules': sorted(base - final), 'rebuilt': True,
         }
 

@@ -233,6 +233,11 @@ class RebuildContext:
     def overlap_ignored(self):
         return frozenset(self.providers.get('overlap_ignored_lists', []))
 
+    def skip_options(self, name):
+        cfg = self.providers['lists'][name]
+        return {'skip_new_covered': cfg.get('skip_new_covered') is True,
+                'skip_new_rejected': cfg.get('skip_new_rejected') is True}
+
     def config_exclusions(self, name):
         """Rules removed on purpose by providers.json: other rebuilt lists and lists that cover them."""
         cfg = self.providers['lists'][name]
@@ -275,4 +280,7 @@ def load_providers(policy):
                 raise UnsafeRules(f'{name}: exclude_covered_by 只能引用其他已配置的列表')
         if not cfg.get('sources') and not cfg.get('v2fly'):
             raise UnsafeRules(f'{name}: 没有任何原始来源')
+        for key in ('skip_new_covered', 'skip_new_rejected'):
+            if key in cfg and type(cfg[key]) is not bool:
+                raise UnsafeRules(f'{name}: {key} 必须是 true 或 false')
     return data

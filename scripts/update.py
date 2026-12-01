@@ -356,7 +356,7 @@ def prepare_rebuilt(entry, policy, names, context, root):
         clean, counts = policy.clean_rebuilt(
             name, candidate, published=previous, excluded_by_config=excluded,
             reject_match=context.reject_match(), covering_lists=context.covering_lists,
-            overlap_ignored=context.overlap_ignored())
+            overlap_ignored=context.overlap_ignored(), **context.skip_options(name))
         detail.update(counts)
         with tempfile.TemporaryDirectory() as tmp:
             sync.check(entry, clean, Path(tmp) / 'not-written')
@@ -482,6 +482,17 @@ def write_summary(report):
             lines.append(f'- **{label}**（{len(groups[status])}）：{"、".join(groups[status])}')
     if report.get('fatal_error'):
         lines.append(f'- **整体失败**：{report["fatal_error"]}')
+    # Rules waiting for review, listed on the run page so nobody has to download the report.
+    for name, detail in report['lists'].items():
+        if detail.get('status') != 'failed':
+            continue
+        lines += ['', f'### {name}：{detail.get("error", "")}']
+        reasons = detail.get('held_reasons', {})
+        unknown = detail.get('unknown_rules', [])
+        for rule in unknown[:100]:
+            lines.append(f'- `{rule}`' + (f'（{reasons[rule]}）' if rule in reasons else ''))
+        if len(unknown) > 100:
+            lines.append(f'- ……另有 {len(unknown) - 100} 条，见 sync-review 报告')
     try:
         with open(path, 'a', encoding='utf-8') as stream:
             stream.write('\n'.join(lines) + '\n')
