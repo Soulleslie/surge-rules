@@ -114,7 +114,10 @@ def main() -> int:
         try:
             if source.parent == ROOT / 'rules':
                 text = source.read_text(encoding='utf-8')
-                clean, _ = policy.clean(source.stem, text)
+                if source.stem in policy.trusted:
+                    clean, _ = policy.clean_trusted(source.stem, text)
+                else:
+                    clean, _ = policy.clean(source.stem, text)
                 if set(parse(text)) != set(parse(clean)):
                     raise ValueError('源文件仍含隔离条目；必须先通过安全同步清理')
             print(f"OK    {label:28} -> {' '.join(build(mihomo, source))}")

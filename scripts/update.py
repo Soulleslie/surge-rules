@@ -14,7 +14,7 @@ from urllib.parse import urlsplit
 import clash
 import sync
 from artifacts import publish
-from safety import Policy, UnsafeRules
+from safety import Policy, UnsafeRules, parse
 
 ROOT = Path(__file__).resolve().parent.parent
 DOWNLOAD_HOSTS = {'magicrule.pages.dev', 'rule-26r.pages.dev'}
@@ -42,6 +42,25 @@ def fetch(url):
         data = resp.read(8 * 1024 * 1024 + 1)
     if len(data) > 8 * 1024 * 1024:
         raise UnsafeRules('下载超过 8 MiB 上限')
+    return data
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise UnsafeRules('trusted_upstream 不允许重定向')
+
+
+def fetch_trusted(url):
+    """Fetch the exact trusted_upstream URL pinned in safety/policy.json, without redirects."""
+    p = urlsplit(url)
+    if (p.scheme != 'https' or p.hostname != 'raw.githubusercontent.com' or p.port is not None
+            or p.username or p.password or p.query or p.fragment):
+        raise UnsafeRules('拒绝非预期的 trusted_upstream 地址')
+    req = urllib.request.Request(url, headers={'User-Agent': 'surge-rules-updater', 'Cache-Control': 'no-cache'})
+    with urllib.request.build_opener(NoRedirect()).open(req, timeout=60) as resp:
+        data = resp.read(16 * 1024 * 1024 + 1)
+    if len(data) > 16 * 1024 * 1024:
+        raise UnsafeRules('下载超过 16 MiB 上限')
     return data
 
 
@@ -255,25 +274,48 @@ def validated_entries(config, policy, root):
         clash_enabled(entry)
         excluded_rules(entry, policy, names)
         configured_artifact(entry)
+        if name in policy.trusted and any(k in entry for k in ('artifact_url', 'exclude_lists', 'drop_bare_suffix')):
+            raise UnsafeRules(f'{name}: trusted_upstream 列表不能同时配置 artifact_url、exclude_lists 或 drop_bare_suffix')
     return entries, names
 
 
-def load_index(config, entries, fetcher):
-    """Return (index, available). Required only for lists without a fixed artifact_url."""
+def load_index(config, entries, fetcher, trusted=frozenset()):
+    """Return (index, available). Required only for lists without artifact_url or trusted_upstream."""
     index = {}
     try:
         for row in json.loads(fetcher(checked_url(config['index']))).get('rules', []):
             index.setdefault(row.get('name'), []).append(row)
     except Exception:
-        if any(configured_artifact(entry) is None for entry in entries):
+        if any(configured_artifact(e) is None and e['name'] not in trusted for e in entries):
             raise
         return {}, False
     return index, True
 
 
-def prepare(entry, index, fetcher, policy, names):
+def prepare_trusted(entry, policy, trusted_fetcher, root):
+    """Download the pinned trusted_upstream list and apply its structural guards."""
+    name = entry['name']
+    url = policy.trusted[name]['url']
+    detail = {'source': url, 'integrity_verification': 'trusted-upstream'}
+    try:
+        text = trusted_fetcher(url).decode('utf-8')
+        published = root / entry['output']
+        previous = len(parse(published.read_text(encoding='utf-8'))) if published.exists() else None
+        clean, counts = policy.clean_trusted(name, text, previous=previous)
+        detail.update(counts)
+        with tempfile.TemporaryDirectory() as tmp:
+            sync.check(entry, clean, Path(tmp) / 'not-written')
+    except Exception as exc:
+        exc.detail = detail
+        raise
+    return clean, detail
+
+
+def prepare(entry, index, fetcher, policy, names, *, root=ROOT, trusted_fetcher=None):
     """Download, verify and clean one list. Writes nothing."""
     name = entry['name']
+    if name in policy.trusted:
+        return prepare_trusted(entry, policy, trusted_fetcher or fetch_trusted, root)
     text, url, verification = candidate(entry, index, fetcher)
     detail = {'source': url, 'integrity_verification': verification}
     if verification == 'fixed-artifact' and len(index.get(name, [])) == 1:
@@ -294,19 +336,22 @@ def prepare(entry, index, fetcher, policy, names):
     return clean, detail
 
 
-def run(config, mihomo, report_path, *, root=ROOT, fetcher=fetch):
+def run(config, mihomo, report_path, *, root=ROOT, fetcher=fetch, trusted_fetcher=None):
     report = {'lists': {}, 'fatal_error': None}
     failed = False
+    # Tests pass one fake fetcher for everything; production uses the separate trusted fetcher.
+    trusted_fetcher = trusted_fetcher or (fetch_trusted if fetcher is fetch else fetcher)
     try:
         policy = Policy(root)
         entries, names = validated_entries(config, policy, root)
-        index, report['index_available'] = load_index(config, entries, fetcher)
+        index, report['index_available'] = load_index(config, entries, fetcher, frozenset(policy.trusted))
         for entry in entries:
             name = entry['name']
             detail = {'status': 'failed'}
             report['lists'][name] = detail
             try:
-                clean, prepared = prepare(entry, index, fetcher, policy, names)
+                clean, prepared = prepare(entry, index, fetcher, policy, names,
+                                          root=root, trusted_fetcher=trusted_fetcher)
                 detail.update(prepared)
                 if 'stale_hint' in detail:
                     print(f'::warning title={name} may be stale::{detail["stale_hint"]}')

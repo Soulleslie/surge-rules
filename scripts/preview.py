@@ -18,17 +18,19 @@ from safety import Policy, parse
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def preview(config, *, root=ROOT, fetcher=update.fetch):
+def preview(config, *, root=ROOT, fetcher=update.fetch, trusted_fetcher=None):
+    trusted_fetcher = trusted_fetcher or (update.fetch_trusted if fetcher is update.fetch else fetcher)
     policy = Policy(root)
     entries, names = update.validated_entries(config, policy, root)
-    index, available = update.load_index(config, entries, fetcher)
+    index, available = update.load_index(config, entries, fetcher, frozenset(policy.trusted))
     report = {'index_available': available, 'lists': {}}
     for entry in entries:
         name = entry['name']
         published = set(parse((root / entry['output']).read_text(encoding='utf-8')))
         item = {}
         try:
-            clean, detail = update.prepare(entry, index, fetcher, policy, names)
+            clean, detail = update.prepare(entry, index, fetcher, policy, names,
+                                           root=root, trusted_fetcher=trusted_fetcher)
             item.update(detail)
             fresh = set(parse(clean))
             item['added'] = sorted(fresh - published)

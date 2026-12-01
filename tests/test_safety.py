@@ -40,6 +40,127 @@ class RepositoryCase(unittest.TestCase):
         return Policy(self.root)
 
 
+class TrustedUpstreamTests(RepositoryCase):
+    URL = 'https://raw.githubusercontent.com/Example/Rules/Master/China.list'
+    BASE = ''.join(f'DOMAIN-SUFFIX,site{i}.invalid\n' for i in range(1200))
+
+    def trusted_policy(self, **overrides):
+        never = self.write('safety/never-direct.list', 'google.com\nopenai.com\n')
+        cfg = {'url': self.URL, 'types': ['DOMAIN', 'DOMAIN-SUFFIX', 'DOMAIN-KEYWORD'],
+               'min_rules': 1000, 'max_rules': 2000, 'max_drop_fraction': 0.1,
+               'never_direct': {'path': 'safety/never-direct.list',
+                                'sha256': hashlib.sha256(never.read_bytes()).hexdigest(), 'count': 2}}
+        cfg.update(overrides)
+        self.policy({'China': 'DOMAIN-SUFFIX,old.invalid\n'})
+        config = json.loads((self.root / 'safety/policy.json').read_text())
+        config['lists']['China']['trusted_upstream'] = cfg
+        self.write('safety/policy.json', json.dumps(config))
+        return Policy(self.root)
+
+    def test_accepts_unreviewed_domains_and_removes_known_exclusions(self):
+        policy = self.trusted_policy()
+        text = '# NAME: x\n# UPDATED: 2026.12.01 00:40:22\n' + self.BASE + 'DOMAIN-SUFFIX,ad.invalid\nDOMAIN-KEYWORD,pokemon\n'
+        clean, report = policy.clean_trusted('China', text)
+        self.assertEqual(report['accepted_rules'], 1201)
+        self.assertEqual(report['quarantined_rules'], ['DOMAIN-SUFFIX,ad.invalid'])
+        self.assertNotIn('ad.invalid', clean)
+        self.assertIn('# UPDATED: 2026-12-01 00:40:22\n', clean)
+        self.assertIn('# DOMAIN-SUFFIX: 1200\n', clean)
+        self.assertIn(f'# REPO: {self.URL}\n', clean)
+
+    def test_per_list_approval_overrides_global_exclusion(self):
+        policy = self.trusted_policy()
+        config = json.loads((self.root / 'safety/policy.json').read_text())
+        approved = self.write('safety/approved/China.list', 'DOMAIN-SUFFIX,ad.invalid\n')
+        config['lists']['China'].update(sha256=hashlib.sha256(approved.read_bytes()).hexdigest(), count=1)
+        self.write('safety/policy.json', json.dumps(config))
+        clean, report = Policy(self.root).clean_trusted('China', self.BASE + 'DOMAIN-SUFFIX,ad.invalid\n')
+        self.assertIn('DOMAIN-SUFFIX,ad.invalid', clean)
+        self.assertEqual(report['quarantined_rules'], [])
+
+    def test_non_domain_rule_types_block_the_list(self):
+        policy = self.trusted_policy()
+        for extra in ('IP-CIDR,10.0.0.0/8,no-resolve', 'USER-AGENT,Example*', 'PROCESS-NAME,example'):
+            with self.subTest(extra=extra), self.assertRaises(UnsafeRules) as result:
+                policy.clean_trusted('China', self.BASE + extra + '\n')
+            self.assertEqual(len(result.exception.unknown), 1)
+
+    def test_rule_sending_a_never_direct_host_direct_blocks_the_list(self):
+        policy = self.trusted_policy()
+        for extra in ('DOMAIN-SUFFIX,google.com', 'DOMAIN-SUFFIX,com', 'DOMAIN,openai.com', 'DOMAIN-KEYWORD,googl'):
+            with self.subTest(extra=extra), self.assertRaises(UnsafeRules) as result:
+                policy.clean_trusted('China', self.BASE + extra + '\n')
+            self.assertEqual(result.exception.unknown, [extra])
+        # A narrower rule that cannot match the guarded host itself is fine.
+        policy.clean_trusted('China', self.BASE + 'DOMAIN,ads.google.com\n')
+
+    def test_count_bounds_and_per_run_drop_block_the_list(self):
+        policy = self.trusted_policy()
+        with self.assertRaises(UnsafeRules):
+            policy.clean_trusted('China', ''.join(self.BASE.splitlines(True)[:999]))
+        with self.assertRaises(UnsafeRules):
+            policy.clean_trusted('China', self.BASE + ''.join(f'DOMAIN,more{i}.invalid\n' for i in range(801)))
+        with self.assertRaises(UnsafeRules):
+            policy.clean_trusted('China', ''.join(self.BASE.splitlines(True)[:1079]), previous=1200)
+        policy.clean_trusted('China', ''.join(self.BASE.splitlines(True)[:1080]), previous=1200)
+
+    def test_invalid_trusted_configuration_fails_closed(self):
+        bad = ({'url': 'https://example.com/China.list'}, {'url': self.URL + '?x=1'},
+               {'url': 'http://raw.githubusercontent.com/Example/Rules/Master/China.list'},
+               {'types': ['DOMAIN', 'IP-CIDR']}, {'types': []}, {'max_drop_fraction': 0.2},
+               {'min_rules': 10}, {'max_rules': 1000})
+        for overrides in bad:
+            with self.subTest(overrides=overrides), self.assertRaises(UnsafeRules):
+                self.trusted_policy(**overrides)
+        with self.assertRaises(UnsafeRules):
+            self.trusted_policy(never_direct={'path': 'safety/never-direct.list', 'sha256': '0' * 64, 'count': 2})
+
+    def test_trusted_fetcher_only_accepts_raw_github_urls(self):
+        for url in ('https://evil.invalid/China.list', 'http://raw.githubusercontent.com/a/b/c.list',
+                    'https://raw.githubusercontent.com/a/b/c.list?x=1', 'https://user@raw.githubusercontent.com/a.list'):
+            with self.subTest(url=url), self.assertRaises(UnsafeRules):
+                update.fetch_trusted(url)
+
+    def pipeline_config(self, policy_overrides=None):
+        self.trusted_policy(**(policy_overrides or {}))
+        self.write('rules/China.list', self.BASE)
+        config = {'index': 'https://magicrule.pages.dev/data/index.json',
+                  'rules': [{'name': 'China', 'output': 'rules/China.list', 'artifact': 'rules', 'clash': False,
+                             'min_rules': 1000, 'must_contain': ['DOMAIN-SUFFIX,site1.invalid']}]}
+        return config, {self.URL: self.BASE.encode()}
+
+    def test_pipeline_publishes_trusted_list_without_the_index(self):
+        config, network = self.pipeline_config()
+        code = update.run(config, 'fake', self.root / 'report.json', root=self.root, fetcher=network.__getitem__)
+        report = json.loads((self.root / 'report.json').read_text())
+        self.assertEqual(code, 0, report)
+        self.assertFalse(report['index_available'])
+        self.assertEqual(report['lists']['China']['integrity_verification'], 'trusted-upstream')
+        self.assertEqual(len(parse((self.root / 'rules/China.list').read_text())), 1200)
+        preview_report = preview.preview(config, root=self.root, fetcher=network.__getitem__)
+        self.assertEqual(preview_report['lists']['China']['status'], 'same')
+
+    def test_pipeline_keeps_old_output_when_a_guard_fails(self):
+        config, network = self.pipeline_config()
+        network[self.URL] = (self.BASE + 'DOMAIN-SUFFIX,google.com\n').encode()
+        code = update.run(config, 'fake', self.root / 'report.json', root=self.root, fetcher=network.__getitem__)
+        report = json.loads((self.root / 'report.json').read_text())
+        self.assertEqual(code, 1)
+        self.assertEqual(report['lists']['China']['unknown_rules'], ['DOMAIN-SUFFIX,google.com'])
+        self.assertEqual((self.root / 'rules/China.list').read_text(), self.BASE)
+
+    def test_trusted_list_cannot_also_use_magicrule_options(self):
+        for key, value in (('artifact_url', 'https://magicrule.pages.dev/data/_shared/artifacts/China_rules_0123456789abcdef.list'),
+                           ('drop_bare_suffix', True)):
+            with self.subTest(key=key):
+                config, network = self.pipeline_config()
+                config['rules'][0][key] = value
+                code = update.run(config, 'fake', self.root / 'report.json', root=self.root, fetcher=network.__getitem__)
+                self.assertEqual(code, 1)
+                self.assertIn('trusted_upstream', json.loads((self.root / 'report.json').read_text())['fatal_error'])
+                self.assertEqual((self.root / 'rules/China.list').read_text(), self.BASE)
+
+
 class PolicyTests(RepositoryCase):
     def test_single_unknown_is_blocked_and_reported(self):
         policy = self.policy({'One': 'DOMAIN-SUFFIX,good.invalid\n'})
@@ -562,6 +683,11 @@ class ReviewedRepositoryTests(unittest.TestCase):
         for e in config['rules']:
             with self.subTest(name=e['name']):
                 text = (root / e['output']).read_text()
+                if e['name'] in policy.trusted:
+                    # Unreviewed by design: the published file must still pass every structural guard.
+                    clean, _ = policy.clean_trusted(e['name'], text)
+                    self.assertEqual(set(parse(clean)), set(parse(text)))
+                    continue
                 self.assertLessEqual(set(parse(text)), policy.approved[e['name']])
                 excluded = update.excluded_rules(e, policy, [x['name'] for x in config['rules']])
                 policy.clean(e['name'], text, excluded_by_config=excluded)

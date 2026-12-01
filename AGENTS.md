@@ -39,6 +39,7 @@ A failure in one list keeps all of its old outputs, and the other lists still up
 - `clean()` publishes only rules that are approved for that list. A rule that is known-excluded is quarantined. Any other unapproved rule raises `UnsafeRules`, which blocks the whole list.
 - After cleaning, a list must keep at least 90% of its allowlist (`minimum_retained_fraction`).
 - Rule identity includes the type and `no-resolve`. Approval is per list.
+- Exception: a list with `trusted_upstream` in `policy.json` (currently only China, user-authorized on 2026-12-01, see `safety/reviews/2026-12-01-china-trusted-upstream.json`) is not reviewed rule by rule. `clean_trusted()` instead requires domain rule types only, a count within `min_rules`–`max_rules`, a per-run drop of at most `max_drop_fraction`, and no rule that would match a host in the checksum-pinned `safety/never-direct.list`. Global and per-list exclusions still apply, except to rules approved for that list. `update.fetch_trusted` accepts only that exact `raw.githubusercontent.com` URL and refuses redirects. Never add `trusted_upstream` to another list, or widen its guards, without the user asking for it.
 
 Per-list options in `sources.json` (stored as single-line compact JSON):
 
@@ -67,7 +68,7 @@ A new list needs a `sources.json` entry, an allowlist, a `policy.json` entry and
 
 ## Current operational constraints (as of 2026-11-28)
 
-- **Upstream access.** MagicRule manifests return 403 with `x-magicrule-block-reason: turnstile-required`, so every list now uses `artifact_url`. GitHub Actions runners get 403 even for artifacts, so the scheduled sync (00:17 UTC) fails closed every day.
+- **Upstream access.** MagicRule manifests return 403 with `x-magicrule-block-reason: turnstile-required`, so every MagicRule list uses `artifact_url`. GitHub Actions runners get 403 even for artifacts (and other environments have seen 429), so the scheduled sync (00:17 UTC) fails closed every day for those lists. China comes from GitHub (Rabbit-Spec/Surge) and does update in Actions.
 - **Manual sync.** Run the real sync elsewhere and open a PR containing only `rules/` and `clash/` changes. Such a PR does not trigger `sync.yml`. Merging changes under `scripts/`, `safety/`, `tests/`, `custom/` or `sources.json` does trigger it.
 - **Don't route around upstream blocking.** No other User-Agents, no probing alternate hosts for manifests, no proxies.
 - **Stale hints.** The upstream index can run ahead of the published file. A `stale_hint` with the same link still on the site means the upstream hasn't published yet; it doesn't mean the URL is stale.

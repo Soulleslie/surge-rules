@@ -12,6 +12,22 @@
         "path": "safety/quarantine/China.list",
         "sha256": "a9abb99e5c052048e4072e053ebec4c1e274c52213d8e4fc18c8d234f537f2b4",
         "count": 1
+      },
+      "trusted_upstream": {
+        "url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/China.list",
+        "types": [
+          "DOMAIN",
+          "DOMAIN-SUFFIX",
+          "DOMAIN-KEYWORD"
+        ],
+        "min_rules": 80000,
+        "max_rules": 200000,
+        "max_drop_fraction": 0.1,
+        "never_direct": {
+          "path": "safety/never-direct.list",
+          "sha256": "61f15e1c0ada098f1e90c56a1800f145afcc5f712490ba3c0de9fbd18702a5d4",
+          "count": 43
+        }
       }
     },
     "Lan": {
@@ -298,6 +314,14 @@
       "sha256": "4d35986d9966d95cb16f75f77ad93f59c6cda6414e9a6bb1e1b135aca97c726d",
       "approved": 9,
       "quarantined": 0
+    },
+    {
+      "path": "safety/reviews/2026-12-01-china-trusted-upstream.json",
+      "sha256": "065ee5e344655d3dfce15ac6b1a0fd5bc03b8adc5469ec2036b886a0810519d9",
+      "approved": 0,
+      "quarantined": 0,
+      "authorization": "explicit-user-override",
+      "trusted_upstream": "China"
     }
   ]
 }
