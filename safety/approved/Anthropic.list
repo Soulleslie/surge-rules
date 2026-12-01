@@ -48,4 +48,7 @@ IP-ASN,399358,no-resolve
 IP-CIDR,160.79.104.0/21,no-resolve
 IP-CIDR6,2607:6bc0::/32,no-resolve
 PROCESS-NAME,Claude
+PROCESS-NAME,Claude.exe
 PROCESS-NAME,claude
+PROCESS-NAME,claude.exe
+PROCESS-NAME,cowork-svc.exe

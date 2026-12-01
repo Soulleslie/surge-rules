@@ -4,7 +4,7 @@ This file provides guidance to AI coding agents, such as Claude Code, when worki
 
 ## What this repository is
 
-A fail-closed mirror of selected [MagicRule](https://magicrule.pages.dev/) Surge rule lists. Each upstream list is filtered through a pinned, per-list allowlist and published as `rules/<Name>.list` (Surge) plus `clash/<Name>.mrs`, `<Name>-IP.mrs` and `<Name>-Extra.list` (mihomo). Any new upstream rule blocks that list until a person reviews it. The user and the README write in Chinese; keep user-facing text in Chinese.
+A fail-closed mirror of selected [MagicRule](https://magicrule.pages.dev/) Surge rule lists. Since 2026-12-01, 29 lists are rebuilt from MagicRule's original sources (see Source rebuild), China comes from a trusted GitHub upstream, and only Global still downloads from MagicRule. Each list is filtered through a pinned, per-list allowlist and published as `rules/<Name>.list` (Surge) plus `clash/<Name>.mrs`, `<Name>-IP.mrs` and `<Name>-Extra.list` (mihomo). Any new upstream rule blocks that list until a person reviews it. The user and the README write in Chinese; keep user-facing text in Chinese.
 
 ## Commands
 
@@ -42,12 +42,12 @@ A failure in one list keeps all of its old outputs, and the other lists still up
 - Rule identity includes the type and `no-resolve`. Approval is per list.
 - Exception: a list with `trusted_upstream` in `policy.json` (currently only China, user-authorized on 2026-12-01, see `safety/reviews/2026-12-01-china-trusted-upstream.json`) is not reviewed rule by rule. `clean_trusted()` instead requires domain rule types only, a count within `min_rules`–`max_rules`, a per-run drop of at most `max_drop_fraction`, and no rule that would match a host in the checksum-pinned `safety/never-direct.list`. Global and per-list exclusions still apply, except to rules approved for that list. `update.fetch_trusted` accepts only that exact `raw.githubusercontent.com` URL and refuses redirects. Never add `trusted_upstream` to another list, or widen its guards, without the user asking for it.
 
-Source rebuild (`scripts/rebuild.py`, user decision of 2026-12-01; enabled step by step; 15 lists use it so far):
+Source rebuild (`scripts/rebuild.py`, user decision of 2026-12-01; enabled on all 29 lists except China and Global):
 
 - `safety/providers.json` (pinned in `policy.json` `providers`) lists each list's original sources: raw.githubusercontent.com files plus an optional v2fly category, the Sukka reject lists, `overlap_ignored_lists` (Global), and per-list `exclude_rebuilt` (Google drops YouTube and YouTubeMusic, Apple drops TestFlight) and `exclude_covered_by` (GlobalAI drops what the published China list covers). It covers every list except China and Global. `fetch_source` accepts only raw.githubusercontent.com and refuses redirects.
 - `RebuildContext.build` parses Surge/classical, Clash payload, Quantumult X and Sukka domainset files and v2fly data (follows `include:`, ignores `@attr`, skips `regexp:`), drops `*.skk.moe` and lower-cases keywords.
 - `Policy.clean_rebuilt` publishes allowlisted rules and rules already published in that list. A new `DOMAIN` or multi-label `DOMAIN-SUFFIX` is published without review (`auto_approved_rules`) when no Sukka reject list matches it and no other published list except Global covers it. Any other new rule blocks the list (`held_reasons`). Known exclusions are quarantined. Rules missing from the sources are dropped unless a pinned review approved them for that list by name. At least 90% of the published list (minus config exclusions) must remain. The header has no timestamp, so an unchanged list produces no commit.
-- Progress: `rebuild` is enabled on the 15 lists that needed no review and lost no rule (Bybit, Cloudflare, Cryptocurrency, Discord, Epic, Facebook, Nintendo, PayPal, Reddit, Sony, Spotify, Twitch, Twitter, YouTube, YouTubeMusic; YouTube regained its allowlisted `DOMAIN-SUFFIX,youtube`). Next: the other 14 after a one-time review of the 145 held rules, then study Global and remove the MagicRule dependency. Each step is a PR the user merges.
+- Progress: enabled first on the 15 lists that needed no review, then on the other 14 after the user reviewed the 145 held rules (131 approved, 14 quarantined; `safety/reviews/2026-12-01-rebuild-held-review.json`). Next: study Global and remove the MagicRule dependency. Each step is a PR the user merges.
 
 Per-list options in `sources.json` (stored as single-line compact JSON):
 
@@ -77,10 +77,10 @@ A new list needs a `sources.json` entry, an allowlist, a `policy.json` entry and
 
 ## Current operational constraints (as of 2026-12-01)
 
-- **Upstream access.** MagicRule manifests return 403 with `x-magicrule-block-reason: turnstile-required`, and since 2026-11-28 the index has no `manifest` or `providers` fields, so every list still on MagicRule uses `artifact_url`. GitHub Actions runners get errors even for artifacts (403, then 404 from 2026-12-01; other environments have seen 429), so the scheduled sync (00:17 UTC) keeps the old output for those lists every day. China (Rabbit-Spec/Surge) and the `rebuild` lists come from GitHub and do update in Actions.
+- **Upstream access.** MagicRule manifests return 403 with `x-magicrule-block-reason: turnstile-required`, and since 2026-11-28 the index has no `manifest` or `providers` fields, so Global, the only list still on MagicRule, uses `artifact_url`. GitHub Actions runners get errors even for artifacts (403, then 404 from 2026-12-01; other environments have seen 429), so the scheduled sync (00:17 UTC) keeps Global's old output every day. China (Rabbit-Spec/Surge) and the `rebuild` lists come from GitHub and do update in Actions.
 - **Failure classes.** `update.upstream_unavailable()` treats HTTP errors, refused or lost connections and timeouts as `unavailable`: old output kept, a `::warning::` and a job-summary line, exit code unaffected. Everything else (unknown rules, guard or checksum failures, conversion errors, TLS verification failures) still exits 1 and turns the run red. `preview.py` exits 1 for both.
 - **Manual sync.** Run the real sync elsewhere and open a PR containing only `rules/` and `clash/` changes. Such a PR does not trigger `sync.yml`. Merging changes under `scripts/`, `safety/`, `tests/`, `custom/` or `sources.json` does trigger it.
-- **Rebuild sources.** All provider files are on raw.githubusercontent.com, which Actions can reach; a failed source download counts as `unavailable` like any other.
+- **Rebuild sources.** All provider files are on raw.githubusercontent.com, which Actions can reach; a failed source download counts as `unavailable` like any other. One run fetches about 150 files; several runs in a row from one machine can hit HTTP 429.
 - **Don't route around upstream blocking.** No other User-Agents, no probing alternate hosts for manifests, no proxies.
 - **Stale hints.** The upstream index can run ahead of the published file. A `stale_hint` with the same link still on the site means the upstream hasn't published yet; it doesn't mean the URL is stale.
 - **Timezone.** The `UPDATED` header in upstream files is China time (UTC+8).

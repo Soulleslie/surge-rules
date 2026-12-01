@@ -1,27 +1,31 @@
 # NAME: Lan
-# AUTHOR: MagicRule (review-filtered)
-# REPO: https://magicrule.pages.dev
-# UPDATED: 2026-11-28 18:24:34
-# SAFETY: exact per-list reviewed allowlist; unknown additions require review
-# DOMAIN: 17
-# DOMAIN-SUFFIX: 124
+# AUTHOR: rebuilt from original sources (source-checked)
+# REPO: https://github.com/Soulleslie/surge-rules/blob/main/safety/providers.json
+# SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
+# DOMAIN: 22
+# DOMAIN-SUFFIX: 136
 # IP-CIDR: 18
 # IP-CIDR6: 14
 
 DOMAIN,asusrouter.com
 DOMAIN,aterm.me
 DOMAIN,console.gl-inet.com
+DOMAIN,homerouter.cpe
 DOMAIN,instant.arubanetworks.com
 DOMAIN,local.adguard.org
 DOMAIN,localhost.weixin.qq.com
 DOMAIN,localhost.work.weixin.qq.com
 DOMAIN,miwifi.com
+DOMAIN,mobile.hotspot
+DOMAIN,ntt.setup
 DOMAIN,oasisauth.h3c.com
+DOMAIN,pi.hole
 DOMAIN,repeater.asus.com
 DOMAIN,router.asus.com
 DOMAIN,routerlogin.com
 DOMAIN,setmeup.arubanetworks.com
 DOMAIN,tplogin.cn
+DOMAIN,unifi
 DOMAIN,www.asusrouter.com
 DOMAIN,www.miwifi.com
 DOMAIN,www.routerlogin.com
@@ -122,11 +126,21 @@ DOMAIN-SUFFIX,acl4.ssr
 DOMAIN-SUFFIX,asusrouter.com
 DOMAIN-SUFFIX,b.e.f.ip6.arpa
 DOMAIN-SUFFIX,d.f.ip6.arpa
+DOMAIN-SUFFIX,example
 DOMAIN-SUFFIX,hiwifi.com
+DOMAIN-SUFFIX,home
 DOMAIN-SUFFIX,home.arpa
 DOMAIN-SUFFIX,huaweimobilewifi.com
+DOMAIN-SUFFIX,internal
+DOMAIN-SUFFIX,invalid
+DOMAIN-SUFFIX,ip6-localhost
+DOMAIN-SUFFIX,ip6-loopback
 DOMAIN-SUFFIX,kis.v2.scr.kaspersky-labs.com
+DOMAIN-SUFFIX,lan
 DOMAIN-SUFFIX,leike.cc
+DOMAIN-SUFFIX,local
+DOMAIN-SUFFIX,localdomain
+DOMAIN-SUFFIX,localhost
 DOMAIN-SUFFIX,localhost.ptlogin2.qq.com
 DOMAIN-SUFFIX,localhost.sec.qq.com
 DOMAIN-SUFFIX,miwifi.com
@@ -135,10 +149,12 @@ DOMAIN-SUFFIX,p.to
 DOMAIN-SUFFIX,peiluyou.com
 DOMAIN-SUFFIX,phicomm.me
 DOMAIN-SUFFIX,plex.direct
+DOMAIN-SUFFIX,router
 DOMAIN-SUFFIX,router.ctc
 DOMAIN-SUFFIX,routerlogin.com
 DOMAIN-SUFFIX,routerlogin.net
 DOMAIN-SUFFIX,tendawifi.com
+DOMAIN-SUFFIX,test
 DOMAIN-SUFFIX,tplinkap.net
 DOMAIN-SUFFIX,tplinkmodem.net
 DOMAIN-SUFFIX,tplinkplclogin.net

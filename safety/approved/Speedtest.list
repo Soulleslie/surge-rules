@@ -200,6 +200,7 @@ DOMAIN,hiztesti.isimkayit.com
 DOMAIN,hiztesti.turbo.net.tr
 DOMAIN,hiztesti2.ondiso.io
 DOMAIN,hk-bgp-speedtest.nearoute.io
+DOMAIN,hk-global-bgp.hkg.speedtest.yecaoyun.com
 DOMAIN,hk.mymonitor.space
 DOMAIN,hk01.bigball.top
 DOMAIN,hkgspeedtest.cmctelecom.vn
@@ -3401,6 +3402,7 @@ DOMAIN-KEYWORD,speedtest
 DOMAIN-SUFFIX,backend.librespeed.org
 DOMAIN-SUFFIX,cdnst.net
 DOMAIN-SUFFIX,cellmaps.com
+DOMAIN-SUFFIX,cnspeedtest.cn
 DOMAIN-SUFFIX,ekahau.cloud
 DOMAIN-SUFFIX,ekahau.com
 DOMAIN-SUFFIX,fast.com
@@ -3409,6 +3411,7 @@ DOMAIN-SUFFIX,linknetspeedtest.net.br
 DOMAIN-SUFFIX,measurement-lab.org
 DOMAIN-SUFFIX,measurementlab.net
 DOMAIN-SUFFIX,netspeedtestmaster.com
+DOMAIN-SUFFIX,nperf.cn
 DOMAIN-SUFFIX,nperf.net
 DOMAIN-SUFFIX,ookla-speedtest-central.hgconair.hgc.com.hk
 DOMAIN-SUFFIX,ookla-speedtest.fsr.com
@@ -3427,8 +3430,14 @@ DOMAIN-SUFFIX,speed.dler.io
 DOMAIN-SUFFIX,speed.googlefiber.net
 DOMAIN-SUFFIX,speed.hinet.net
 DOMAIN-SUFFIX,speed.misaka.one
+DOMAIN-SUFFIX,speed.neu6.edu.cn
+DOMAIN-SUFFIX,speed.nju.edu.cn
+DOMAIN-SUFFIX,speed.nuaa.edu.cn
 DOMAIN-SUFFIX,speed.pfm.gg
+DOMAIN-SUFFIX,speed.qlu.edu.cn
 DOMAIN-SUFFIX,speed.tng.de
+DOMAIN-SUFFIX,speed.ujs.edu.cn
+DOMAIN-SUFFIX,speed6.ujs.edu.cn
 DOMAIN-SUFFIX,speednet.net.tr
 DOMAIN-SUFFIX,speedtest.6667890.xyz
 DOMAIN-SUFFIX,speedtest.aarnet.net.au
@@ -3448,6 +3457,7 @@ DOMAIN-SUFFIX,speedtest.centurylink.net
 DOMAIN-SUFFIX,speedtest.civitanet.com
 DOMAIN-SUFFIX,speedtest.clouvider.net
 DOMAIN-SUFFIX,speedtest.cmcnetworks.net
+DOMAIN-SUFFIX,speedtest.cn
 DOMAIN-SUFFIX,speedtest.co
 DOMAIN-SUFFIX,speedtest.com.sg
 DOMAIN-SUFFIX,speedtest.comnet.com.tr
@@ -3478,6 +3488,7 @@ DOMAIN-SUFFIX,speedtest.love
 DOMAIN-SUFFIX,speedtest.lshiy.net
 DOMAIN-SUFFIX,speedtest.mbs.cloud
 DOMAIN-SUFFIX,speedtest.me
+DOMAIN-SUFFIX,speedtest.mfcyun.com
 DOMAIN-SUFFIX,speedtest.mire.sfr.net
 DOMAIN-SUFFIX,speedtest.moack.co.kr
 DOMAIN-SUFFIX,speedtest.net
@@ -3500,6 +3511,7 @@ DOMAIN-SUFFIX,speedtest.secv.com
 DOMAIN-SUFFIX,speedtest.serverside.com
 DOMAIN-SUFFIX,speedtest.sg
 DOMAIN-SUFFIX,speedtest.shentel.net
+DOMAIN-SUFFIX,speedtest.shu.edu.cn
 DOMAIN-SUFFIX,speedtest.singnet.com.sg
 DOMAIN-SUFFIX,speedtest.soraxus.com
 DOMAIN-SUFFIX,speedtest.starhub.com
@@ -3518,14 +3530,23 @@ DOMAIN-SUFFIX,speedtest.warian.net
 DOMAIN-SUFFIX,speedtest.welcomeitalia.it
 DOMAIN-SUFFIX,speedtest.windstream.net
 DOMAIN-SUFFIX,speedtest.wobcom.de
+DOMAIN-SUFFIX,speedtest.xaut.edu.cn
+DOMAIN-SUFFIX,speedtest6.shu.edu.cn
 DOMAIN-SUFFIX,speedtestcustom.com
 DOMAIN-SUFFIX,speedtestkorea.com
 DOMAIN-SUFFIX,speedtestunonet.com.br
+DOMAIN-SUFFIX,spt102.fetnet.net
 DOMAIN-SUFFIX,srvr.bell.ca
 DOMAIN-SUFFIX,test.gslnetworks.com.au
+DOMAIN-SUFFIX,test.nju.edu.cn
+DOMAIN-SUFFIX,test.ustc.edu.cn
+DOMAIN-SUFFIX,test6.nju.edu.cn
+DOMAIN-SUFFIX,test6.ustc.edu.cn
+DOMAIN-SUFFIX,wangsuceshi.bmcx.com
 DOMAIN-SUFFIX,webtest.net
 DOMAIN-SUFFIX,wifiman-stability-test.ubncloud.com
 DOMAIN-SUFFIX,wifiman.com
 DOMAIN-SUFFIX,wifiman.me
 DOMAIN-SUFFIX,wifiman.ubncloud.com
+DOMAIN-SUFFIX,xnfz.seu.edu.cn
 USER-AGENT,SpeedTest*

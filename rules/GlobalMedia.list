@@ -1,11 +1,10 @@
 # NAME: GlobalMedia
-# AUTHOR: MagicRule (review-filtered)
-# REPO: https://magicrule.pages.dev
-# UPDATED: 2026-11-28 18:21:16
-# SAFETY: exact per-list reviewed allowlist; unknown additions require review
+# AUTHOR: rebuilt from original sources (source-checked)
+# REPO: https://github.com/Soulleslie/surge-rules/blob/main/safety/providers.json
+# SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
 # DOMAIN: 76
 # DOMAIN-KEYWORD: 25
-# DOMAIN-SUFFIX: 1084
+# DOMAIN-SUFFIX: 1088
 # IP-CIDR: 266
 # IP-CIDR6: 200
 # PROCESS-NAME: 3
@@ -88,6 +87,31 @@ DOMAIN,vod-thumb-ww-live.bbcfmt.s.llnwi.net
 DOMAIN,vs-cmaf-push-uk-live.akamaized.net
 DOMAIN,youtubei.googleapis.com
 DOMAIN,yt3.ggpht.com
+DOMAIN-KEYWORD,-spotify-
+DOMAIN-KEYWORD,-spotify-com
+DOMAIN-KEYWORD,-tiktokcdn-com
+DOMAIN-KEYWORD,abematv.akamaized.net
+DOMAIN-KEYWORD,apiproxy-device-prod-nlb-
+DOMAIN-KEYWORD,avoddashs
+DOMAIN-KEYWORD,bbcfmt
+DOMAIN-KEYWORD,dualstack.apiproxy-
+DOMAIN-KEYWORD,dualstack.apiproxy-device-prod-nlb-
+DOMAIN-KEYWORD,dualstack.ichnaea-web-
+DOMAIN-KEYWORD,hbogoasia
+DOMAIN-KEYWORD,japonx
+DOMAIN-KEYWORD,japronx
+DOMAIN-KEYWORD,jooxweb-api
+DOMAIN-KEYWORD,netflixdnstest
+DOMAIN-KEYWORD,nivod
+DOMAIN-KEYWORD,nowtv100
+DOMAIN-KEYWORD,olevod
+DOMAIN-KEYWORD,rthklive
+DOMAIN-KEYWORD,spotify.com
+DOMAIN-KEYWORD,tiktokcdn
+DOMAIN-KEYWORD,ttvnw
+DOMAIN-KEYWORD,uk-live
+DOMAIN-KEYWORD,voddazn
+DOMAIN-KEYWORD,youtube
 DOMAIN-SUFFIX,112263.com
 DOMAIN-SUFFIX,20thcenturystudios.com.au
 DOMAIN-SUFFIX,20thcenturystudios.com.br
@@ -143,6 +167,7 @@ DOMAIN-SUFFIX,babyzone.com
 DOMAIN-SUFFIX,bahamut.com.tw
 DOMAIN-SUFFIX,bam.nr-data.net
 DOMAIN-SUFFIX,bamgrid.com
+DOMAIN-SUFFIX,bbc
 DOMAIN-SUFFIX,bbc.co
 DOMAIN-SUFFIX,bbc.co.uk
 DOMAIN-SUFFIX,bbc.com
@@ -175,6 +200,7 @@ DOMAIN-SUFFIX,c4assets.com
 DOMAIN-SUFFIX,cabletv.com.hk
 DOMAIN-SUFFIX,callhulu.com
 DOMAIN-SUFFIX,casoneexchange.com
+DOMAIN-SUFFIX,cbs
 DOMAIN-SUFFIX,cbs.com
 DOMAIN-SUFFIX,cbsaavideo.com
 DOMAIN-SUFFIX,cbscorporation.com
@@ -403,6 +429,7 @@ DOMAIN-SUFFIX,fetnet.net
 DOMAIN-SUFFIX,findyourlimits.com
 DOMAIN-SUFFIX,fls-na.amazon.com
 DOMAIN-SUFFIX,forthethrone.com
+DOMAIN-SUFFIX,fox
 DOMAIN-SUFFIX,fox-corporation.com
 DOMAIN-SUFFIX,fox-news.com
 DOMAIN-SUFFIX,fox.com
@@ -992,6 +1019,7 @@ DOMAIN-SUFFIX,snssdk.com
 DOMAIN-SUFFIX,soccermatchpass.com
 DOMAIN-SUFFIX,socdm.com
 DOMAIN-SUFFIX,sorcerersarena.com
+DOMAIN-SUFFIX,soundcloud.cloud
 DOMAIN-SUFFIX,soundcloud.com
 DOMAIN-SUFFIX,spaindisney.com
 DOMAIN-SUFFIX,speeddreamride.com
@@ -1172,51 +1200,6 @@ DOMAIN-SUFFIX,zeetv.co.uk
 DOMAIN-SUFFIX,zeetv.com
 DOMAIN-SUFFIX,zeeuk.com
 DOMAIN-SUFFIX,zeriamerikes.com
-DOMAIN-KEYWORD,-spotify-
-DOMAIN-KEYWORD,-spotify-com
-DOMAIN-KEYWORD,-tiktokcdn-com
-DOMAIN-KEYWORD,abematv.akamaized.net
-DOMAIN-KEYWORD,apiproxy-device-prod-nlb-
-DOMAIN-KEYWORD,avoddashs
-DOMAIN-KEYWORD,bbcfmt
-DOMAIN-KEYWORD,dualstack.apiproxy-
-DOMAIN-KEYWORD,dualstack.apiproxy-device-prod-nlb-
-DOMAIN-KEYWORD,dualstack.ichnaea-web-
-DOMAIN-KEYWORD,hbogoasia
-DOMAIN-KEYWORD,japonx
-DOMAIN-KEYWORD,japronx
-DOMAIN-KEYWORD,jooxweb-api
-DOMAIN-KEYWORD,netflixdnstest
-DOMAIN-KEYWORD,nivod
-DOMAIN-KEYWORD,nowtv100
-DOMAIN-KEYWORD,olevod
-DOMAIN-KEYWORD,rthklive
-DOMAIN-KEYWORD,spotify.com
-DOMAIN-KEYWORD,tiktokcdn
-DOMAIN-KEYWORD,ttvnw
-DOMAIN-KEYWORD,uk-live
-DOMAIN-KEYWORD,voddazn
-DOMAIN-KEYWORD,youtube
-USER-AGENT,Argo*
-USER-AGENT,BBCiPlayer*
-USER-AGENT,DAZN*
-USER-AGENT,DPlus*
-USER-AGENT,HBO%20NOW*
-USER-AGENT,HBOMAX*
-USER-AGENT,JOOX*
-USER-AGENT,LINE%20TV*
-USER-AGENT,Naver%20TV*
-USER-AGENT,PPlus*
-USER-AGENT,Spotify*
-USER-AGENT,TIDAL*dia
-USER-AGENT,TVer-Release*
-USER-AGENT,TikTok*
-USER-AGENT,WeMusic*
-USER-AGENT,YouTube*
-USER-AGENT,com.google.ios.youtube*
-USER-AGENT,discovery+*
-USER-AGENT,mytv*
-URL-REGEX,^https?:\/\/www\.amazon\.com\/(Amazon-Video|gp\/video)\/
 IP-CIDR,1.201.0.0/24,no-resolve
 IP-CIDR,103.246.56.0/22,no-resolve
 IP-CIDR,103.27.148.0/22,no-resolve
@@ -1686,3 +1669,23 @@ IP-CIDR6,2a03:5640::/32,no-resolve
 PROCESS-NAME,com.viu.pad
 PROCESS-NAME,com.viu.phone
 PROCESS-NAME,com.vuclip.viu
+URL-REGEX,^https?:\/\/www\.amazon\.com\/(Amazon-Video|gp\/video)\/
+USER-AGENT,Argo*
+USER-AGENT,BBCiPlayer*
+USER-AGENT,DAZN*
+USER-AGENT,DPlus*
+USER-AGENT,HBO%20NOW*
+USER-AGENT,HBOMAX*
+USER-AGENT,JOOX*
+USER-AGENT,LINE%20TV*
+USER-AGENT,Naver%20TV*
+USER-AGENT,PPlus*
+USER-AGENT,Spotify*
+USER-AGENT,TIDAL*dia
+USER-AGENT,TVer-Release*
+USER-AGENT,TikTok*
+USER-AGENT,WeMusic*
+USER-AGENT,YouTube*
+USER-AGENT,com.google.ios.youtube*
+USER-AGENT,discovery+*
+USER-AGENT,mytv*

@@ -1,0 +1,1839 @@
+{
+  "reviewed_at": "2026-12-01",
+  "baseline_commit": "a5ef804",
+  "summary": "原始来源重建第三步：一次性审核 14 个列表中暂扣的 145 条规则（批准 131 条，隔离 14 条），决定由用户逐类给出。",
+  "authorization": "user decision in session on 2026-12-01: approve the 63 suggested rules plus Speedtest (21), SteamCN (1), TestFlight (1) and the 45 Microsoft keywords; quarantine the rest",
+  "notes": [
+    "暂扣原因来自 Policy.clean_rebuilt：类型需人工审核、命中 Sukka 拒绝列表或已被其他列表覆盖。",
+    "用户同时确认：重建后来源中已没有、且无其他规则覆盖的 12 条规则按计划删除，不登记保留。"
+  ],
+  "source_catalog": {
+    "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/private.txt": "49972ad557345dd1abe94a62892f06cbc5b4cef12bf8d7ac5beca454b5de9088",
+    "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/private.txt": "b3b73811228fb28440d848f1d0a94d49b78ed33a564e6d63c7335c7f19015515",
+    "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/lan.conf": "68963030d848916178bef6f392d611e307b38eae147bf5ab416f43ebe008922d",
+    "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/LocalAreaNetwork.list": "0789504d97d8f5b14513c529c61c06f4f862c5cfd20f7cb30bbcd38357e54468",
+    "https://raw.githubusercontent.com/GeQ1an/Rules/master/QuantumultX/Filter/LAN.list": "85437f551cdb76dffd8e7cdcef4dfacc8bb2f9c1900b778d3b55dfa5485d1665",
+    "https://raw.githubusercontent.com/dler-io/Rules/main/Clash/Provider/LAN.yaml": "d3d693e9cfc7c7ab0c5417b11e8a53c15204cd3d7c16036b06e80b618ae50ec9",
+    "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/SteamCN.list": "2581f7b3dfeb9af09ecc42b86755771a986a48f1a56b193c7839509428d03165",
+    "v2fly:category-speedtest": "v2fly category (follows include:), base https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/",
+    "v2fly:google": "v2fly category (follows include:), base https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/",
+    "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/PROXY/Google.yaml": "b51b7e66e42fe0a654a6f6754a211d998d180a780e5ff3e66ea663aec81087d9",
+    "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list": "02a05171a6af94acec3d7abb80a4270d446c5a5a02e9374a0483db0c13c03b9b",
+    "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/google.txt": "21a04f287800943b3fdfdef1f843173086171d9a0b5c9c33c3f73e1ec77d4c9e",
+    "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/google.txt": "71d385f264edcec55e865debb8bb66a007379975defa5d4f4ff7ec2b0e6940f8",
+    "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/openai.list": "9a0dfcc16d17eeaae8f52e82a4259bf31ce2dfae4aea4fe12c4f75851643dda4",
+    "https://raw.githubusercontent.com/jinxinkai/clash-ai-rules/refs/heads/master/OpenAI.yaml": "7a759fb1fa75fcfd77956020a0ab90e570846bf145d093f11bb33848aded98eb",
+    "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/anthropic.list": "4db5c66a8bd9bda888b81280d8faacef189e4458142a327387d230c6aefa5427",
+    "https://raw.githubusercontent.com/jinxinkai/clash-ai-rules/refs/heads/master/Anthropic.yaml": "18a5d5d919dd0965841476129cf494ecc1fb084efaf87e29ce8355d0f8296e4d",
+    "v2fly:steam": "v2fly category (follows include:), base https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/",
+    "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Game/Steam.list": "4a5a2131a277a4016ebb649bd3176aded64bc799381aba2b7eb3ecd68bd6f6d9",
+    "https://raw.githubusercontent.com/dler-io/Rules/main/Clash/Provider/Steam.yaml": "a8771dede053015f542af48e1e250a63878f5d60919fc821235b20ebc3955c3c",
+    "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/PROXY/Telegram.yaml": "6e17ed8db8c3fd0b1484a4605c238d799bf61f7c4f0aa21f3d57f1830ae29089",
+    "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Telegram.list": "93212076badb275fa999936f5253651eb616dc46790df3aa953fdf1d798f74f4",
+    "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list": "5307efb6edc5bfa1756d4d27121f435d23464a6d8558cbedc208c8c2f678d53b",
+    "https://raw.githubusercontent.com/dler-io/Rules/main/Clash/Provider/Microsoft.yaml": "bd6ed02fd36108aadeb59087e1f9eca918a75a00bd40d1b2d4ccde3bfec9d548",
+    "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Media/ForeignMedia.list": "f7dd7d2da25625a8015286b850b857c715fa87beb1217ef8632ee9d21a9a43e9",
+    "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/ai.conf": "235c63db85c703a8d9ba0296d0cdd25a6d9cec536a28205d1e10d4f30d2fd8f9",
+    "v2fly:category-ai-!cn": "v2fly category (follows include:), base https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/",
+    "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list": "b1684f186649078fef50201138334729c0349dfb70251d134a8ab9a7481b41df",
+    "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/TestFlight/TestFlight.list": "06b2eb437c4ab26a9111168cf1be4d7efbafa8eda22b0d9c1d9343bb43092a46"
+  },
+  "decisions": [
+    {
+      "list": "Lan",
+      "rule": "DOMAIN-SUFFIX,example",
+      "decision": "user-approved",
+      "reason": "局域网或保留用名称，不会出现在公网",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/private.txt",
+          "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/private.txt"
+        ]
+      }
+    },
+    {
+      "list": "Lan",
+      "rule": "DOMAIN-SUFFIX,home",
+      "decision": "user-approved",
+      "reason": "局域网或保留用名称，不会出现在公网",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/lan.conf"
+        ]
+      }
+    },
+    {
+      "list": "Lan",
+      "rule": "DOMAIN-SUFFIX,internal",
+      "decision": "user-approved",
+      "reason": "局域网或保留用名称，不会出现在公网",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/LocalAreaNetwork.list",
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/private.txt",
+          "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/private.txt",
+          "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/lan.conf"
+        ]
+      }
+    },
+    {
+      "list": "Lan",
+      "rule": "DOMAIN-SUFFIX,invalid",
+      "decision": "user-approved",
+      "reason": "局域网或保留用名称，不会出现在公网",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/private.txt",
+          "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/private.txt"
+        ]
+      }
+    },
+    {
+      "list": "Lan",
+      "rule": "DOMAIN-SUFFIX,ip6-localhost",
+      "decision": "user-approved",
+      "reason": "局域网或保留用名称，不会出现在公网",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/LocalAreaNetwork.list"
+        ]
+      }
+    },
+    {
+      "list": "Lan",
+      "rule": "DOMAIN-SUFFIX,ip6-loopback",
+      "decision": "user-approved",
+      "reason": "局域网或保留用名称，不会出现在公网",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/LocalAreaNetwork.list"
+        ]
+      }
+    },
+    {
+      "list": "Lan",
+      "rule": "DOMAIN-SUFFIX,lan",
+      "decision": "user-approved",
+      "reason": "局域网或保留用名称，不会出现在公网",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/LocalAreaNetwork.list",
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/private.txt",
+          "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/private.txt",
+          "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/lan.conf"
+        ]
+      }
+    },
+    {
+      "list": "Lan",
+      "rule": "DOMAIN-SUFFIX,local",
+      "decision": "user-approved",
+      "reason": "局域网或保留用名称，不会出现在公网",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/LocalAreaNetwork.list",
+          "https://raw.githubusercontent.com/GeQ1an/Rules/master/QuantumultX/Filter/LAN.list",
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/private.txt",
+          "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/private.txt",
+          "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/lan.conf",
+          "https://raw.githubusercontent.com/dler-io/Rules/main/Clash/Provider/LAN.yaml"
+        ]
+      }
+    },
+    {
+      "list": "Lan",
+      "rule": "DOMAIN-SUFFIX,localdomain",
+      "decision": "user-approved",
+      "reason": "局域网或保留用名称，不会出现在公网",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/private.txt",
+          "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/private.txt",
+          "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/lan.conf"
+        ]
+      }
+    },
+    {
+      "list": "Lan",
+      "rule": "DOMAIN-SUFFIX,localhost",
+      "decision": "user-approved",
+      "reason": "局域网或保留用名称，不会出现在公网",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/LocalAreaNetwork.list",
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/private.txt",
+          "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/private.txt"
+        ]
+      }
+    },
+    {
+      "list": "Lan",
+      "rule": "DOMAIN-SUFFIX,router",
+      "decision": "user-approved",
+      "reason": "局域网或保留用名称，不会出现在公网",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/lan.conf"
+        ]
+      }
+    },
+    {
+      "list": "Lan",
+      "rule": "DOMAIN-SUFFIX,test",
+      "decision": "user-approved",
+      "reason": "局域网或保留用名称，不会出现在公网",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/private.txt",
+          "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/private.txt"
+        ]
+      }
+    },
+    {
+      "list": "Lan",
+      "rule": "IP-CIDR,17.0.0.0/8,no-resolve",
+      "decision": "quarantined",
+      "reason": "苹果的整段公网 IP，不是局域网",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/GeQ1an/Rules/master/QuantumultX/Filter/LAN.list"
+        ]
+      }
+    },
+    {
+      "list": "SteamCN",
+      "rule": "DOMAIN,gstore.val.manlaxy.com",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已被其他列表覆盖）",
+      "held_reason": "已被其他列表覆盖：China、Steam",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/SteamCN.list"
+        ]
+      }
+    },
+    {
+      "list": "Speedtest",
+      "rule": "DOMAIN,hk-global-bgp.hkg.speedtest.yecaoyun.com",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已被其他列表覆盖）",
+      "held_reason": "已被其他列表覆盖：China",
+      "evidence": {
+        "sources": [
+          "v2fly:category-speedtest"
+        ]
+      }
+    },
+    {
+      "list": "Speedtest",
+      "rule": "DOMAIN-SUFFIX,cnspeedtest.cn",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已被其他列表覆盖）",
+      "held_reason": "已被其他列表覆盖：China",
+      "evidence": {
+        "sources": [
+          "v2fly:category-speedtest"
+        ]
+      }
+    },
+    {
+      "list": "Speedtest",
+      "rule": "DOMAIN-SUFFIX,nperf.cn",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已被其他列表覆盖）",
+      "held_reason": "已被其他列表覆盖：China",
+      "evidence": {
+        "sources": [
+          "v2fly:category-speedtest"
+        ]
+      }
+    },
+    {
+      "list": "Speedtest",
+      "rule": "DOMAIN-SUFFIX,speed.neu6.edu.cn",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已被其他列表覆盖）",
+      "held_reason": "已被其他列表覆盖：China",
+      "evidence": {
+        "sources": [
+          "v2fly:category-speedtest"
+        ]
+      }
+    },
+    {
+      "list": "Speedtest",
+      "rule": "DOMAIN-SUFFIX,speed.nju.edu.cn",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已被其他列表覆盖）",
+      "held_reason": "已被其他列表覆盖：China",
+      "evidence": {
+        "sources": [
+          "v2fly:category-speedtest"
+        ]
+      }
+    },
+    {
+      "list": "Speedtest",
+      "rule": "DOMAIN-SUFFIX,speed.nuaa.edu.cn",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已被其他列表覆盖）",
+      "held_reason": "已被其他列表覆盖：China",
+      "evidence": {
+        "sources": [
+          "v2fly:category-speedtest"
+        ]
+      }
+    },
+    {
+      "list": "Speedtest",
+      "rule": "DOMAIN-SUFFIX,speed.qlu.edu.cn",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已被其他列表覆盖）",
+      "held_reason": "已被其他列表覆盖：China",
+      "evidence": {
+        "sources": [
+          "v2fly:category-speedtest"
+        ]
+      }
+    },
+    {
+      "list": "Speedtest",
+      "rule": "DOMAIN-SUFFIX,speed.ujs.edu.cn",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已被其他列表覆盖）",
+      "held_reason": "已被其他列表覆盖：China",
+      "evidence": {
+        "sources": [
+          "v2fly:category-speedtest"
+        ]
+      }
+    },
+    {
+      "list": "Speedtest",
+      "rule": "DOMAIN-SUFFIX,speed6.ujs.edu.cn",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已被其他列表覆盖）",
+      "held_reason": "已被其他列表覆盖：China",
+      "evidence": {
+        "sources": [
+          "v2fly:category-speedtest"
+        ]
+      }
+    },
+    {
+      "list": "Speedtest",
+      "rule": "DOMAIN-SUFFIX,speedtest.cn",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已被其他列表覆盖）",
+      "held_reason": "已被其他列表覆盖：China",
+      "evidence": {
+        "sources": [
+          "v2fly:category-speedtest"
+        ]
+      }
+    },
+    {
+      "list": "Speedtest",
+      "rule": "DOMAIN-SUFFIX,speedtest.mfcyun.com",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已被其他列表覆盖）",
+      "held_reason": "已被其他列表覆盖：China",
+      "evidence": {
+        "sources": [
+          "v2fly:category-speedtest"
+        ]
+      }
+    },
+    {
+      "list": "Speedtest",
+      "rule": "DOMAIN-SUFFIX,speedtest.shu.edu.cn",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已被其他列表覆盖）",
+      "held_reason": "已被其他列表覆盖：China",
+      "evidence": {
+        "sources": [
+          "v2fly:category-speedtest"
+        ]
+      }
+    },
+    {
+      "list": "Speedtest",
+      "rule": "DOMAIN-SUFFIX,speedtest.xaut.edu.cn",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已被其他列表覆盖）",
+      "held_reason": "已被其他列表覆盖：China",
+      "evidence": {
+        "sources": [
+          "v2fly:category-speedtest"
+        ]
+      }
+    },
+    {
+      "list": "Speedtest",
+      "rule": "DOMAIN-SUFFIX,speedtest6.shu.edu.cn",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已被其他列表覆盖）",
+      "held_reason": "已被其他列表覆盖：China",
+      "evidence": {
+        "sources": [
+          "v2fly:category-speedtest"
+        ]
+      }
+    },
+    {
+      "list": "Speedtest",
+      "rule": "DOMAIN-SUFFIX,spt102.fetnet.net",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已被其他列表覆盖）",
+      "held_reason": "已被其他列表覆盖：GlobalMedia",
+      "evidence": {
+        "sources": [
+          "v2fly:category-speedtest"
+        ]
+      }
+    },
+    {
+      "list": "Speedtest",
+      "rule": "DOMAIN-SUFFIX,test.nju.edu.cn",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已被其他列表覆盖）",
+      "held_reason": "已被其他列表覆盖：China",
+      "evidence": {
+        "sources": [
+          "v2fly:category-speedtest"
+        ]
+      }
+    },
+    {
+      "list": "Speedtest",
+      "rule": "DOMAIN-SUFFIX,test.ustc.edu.cn",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已被其他列表覆盖）",
+      "held_reason": "已被其他列表覆盖：China",
+      "evidence": {
+        "sources": [
+          "v2fly:category-speedtest"
+        ]
+      }
+    },
+    {
+      "list": "Speedtest",
+      "rule": "DOMAIN-SUFFIX,test6.nju.edu.cn",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已被其他列表覆盖）",
+      "held_reason": "已被其他列表覆盖：China",
+      "evidence": {
+        "sources": [
+          "v2fly:category-speedtest"
+        ]
+      }
+    },
+    {
+      "list": "Speedtest",
+      "rule": "DOMAIN-SUFFIX,test6.ustc.edu.cn",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已被其他列表覆盖）",
+      "held_reason": "已被其他列表覆盖：China",
+      "evidence": {
+        "sources": [
+          "v2fly:category-speedtest"
+        ]
+      }
+    },
+    {
+      "list": "Speedtest",
+      "rule": "DOMAIN-SUFFIX,wangsuceshi.bmcx.com",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已被其他列表覆盖）",
+      "held_reason": "已被其他列表覆盖：China",
+      "evidence": {
+        "sources": [
+          "v2fly:category-speedtest"
+        ]
+      }
+    },
+    {
+      "list": "Speedtest",
+      "rule": "DOMAIN-SUFFIX,xnfz.seu.edu.cn",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已被其他列表覆盖）",
+      "held_reason": "已被其他列表覆盖：China",
+      "evidence": {
+        "sources": [
+          "v2fly:category-speedtest"
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN,redirector.c.youtubeeducation.com",
+      "decision": "quarantined",
+      "reason": "属于 YouTube",
+      "held_reason": "已被其他列表覆盖：China、GlobalMedia、YouTube",
+      "evidence": {
+        "sources": [
+          "v2fly:google"
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,android",
+      "decision": "user-approved",
+      "reason": "该公司自有的顶级域",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "v2fly:google"
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,chrome",
+      "decision": "user-approved",
+      "reason": "该公司自有的顶级域",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/PROXY/Google.yaml",
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+          "v2fly:google"
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,dclk",
+      "decision": "user-approved",
+      "reason": "该公司自有的顶级域",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/PROXY/Google.yaml",
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+          "v2fly:google"
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,gbiz",
+      "decision": "user-approved",
+      "reason": "该公司自有的顶级域",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/PROXY/Google.yaml",
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+          "v2fly:google"
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,gle",
+      "decision": "user-approved",
+      "reason": "该公司自有的顶级域",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/PROXY/Google.yaml",
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+          "v2fly:google"
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,gmail",
+      "decision": "user-approved",
+      "reason": "该公司自有的顶级域",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/PROXY/Google.yaml",
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+          "v2fly:google"
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,goog",
+      "decision": "user-approved",
+      "reason": "该公司自有的顶级域",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/PROXY/Google.yaml",
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+          "v2fly:google"
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,google",
+      "decision": "user-approved",
+      "reason": "该公司自有的顶级域",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/PROXY/Google.yaml",
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+          "v2fly:google"
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,guge",
+      "decision": "user-approved",
+      "reason": "该公司自有的顶级域",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/PROXY/Google.yaml",
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+          "v2fly:google"
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,hangout",
+      "decision": "user-approved",
+      "reason": "该公司自有的顶级域",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/PROXY/Google.yaml",
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+          "v2fly:google"
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,nexus",
+      "decision": "user-approved",
+      "reason": "该公司自有的顶级域",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/PROXY/Google.yaml",
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+          "v2fly:google"
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,redirector.c.youtubeeducation.com",
+      "decision": "quarantined",
+      "reason": "属于 YouTube",
+      "held_reason": "已被其他列表覆盖：GlobalMedia、YouTube",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/google.txt",
+          "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/google.txt"
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,xn--flw351e",
+      "decision": "user-approved",
+      "reason": "该公司自有的顶级域",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "v2fly:google"
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,xn--qcka1pmc",
+      "decision": "user-approved",
+      "reason": "该公司自有的顶级域",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/PROXY/Google.yaml",
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+          "v2fly:google"
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "PROCESS-NAME,GoogleDriveFS.exe",
+      "decision": "user-approved",
+      "reason": "现有进程名的 Windows 版",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/PROXY/Google.yaml",
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list"
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "PROCESS-NAME,com.google.android.apps.youtube.music",
+      "decision": "quarantined",
+      "reason": "会把 YouTube Music App 的流量拉进 Google 分组",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/PROXY/Google.yaml",
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list"
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "PROCESS-NAME,com.google.android.youtube",
+      "decision": "quarantined",
+      "reason": "会把 YouTube App 的流量拉进 Google 分组",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/PROXY/Google.yaml",
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list"
+        ]
+      }
+    },
+    {
+      "list": "OpenAI",
+      "rule": "PROCESS-NAME,ChatGPT.exe",
+      "decision": "user-approved",
+      "reason": "现有进程名的 Windows 版",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/openai.list",
+          "https://raw.githubusercontent.com/jinxinkai/clash-ai-rules/refs/heads/master/OpenAI.yaml"
+        ]
+      }
+    },
+    {
+      "list": "OpenAI",
+      "rule": "PROCESS-NAME,Codex.exe",
+      "decision": "user-approved",
+      "reason": "现有进程名的 Windows 版",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/openai.list",
+          "https://raw.githubusercontent.com/jinxinkai/clash-ai-rules/refs/heads/master/OpenAI.yaml"
+        ]
+      }
+    },
+    {
+      "list": "OpenAI",
+      "rule": "PROCESS-NAME,codex.exe",
+      "decision": "user-approved",
+      "reason": "现有进程名的 Windows 版",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/jinxinkai/clash-ai-rules/refs/heads/master/OpenAI.yaml"
+        ]
+      }
+    },
+    {
+      "list": "Anthropic",
+      "rule": "PROCESS-NAME,Claude.exe",
+      "decision": "user-approved",
+      "reason": "现有进程名的 Windows 版",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/anthropic.list",
+          "https://raw.githubusercontent.com/jinxinkai/clash-ai-rules/refs/heads/master/Anthropic.yaml"
+        ]
+      }
+    },
+    {
+      "list": "Anthropic",
+      "rule": "PROCESS-NAME,claude.exe",
+      "decision": "user-approved",
+      "reason": "现有进程名的 Windows 版",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/anthropic.list",
+          "https://raw.githubusercontent.com/jinxinkai/clash-ai-rules/refs/heads/master/Anthropic.yaml"
+        ]
+      }
+    },
+    {
+      "list": "Anthropic",
+      "rule": "PROCESS-NAME,cowork-svc.exe",
+      "decision": "user-approved",
+      "reason": "现有进程名的 Windows 版",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/anthropic.list",
+          "https://raw.githubusercontent.com/jinxinkai/clash-ai-rules/refs/heads/master/Anthropic.yaml"
+        ]
+      }
+    },
+    {
+      "list": "Steam",
+      "rule": "DOMAIN,xz.pphimalayanrt.com",
+      "decision": "quarantined",
+      "reason": "属于 SteamCN 或 China（国内下载直连），放进 Steam 会改变下载走向",
+      "held_reason": "已被其他列表覆盖：China、SteamCN",
+      "evidence": {
+        "sources": [
+          "v2fly:steam"
+        ]
+      }
+    },
+    {
+      "list": "Steam",
+      "rule": "DOMAIN-SUFFIX,steamchina.com",
+      "decision": "quarantined",
+      "reason": "属于 SteamCN 或 China（国内下载直连），放进 Steam 会改变下载走向",
+      "held_reason": "已被其他列表覆盖：China、SteamCN",
+      "evidence": {
+        "sources": [
+          "v2fly:steam"
+        ]
+      }
+    },
+    {
+      "list": "Steam",
+      "rule": "DOMAIN-SUFFIX,steamcontent.com",
+      "decision": "quarantined",
+      "reason": "属于 SteamCN 或 China（国内下载直连），放进 Steam 会改变下载走向",
+      "held_reason": "已被其他列表覆盖：SteamCN",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Game/Steam.list",
+          "v2fly:steam"
+        ]
+      }
+    },
+    {
+      "list": "Steam",
+      "rule": "DOMAIN-SUFFIX,steamusercontent.com",
+      "decision": "quarantined",
+      "reason": "属于 SteamCN 或 China（国内下载直连），放进 Steam 会改变下载走向",
+      "held_reason": "已被其他列表覆盖：SteamCN",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Game/Steam.list",
+          "https://raw.githubusercontent.com/dler-io/Rules/main/Clash/Provider/Steam.yaml",
+          "v2fly:steam"
+        ]
+      }
+    },
+    {
+      "list": "Telegram",
+      "rule": "PROCESS-NAME,Telegram.exe",
+      "decision": "user-approved",
+      "reason": "现有进程名的 Windows 版",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/PROXY/Telegram.yaml",
+          "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Telegram.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,applicationinsights",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,azure",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,azure-dns",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,azurecosmosdb",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,azuredigitaltwins",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,azuredns-prd",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,azurefd",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,azureplanetscale",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,bing",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,biying",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,cosmosdb",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,here",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,hotmail",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,internetexplorer",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,joinms",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,microsoft-online",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,microsofthouse",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,microsoftnews",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,microsoftnewsforkids",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,microsoftnewskids",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,microsoftol",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,microsoftreactor",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,microsoftsilverlight",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,microsoftstore",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,msauth",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,msft",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,msftauth",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,msminico",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,msn",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,msnewskids",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,office",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,onenote",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,outlook",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,sharepoint",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,skype",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,skypeassets",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,vfsforgit",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,visualstudio",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,windows",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,windowsazure",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,winhec",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,xbox",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,xbox360",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,xboxlive",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-KEYWORD,xboxone",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已告知关键词范围较宽）",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "Microsoft",
+      "rule": "DOMAIN-SUFFIX,img-prod-cms-rt-microsoft-com",
+      "decision": "quarantined",
+      "reason": "写法错误：用横杠代替了点，不是有效域名",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/dler-io/Rules/main/Clash/Provider/Microsoft.yaml",
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Services/Microsoft.list"
+        ]
+      }
+    },
+    {
+      "list": "GlobalMedia",
+      "rule": "DOMAIN-SUFFIX,bbc",
+      "decision": "user-approved",
+      "reason": "该公司自有的顶级域",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Media/ForeignMedia.list"
+        ]
+      }
+    },
+    {
+      "list": "GlobalMedia",
+      "rule": "DOMAIN-SUFFIX,cbs",
+      "decision": "user-approved",
+      "reason": "该公司自有的顶级域",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Media/ForeignMedia.list"
+        ]
+      }
+    },
+    {
+      "list": "GlobalMedia",
+      "rule": "DOMAIN-SUFFIX,fox",
+      "decision": "user-approved",
+      "reason": "该公司自有的顶级域",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Media/ForeignMedia.list"
+        ]
+      }
+    },
+    {
+      "list": "GlobalMedia",
+      "rule": "DOMAIN-SUFFIX,youtube",
+      "decision": "quarantined",
+      "reason": "属于 YouTube 列表",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/sve1r/Rules-For-Quantumult-X/develop/Rules/Media/ForeignMedia.list"
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,ai.google.dev",
+      "decision": "user-approved",
+      "reason": "AI 专用地址，GlobalAI 本就收录同类重叠规则",
+      "held_reason": "已被其他列表覆盖：Google",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/ai.conf",
+          "v2fly:category-ai-!cn"
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,aicode.googleapis.com",
+      "decision": "user-approved",
+      "reason": "AI 专用地址，GlobalAI 本就收录同类重叠规则",
+      "held_reason": "已被其他列表覆盖：Google",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/ai.conf"
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,aida.googleapis.com",
+      "decision": "user-approved",
+      "reason": "AI 专用地址，GlobalAI 本就收录同类重叠规则",
+      "held_reason": "已被其他列表覆盖：Google",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/ai.conf"
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,aisandbox-pa.googleapis.com",
+      "decision": "user-approved",
+      "reason": "AI 专用地址，GlobalAI 本就收录同类重叠规则",
+      "held_reason": "已被其他列表覆盖：Google",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/ai.conf"
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,anthropic.auth0.com",
+      "decision": "user-approved",
+      "reason": "AI 专用地址，GlobalAI 本就收录同类重叠规则",
+      "held_reason": "已被其他列表覆盖：Anthropic、OpenAI",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list"
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,antigravity-unleash.goog",
+      "decision": "user-approved",
+      "reason": "AI 专用地址，GlobalAI 本就收录同类重叠规则",
+      "held_reason": "已被其他列表覆盖：Google",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/ai.conf"
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,antigravity.google",
+      "decision": "user-approved",
+      "reason": "AI 专用地址，GlobalAI 本就收录同类重叠规则",
+      "held_reason": "已被其他列表覆盖：Google",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/ai.conf"
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,api.statsig.com",
+      "decision": "quarantined",
+      "reason": "通用数据统计服务，不是 AI 专用",
+      "held_reason": "已被其他列表覆盖：OpenAI",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list"
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,bridge.claudeusercontent.com",
+      "decision": "user-approved",
+      "reason": "AI 专用地址，GlobalAI 本就收录同类重叠规则",
+      "held_reason": "已被其他列表覆盖：Anthropic",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/ai.conf"
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,claude.site",
+      "decision": "user-approved",
+      "reason": "AI 专用地址，GlobalAI 本就收录同类重叠规则",
+      "held_reason": "已被其他列表覆盖：Anthropic",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/ai.conf"
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,cloudcode-pa.googleapis.com",
+      "decision": "user-approved",
+      "reason": "AI 专用地址，GlobalAI 本就收录同类重叠规则",
+      "held_reason": "已被其他列表覆盖：Google",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+          "v2fly:category-ai-!cn"
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,gateway.ai.cloudflare.com",
+      "decision": "user-approved",
+      "reason": "AI 专用地址，GlobalAI 本就收录同类重叠规则",
+      "held_reason": "已被其他列表覆盖：Cloudflare",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/ai.conf"
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,jules.google.com",
+      "decision": "user-approved",
+      "reason": "AI 专用地址，GlobalAI 本就收录同类重叠规则",
+      "held_reason": "已被其他列表覆盖：Google",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/ai.conf"
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,o33249.ingest.sentry.io",
+      "decision": "user-approved",
+      "reason": "AI 专用地址，GlobalAI 本就收录同类重叠规则",
+      "held_reason": "已被其他列表覆盖：Anthropic、GlobalMedia、OpenAI",
+      "evidence": {
+        "sources": [
+          "v2fly:category-ai-!cn"
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,o33249.ingest.us.sentry.io",
+      "decision": "user-approved",
+      "reason": "AI 专用地址，GlobalAI 本就收录同类重叠规则",
+      "held_reason": "已被其他列表覆盖：Anthropic、GlobalMedia、OpenAI",
+      "evidence": {
+        "sources": [
+          "v2fly:category-ai-!cn"
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,openaiapi-site.azureedge.net",
+      "decision": "user-approved",
+      "reason": "AI 专用地址，GlobalAI 本就收录同类重叠规则",
+      "held_reason": "已被其他列表覆盖：Microsoft、OpenAI",
+      "evidence": {
+        "sources": [
+          "v2fly:category-ai-!cn"
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,openaicom.imgix.net",
+      "decision": "user-approved",
+      "reason": "AI 专用地址，GlobalAI 本就收录同类重叠规则",
+      "held_reason": "已被其他列表覆盖：OpenAI",
+      "evidence": {
+        "sources": [
+          "v2fly:category-ai-!cn"
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,robinfrontend-pa.googleapis.com",
+      "decision": "user-approved",
+      "reason": "AI 专用地址，GlobalAI 本就收录同类重叠规则",
+      "held_reason": "已被其他列表覆盖：Google",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/ai.conf"
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "IP-CIDR,199.47.142.0/23,no-resolve",
+      "decision": "user-approved",
+      "reason": "ARIN RDAP: OPENAI 199.47.142.0–199.47.143.255",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list"
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "IP-CIDR,24.199.123.28/32,no-resolve",
+      "decision": "quarantined",
+      "reason": "DigitalOcean 云主机地址（ARIN RDAP: DIGITALOCEAN-24-199-64-0），用途不明",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list"
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "IP-CIDR,64.23.132.171/32,no-resolve",
+      "decision": "quarantined",
+      "reason": "DigitalOcean 云主机地址（ARIN RDAP: DIGITALOCEAN-64-23-128-0），用途不明",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list"
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "PROCESS-NAME,Antigravity.exe",
+      "decision": "user-approved",
+      "reason": "现有进程名的 Windows 版",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list"
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "PROCESS-NAME,Augment.exe",
+      "decision": "user-approved",
+      "reason": "现有进程名的 Windows 版",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list"
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "PROCESS-NAME,ChatGPT.exe",
+      "decision": "user-approved",
+      "reason": "现有进程名的 Windows 版",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list"
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "PROCESS-NAME,Claude.exe",
+      "decision": "user-approved",
+      "reason": "现有进程名的 Windows 版",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list"
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "PROCESS-NAME,Codex.exe",
+      "decision": "user-approved",
+      "reason": "现有进程名的 Windows 版",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list"
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "PROCESS-NAME,Cursor.exe",
+      "decision": "user-approved",
+      "reason": "现有进程名的 Windows 版",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list"
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "PROCESS-NAME,Windsurf.exe",
+      "decision": "user-approved",
+      "reason": "现有进程名的 Windows 版",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list"
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "PROCESS-NAME,claude.exe",
+      "decision": "user-approved",
+      "reason": "现有进程名的 Windows 版",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list"
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "PROCESS-NAME,cowork-svc.exe",
+      "decision": "user-approved",
+      "reason": "现有进程名的 Windows 版",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list"
+        ]
+      }
+    },
+    {
+      "list": "TestFlight",
+      "rule": "DOMAIN,beta.apple.com",
+      "decision": "user-approved",
+      "reason": "用户决定保留（已被其他列表覆盖）",
+      "held_reason": "已被其他列表覆盖：Apple",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/TestFlight/TestFlight.list"
+        ]
+      }
+    }
+  ]
+}
