@@ -1,15 +1,14 @@
 # NAME: OpenAI
-# AUTHOR: MagicRule (review-filtered)
-# REPO: https://magicrule.pages.dev
-# UPDATED: 2026-11-28 18:26:41
-# SAFETY: exact per-list reviewed allowlist; unknown additions require review
+# AUTHOR: rebuilt from original sources (source-checked)
+# REPO: https://github.com/Soulleslie/surge-rules/blob/main/safety/providers.json
+# SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
 # DOMAIN: 12
 # DOMAIN-KEYWORD: 4
 # DOMAIN-SUFFIX: 32
 # IP-ASN: 1
 # IP-CIDR: 3
 # IP-CIDR6: 1
-# PROCESS-NAME: 4
+# PROCESS-NAME: 7
 
 DOMAIN,browser-intake-datadoghq.com
 DOMAIN,o33249.ingest.sentry.io
@@ -23,6 +22,10 @@ DOMAIN,openaicom.imgix.net
 DOMAIN,openaicomproductionae4b.blob.core.windows.net
 DOMAIN,production-openaicom-storage.azureedge.net
 DOMAIN,static.cloudflareinsights.com
+DOMAIN-KEYWORD,chatgpt
+DOMAIN-KEYWORD,chatgpt-async-webps-prod
+DOMAIN-KEYWORD,codex
+DOMAIN-KEYWORD,openai
 DOMAIN-SUFFIX,ai.com
 DOMAIN-SUFFIX,algolia.net
 DOMAIN-SUFFIX,api.statsig.com
@@ -55,16 +58,15 @@ DOMAIN-SUFFIX,sora.com
 DOMAIN-SUFFIX,statsigapi.net
 DOMAIN-SUFFIX,stripe.com
 DOMAIN-SUFFIX,turn.livekit.cloud
-DOMAIN-KEYWORD,chatgpt
-DOMAIN-KEYWORD,chatgpt-async-webps-prod
-DOMAIN-KEYWORD,codex
-DOMAIN-KEYWORD,openai
+IP-ASN,401518,no-resolve
 IP-CIDR,199.47.142.0/23,no-resolve
 IP-CIDR,24.199.123.28/32,no-resolve
 IP-CIDR,64.23.132.171/32,no-resolve
 IP-CIDR6,2604:f20::/32,no-resolve
-IP-ASN,401518,no-resolve
 PROCESS-NAME,ChatGPT
+PROCESS-NAME,ChatGPT.exe
 PROCESS-NAME,Codex
+PROCESS-NAME,Codex.exe
 PROCESS-NAME,chatgpt
 PROCESS-NAME,codex
+PROCESS-NAME,codex.exe

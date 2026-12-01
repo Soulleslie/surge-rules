@@ -1,8 +1,6 @@
 # GlobalAI：DOMAIN-KEYWORD / IP-ASN / PROCESS-NAME，由 rules/GlobalAI.list 生成
 DOMAIN-KEYWORD,alkalimakersuite-pa.clients6.google.com
-DOMAIN-KEYWORD,chatgpt
 DOMAIN-KEYWORD,chatgpt-async-webps-prod
-DOMAIN-KEYWORD,codex
 DOMAIN-KEYWORD,colab
 DOMAIN-KEYWORD,datadog
 DOMAIN-KEYWORD,developerprofiles
@@ -14,16 +12,25 @@ IP-ASN,14061
 IP-ASN,399358
 IP-ASN,401518
 PROCESS-NAME,Antigravity
+PROCESS-NAME,Antigravity.exe
 PROCESS-NAME,Augment
+PROCESS-NAME,Augment.exe
 PROCESS-NAME,ChatGPT
+PROCESS-NAME,ChatGPT.exe
 PROCESS-NAME,Claude
+PROCESS-NAME,Claude.exe
 PROCESS-NAME,Codex
+PROCESS-NAME,Codex.exe
 PROCESS-NAME,Cursor
+PROCESS-NAME,Cursor.exe
 PROCESS-NAME,Windsurf
+PROCESS-NAME,Windsurf.exe
 PROCESS-NAME,antigravity
 PROCESS-NAME,augment
 PROCESS-NAME,chatgpt
 PROCESS-NAME,claude
+PROCESS-NAME,claude.exe
 PROCESS-NAME,codex
+PROCESS-NAME,cowork-svc.exe
 PROCESS-NAME,cursor
 PROCESS-NAME,windsurf

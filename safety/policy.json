@@ -32,8 +32,13 @@
     },
     "Lan": {
       "path": "safety/approved/Lan.list",
-      "sha256": "d00f385187449b67c5fd9e878607946ec3cbe6399b97b9dcf66b40b1b3b9347a",
-      "count": 173
+      "sha256": "9854f1e21b0abcec832c67776a488cc21dbb2e0a232ad1259f7cb689d0e92eaf",
+      "count": 185,
+      "excluded": {
+        "path": "safety/quarantine/Lan.list",
+        "sha256": "cf4765848aa3f7f4d2960d564b116b31a47a71c03d2eca12ac964faabaab6c57",
+        "count": 1
+      }
     },
     "Apple": {
       "path": "safety/approved/Apple.list",
@@ -42,13 +47,13 @@
     },
     "SteamCN": {
       "path": "safety/approved/SteamCN.list",
-      "sha256": "e5541c7db5d9396a8be97205ac5a3742b318a391f39946c2a1c8239fb567fb15",
-      "count": 17
+      "sha256": "b8095a309b0386099ce45592dda35b7b1cfef1bc5e430fe84980a519c22e646e",
+      "count": 18
     },
     "Speedtest": {
       "path": "safety/approved/Speedtest.list",
-      "sha256": "eb1602d6095aa7a003c85c4d57baa8dc87835fe4f25974896690cbaf54795f66",
-      "count": 3531,
+      "sha256": "fc5ee1f4acb4d409de2159590042db2a50e9a78427563d221a80dd62961b5942",
+      "count": 3552,
       "excluded": {
         "path": "safety/quarantine/Speedtest.list",
         "sha256": "e96c28d626de19ecb14e48b215e3dbff1bdd59c5e286d2a69f2ef9809654fb09",
@@ -57,8 +62,13 @@
     },
     "Google": {
       "path": "safety/approved/Google.list",
-      "sha256": "415223d9d3c9a9340b6462dcc2f4413301c88462a34814ee1f0afa5bcbd616ba",
-      "count": 1147
+      "sha256": "6c216c981605d0a76b5452632227d1d9db347ec92697c47ce1ad71a7270e10ff",
+      "count": 1161,
+      "excluded": {
+        "path": "safety/quarantine/Google.list",
+        "sha256": "b6f1e9985b109d0d0a5afe8eda587d66bd0c50e91aa904489b18def206c72798",
+        "count": 4
+      }
     },
     "YouTube": {
       "path": "safety/approved/YouTube.list",
@@ -72,18 +82,23 @@
     },
     "OpenAI": {
       "path": "safety/approved/OpenAI.list",
-      "sha256": "cf562724b6acbae140e188f92a22816de674f8e676bccc4ae68b7f4e4d463497",
-      "count": 57
+      "sha256": "6424ee7ef18e15e86643bce5233d539f0931e9f47936ddb66d99dc20ad619d9c",
+      "count": 60
     },
     "Anthropic": {
       "path": "safety/approved/Anthropic.list",
-      "sha256": "2d3df502a6cd8231f20f41b0de86c055be8a89572eee792b9a124cf9c1fc2b6a",
-      "count": 51
+      "sha256": "22ac283faaee46812711c09fd6c1ed92a7eea5175a5620d857aa76c1150d13ee",
+      "count": 54
     },
     "Steam": {
       "path": "safety/approved/Steam.list",
       "sha256": "bae74dcc88650f869efb43c395943fdb6bebd742ab2797b4e6afe1bac947acc6",
-      "count": 97
+      "count": 97,
+      "excluded": {
+        "path": "safety/quarantine/Steam.list",
+        "sha256": "ae4ef29d2a6947eae90da7baad9a97d5fca84ff6bc3411a9196a8ec2d85f9cc8",
+        "count": 4
+      }
     },
     "Epic": {
       "path": "safety/approved/Epic.list",
@@ -117,8 +132,8 @@
     },
     "Telegram": {
       "path": "safety/approved/Telegram.list",
-      "sha256": "0b56efc16ee0a71a689082c489efad494c7754b11663bfebc03de0ae1ff67b2c",
-      "count": 67
+      "sha256": "6cdf220db2def20109b897dabd7cd54312fe97a41a87bc69f18e50fbc56777c3",
+      "count": 68
     },
     "Facebook": {
       "path": "safety/approved/Facebook.list",
@@ -147,8 +162,13 @@
     },
     "Microsoft": {
       "path": "safety/approved/Microsoft.list",
-      "sha256": "9229c47b038e613ffbff528265a2f09815bfc6a14eb17336ed98d5ad6367e845",
-      "count": 924
+      "sha256": "8dce39ae06d20a8779c69b10cae724493df54d3f00f5a961ead3840a7e4eb8cd",
+      "count": 969,
+      "excluded": {
+        "path": "safety/quarantine/Microsoft.list",
+        "sha256": "e0a2d930787663308f41a5c908a9dc94c9bc8193e1966eebaef17f95682a3637",
+        "count": 1
+      }
     },
     "Reddit": {
       "path": "safety/approved/Reddit.list",
@@ -162,8 +182,13 @@
     },
     "GlobalMedia": {
       "path": "safety/approved/GlobalMedia.list",
-      "sha256": "f393e2f8408ef775594471754c6a17801305998f8b839f527a8126da944d093d",
-      "count": 1722
+      "sha256": "650887901d355e42a7b9e294f41a4ed46ddf6d366664a8d1c8a157ecffde174c",
+      "count": 1725,
+      "excluded": {
+        "path": "safety/quarantine/GlobalMedia.list",
+        "sha256": "4ed2989a82520e797d727ddde684089c7095e1131db078aeb29c791d48fcfe17",
+        "count": 1
+      }
     },
     "Global": {
       "path": "safety/approved/Global.list",
@@ -177,12 +202,12 @@
     },
     "GlobalAI": {
       "path": "safety/approved/GlobalAI.list",
-      "sha256": "8932ae2f0479ecbe7e74c627b14f338bc2c298f93614cfac1519fea7c495c31a",
-      "count": 453,
+      "sha256": "92071ac2615082e3393ef9fed06c51862953493b375a03582296ef46e7b51345",
+      "count": 480,
       "excluded": {
         "path": "safety/quarantine/GlobalAI.list",
-        "sha256": "5467d701d422a657bd85d5b8da7a347165d3933a4b7396b6fbf76ff77673a8f0",
-        "count": 14
+        "sha256": "15f23bcf08162f3697829b28f8aa17d70a09687fe13617fb05d0984bf02da26a",
+        "count": 17
       }
     },
     "Cloudflare": {
@@ -192,8 +217,8 @@
     },
     "TestFlight": {
       "path": "safety/approved/TestFlight.list",
-      "sha256": "8f07e52c4969aa0e57e6e7e74552f8b4ec868953dd0c7160d5acbbaf54643134",
-      "count": 2
+      "sha256": "cb0c1488da836ff8c3bae8044d596556845fbb184e442bfc41235b5bb6b2d8dd",
+      "count": 3
     }
   },
   "excluded": {
@@ -327,6 +352,12 @@
       "quarantined": 0,
       "authorization": "explicit-user-override",
       "trusted_upstream": "China"
+    },
+    {
+      "path": "safety/reviews/2026-12-01-rebuild-held-review.json",
+      "sha256": "f218deb5d3c345b152dc17e9c232857fceb59ecc85a650897bb854e8d474cedb",
+      "approved": 131,
+      "quarantined": 14
     }
   ]
 }

@@ -1,11 +1,10 @@
 # NAME: Apple
-# AUTHOR: MagicRule (review-filtered)
-# REPO: https://magicrule.pages.dev
-# UPDATED: 2026-11-28 18:24:51
-# SAFETY: exact per-list reviewed allowlist; unknown additions require review
-# DOMAIN: 282
+# AUTHOR: rebuilt from original sources (source-checked)
+# REPO: https://github.com/Soulleslie/surge-rules/blob/main/safety/providers.json
+# SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
+# DOMAIN: 259
 # DOMAIN-KEYWORD: 4
-# DOMAIN-SUFFIX: 1642
+# DOMAIN-SUFFIX: 1631
 # IP-CIDR: 10
 # IP-CIDR6: 3
 # PROCESS-NAME: 9
@@ -31,15 +30,12 @@ DOMAIN,amp-api.podcasts.apple.com
 DOMAIN,aod-ssl.itunes.apple.com
 DOMAIN,aod.itunes.apple.com
 DOMAIN,api-edge.apps.apple.com
-DOMAIN,api-glb-sea.smoot.apple.com
 DOMAIN,api.smoot.apple.cn
 DOMAIN,app-site-association.cdn-apple.com
 DOMAIN,appldnld.apple.com
 DOMAIN,appldnld.g.aaplimg.com
-DOMAIN,apple-relay.apple.com
 DOMAIN,apple-relay.fastly-edge.com
 DOMAIN,apple-tv-plus-press.apple.com
-DOMAIN,apple.com.akadns.net
 DOMAIN,apple.comscoreresearch.com
 DOMAIN,appleid.cdn-apple.com
 DOMAIN,appleworldwidedeveloper.hb-api.omtrdc.net
@@ -51,14 +47,11 @@ DOMAIN,bag-cdn.itunes-apple.com.akadns.net
 DOMAIN,bag.itunes.apple.com
 DOMAIN,beatselectronicsllc.tt.omtrdc.net
 DOMAIN,bookkeeper.itunes.apple.com
-DOMAIN,books.itunes.apple.com
-DOMAIN,canary.mask.apple-dns.net
 DOMAIN,cdn-cn.apple-mapkit.com
 DOMAIN,cdn-cn1.apple-mapkit.com
 DOMAIN,cdn-cn2.apple-mapkit.com
 DOMAIN,cdn-cn3.apple-mapkit.com
 DOMAIN,cdn-cn4.apple-mapkit.com
-DOMAIN,cdn.apple-cloudkit.com
 DOMAIN,cdn.apple-mapkit.com
 DOMAIN,cdn1.apple-mapkit.com
 DOMAIN,cdn2.apple-mapkit.com
@@ -89,7 +82,6 @@ DOMAIN,clientflow.apple.com.akadns.net
 DOMAIN,cma.itunes.apple.com
 DOMAIN,cn-smp-paymentservices.apple.com
 DOMAIN,communities.apple.com
-DOMAIN,configuration-lb.ls-apple.com.akadns.net
 DOMAIN,configuration.apple.com
 DOMAIN,configuration.apple.com.akadns.net
 DOMAIN,configuration.ls.apple.com
@@ -97,14 +89,11 @@ DOMAIN,crl-lb.apple.com.akadns.net
 DOMAIN,crl.apple.com
 DOMAIN,cstat.apple.com
 DOMAIN,cstat.cdn-apple.com
-DOMAIN,cvws.icloud-content.com
 DOMAIN,dd-cdn.origin-apple.com.akadns.net
 DOMAIN,dejavu.apple.com
-DOMAIN,developer.apple.com
 DOMAIN,devimages-cdn.apple.com
 DOMAIN,devstreaming-cdn.apple.com
 DOMAIN,discussionschinese.apple.com
-DOMAIN,docs-assets.developer.apple.com
 DOMAIN,download.developer.apple.com
 DOMAIN,downloaddispatch.itunes.apple.com
 DOMAIN,entitlements-edge.itunes.apple.com
@@ -121,7 +110,6 @@ DOMAIN,gsp4-cn.ls.apple.com
 DOMAIN,gsp4-cn.ls.apple.com.edgekey.net.globalredir.akadns.net
 DOMAIN,gsp5-cn.ls.apple.com
 DOMAIN,gsp85-cn-ssl.ls.apple.com
-DOMAIN,gspe1-ssl.ls.apple.com
 DOMAIN,gspe11-2-cn-ssl.ls.apple.com
 DOMAIN,gspe12-cn-ssl.ls.apple.com
 DOMAIN,gspe19-2-cn-ssl.ls-apple.com.akadns.net
@@ -137,7 +125,6 @@ DOMAIN,guzzoni-apple-com.v.aaplimg.com
 DOMAIN,guzzoni.apple.com
 DOMAIN,guzzoni.smoot.apple.com
 DOMAIN,hls-amt.itunes.apple.com
-DOMAIN,hls-svod.itunes.apple.com
 DOMAIN,hls.itunes.apple.com
 DOMAIN,images.apple.com.edgekey.net.globalredir.akadns.net
 DOMAIN,inappcheck-cn.itunes-apple.com.akadns.net
@@ -175,15 +162,7 @@ DOMAIN,itunes.apple.com
 DOMAIN,itunesconnect.apple.com
 DOMAIN,js-cdn.music.apple.com
 DOMAIN,km.support.apple.com
-DOMAIN,lookup-api.apple.com
 DOMAIN,maps.apple.com
-DOMAIN,mask-api.fe.apple-dns.net
-DOMAIN,mask-api.icloud.com
-DOMAIN,mask-canary.icloud.com
-DOMAIN,mask-h2.icloud.com
-DOMAIN,mask-t.apple-dns.net
-DOMAIN,mask.apple-dns.net
-DOMAIN,mask.icloud.com
 DOMAIN,mensura.cdn-apple.com
 DOMAIN,mesu-cdn.apple.com.akadns.net
 DOMAIN,mesu-china.apple.com.akadns.net
@@ -222,7 +201,6 @@ DOMAIN,podcasts.itunes.apple.com
 DOMAIN,probe.siri.apple.com
 DOMAIN,prod-support.apple-support.akadns.net
 DOMAIN,publicassets.cdn-apple.com
-DOMAIN,push-apple.com.akadns.net
 DOMAIN,radio.itunes.apple.com
 DOMAIN,s.mzstatic.com
 DOMAIN,s1.mzstatic.com
@@ -230,7 +208,6 @@ DOMAIN,s2.mzstatic.com
 DOMAIN,s3.mzstatic.com
 DOMAIN,s4.mzstatic.com
 DOMAIN,s5.mzstatic.com
-DOMAIN,sandbox.itunes.apple.com
 DOMAIN,se-edge.itunes.apple.com
 DOMAIN,se2.itunes.apple.com
 DOMAIN,search.itunes.apple.com
@@ -288,11 +265,14 @@ DOMAIN,weather-data.apple.com.akadns.net
 DOMAIN,weather-map.apple.com
 DOMAIN,weather-map2.apple.com
 DOMAIN,weatherkit.apple.com
-DOMAIN,www-cdn.icloud.com.akadns.net
 DOMAIN,www.apple.com
 DOMAIN,www.apple.com.edgekey.net.globalredir.akadns.net
 DOMAIN,www.support.apple.com
 DOMAIN,xp.apple.com
+DOMAIN-KEYWORD,apple.com.akadns.net
+DOMAIN-KEYWORD,icloud.com.akadns.net
+DOMAIN-KEYWORD,icoudo
+DOMAIN-KEYWORD,icoudos
 DOMAIN-SUFFIX,100beatscheap.com
 DOMAIN-SUFFIX,12diasdepresentesdeitunes.com
 DOMAIN-SUFFIX,12diasderegalosdeitunes.cl
@@ -353,7 +333,6 @@ DOMAIN-SUFFIX,albeats.com
 DOMAIN-SUFFIX,alchemysynth.com
 DOMAIN-SUFFIX,amp-api-updates.apps.apple.com
 DOMAIN-SUFFIX,amp-api.media.apple.com
-DOMAIN-SUFFIX,aod.itunes.apple.com
 DOMAIN-SUFFIX,ap0le.com
 DOMAIN-SUFFIX,api-adservices.apple.com
 DOMAIN-SUFFIX,aple.com
@@ -434,6 +413,7 @@ DOMAIN-SUFFIX,apple.com.cn
 DOMAIN-SUFFIX,apple.com.co
 DOMAIN-SUFFIX,apple.com.de
 DOMAIN-SUFFIX,apple.com.do
+DOMAIN-SUFFIX,apple.com.edgekey.net
 DOMAIN-SUFFIX,apple.com.edgekey.net.globalredir.akadns.net
 DOMAIN-SUFFIX,apple.com.gr
 DOMAIN-SUFFIX,apple.com.gy
@@ -724,8 +704,6 @@ DOMAIN-SUFFIX,apyle.com
 DOMAIN-SUFFIX,apzones.com
 DOMAIN-SUFFIX,asto.re
 DOMAIN-SUFFIX,aucheapbeats.com
-DOMAIN-SUFFIX,audio-ssl.itunes.apple.com
-DOMAIN-SUFFIX,audio.itunes.apple.com
 DOMAIN-SUFFIX,audiobeatsau.com
 DOMAIN-SUFFIX,audiobeatsbydre.com
 DOMAIN-SUFFIX,audiomonsterbeatsonline.com
@@ -1006,7 +984,6 @@ DOMAIN-SUFFIX,bestiphonestuff.com
 DOMAIN-SUFFIX,bestshoesale2014.net
 DOMAIN-SUFFIX,blackfridaydrebeatsnew.com
 DOMAIN-SUFFIX,blackfridaydrebeatsshop.com
-DOMAIN-SUFFIX,blobstore.apple.com
 DOMAIN-SUFFIX,braeburncapital.com
 DOMAIN-SUFFIX,burstly.net
 DOMAIN-SUFFIX,burstlyrewards.com
@@ -1311,8 +1288,6 @@ DOMAIN-SUFFIX,hellokittybeats.com
 DOMAIN-SUFFIX,hf-iphone.com
 DOMAIN-SUFFIX,highbolt.net
 DOMAIN-SUFFIX,highdefinitionbeatsbydre.com
-DOMAIN-SUFFIX,hls-amt.itunes.apple.com
-DOMAIN-SUFFIX,hls.itunes.apple.com
 DOMAIN-SUFFIX,homepod.cn
 DOMAIN-SUFFIX,hopstop.tv
 DOMAIN-SUFFIX,hotbeatsonsale.com
@@ -1340,6 +1315,7 @@ DOMAIN-SUFFIX,icloud.ch
 DOMAIN-SUFFIX,icloud.com
 DOMAIN-SUFFIX,icloud.com.akadns.net
 DOMAIN-SUFFIX,icloud.com.cn
+DOMAIN-SUFFIX,icloud.com.edgekey.net
 DOMAIN-SUFFIX,icloud.de
 DOMAIN-SUFFIX,icloud.ee
 DOMAIN-SUFFIX,icloud.fi
@@ -1470,7 +1446,6 @@ DOMAIN-SUFFIX,iphone5.com
 DOMAIN-SUFFIX,iphone5casescovers.com
 DOMAIN-SUFFIX,iphone5s5case.com
 DOMAIN-SUFFIX,iphoneacessorios.com.br
-DOMAIN-SUFFIX,iphonecase2013.com
 DOMAIN-SUFFIX,iphonecase5.com
 DOMAIN-SUFFIX,iphonecases100.com
 DOMAIN-SUFFIX,iphonecases5.com
@@ -1727,7 +1702,6 @@ DOMAIN-SUFFIX,mr-apple.com.tw
 DOMAIN-SUFFIX,ms4dre.com
 DOMAIN-SUFFIX,music.apple.com
 DOMAIN-SUFFIX,musickit.net
-DOMAIN-SUFFIX,mvod.itunes.apple.com
 DOMAIN-SUFFIX,myappleid.com
 DOMAIN-SUFFIX,mybeatsbydrestudio.com
 DOMAIN-SUFFIX,mybeatsbydreuk.com
@@ -1745,10 +1719,6 @@ DOMAIN-SUFFIX,newdrediscount.com
 DOMAIN-SUFFIX,newestbeatsbydre.com
 DOMAIN-SUFFIX,newmonst1erbeatsto1re.com
 DOMAIN-SUFFIX,newmonsterbeatsheadphones.com
-DOMAIN-SUFFIX,news-assets.apple.com
-DOMAIN-SUFFIX,news-client.apple.com
-DOMAIN-SUFFIX,news-edge.apple.com
-DOMAIN-SUFFIX,news-events.apple.com
 DOMAIN-SUFFIX,newton.com
 DOMAIN-SUFFIX,next.com
 DOMAIN-SUFFIX,ocsp.apple.com
@@ -1776,7 +1746,6 @@ DOMAIN-SUFFIX,pascherbeatsmonster.com
 DOMAIN-SUFFIX,pba0.apple.com
 DOMAIN-SUFFIX,phobos.apple.com
 DOMAIN-SUFFIX,pillbeatsblackfridaysale.com
-DOMAIN-SUFFIX,play-edge.itunes.apple.com
 DOMAIN-SUFFIX,play.itunes.apple.com
 DOMAIN-SUFFIX,playgrounds-cdn.apple.com
 DOMAIN-SUFFIX,podcasts.apple.com
@@ -1935,15 +1904,6 @@ DOMAIN-SUFFIX,xn--ohq11k7pl25iyo8a.cn
 DOMAIN-SUFFIX,xn--ruq8a011kt6y.xn--hxt814e
 DOMAIN-SUFFIX,xp.apple.com
 DOMAIN-SUFFIX,yourmonsterbeats.com
-DOMAIN-KEYWORD,apple.com.akadns.net
-DOMAIN-KEYWORD,icloud.com.akadns.net
-DOMAIN-KEYWORD,icoudo
-DOMAIN-KEYWORD,icoudos
-USER-AGENT,AppleNews*
-USER-AGENT,AppleTV*
-USER-AGENT,com.apple.news*
-USER-AGENT,com.apple.trustd*
-USER-AGENT,com.apple.tv*
 IP-CIDR,139.178.128.0/18,no-resolve
 IP-CIDR,144.178.0.0/19,no-resolve
 IP-CIDR,144.178.36.0/22,no-resolve
@@ -1966,3 +1926,8 @@ PROCESS-NAME,com.apple.geod
 PROCESS-NAME,findmydevice-user-agent
 PROCESS-NAME,fmfd
 PROCESS-NAME,mapspushd
+USER-AGENT,AppleNews*
+USER-AGENT,AppleTV*
+USER-AGENT,com.apple.news*
+USER-AGENT,com.apple.trustd*
+USER-AGENT,com.apple.tv*

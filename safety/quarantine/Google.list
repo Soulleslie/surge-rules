@@ -1,0 +1,4 @@
+DOMAIN,redirector.c.youtubeeducation.com
+DOMAIN-SUFFIX,redirector.c.youtubeeducation.com
+PROCESS-NAME,com.google.android.apps.youtube.music
+PROCESS-NAME,com.google.android.youtube
