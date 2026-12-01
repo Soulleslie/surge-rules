@@ -31,7 +31,7 @@ China 使用 `trusted_upstream`（`reviews/2026-12-01-china-trusted-upstream.jso
 
 ## 历史：2026-11 的事故审核
 
-MagicRule 曾把广告规则追加到 Apple、Lan、Telegram、GlobalMedia、Speedtest。当时的处理：
+曾有上游把广告规则混进 Apple、Lan、Telegram、GlobalMedia、Speedtest。当时的处理：
 
 - 原工作区基于 `policy.json` 的 `baseline_commit`。
 - 其余 23 个列表以此前已检查过的仓库版本作为固定基线，未宣称对它们每个历史条目的业务用途做了独立完整认证。
@@ -39,7 +39,7 @@ MagicRule 曾把广告规则追加到 Apple、Lan、Telegram、GlobalMedia、Spe
 - 对已经存在的域名，可用原始来源中的精确相同规则，或覆盖该域名的 `DOMAIN-SUFFIX` 证明；这只用于那次离线审核。
 - 新增条目必须有原始来源中的精确类型和值证据；那次仅批准了 Speedtest 的 22 条新测速服务器。
 - 原始来源中不支持的表达式（例如 host-wildcard、属性过滤 include、regexp）不作为放行凭据，记录在 `review.json`。无法核实不等同于确认恶意，但不会冒险发布。
-- 五个列表当时从这份经过来源对照的批准快照恢复。恢复命令和 MagicRule 的 manifest、指纹校验代码已在 2026-12-01 改为原始来源重建后移除。
+- 五个列表当时从这份经过来源对照的批准快照恢复。2026-12-01 改为从原始来源重建后，当时的恢复命令和旧下载方式的校验代码已移除。
 
 `review.json` 保存那次实际取证的 URL、下载内容 SHA-256、解析条数、未采用的语法、旧版剔除项和明确批准的新增项。审核日期在 `policy.json`。
 
