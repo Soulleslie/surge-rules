@@ -1,0 +1,8 @@
+# 每周检查工作流里用到的 GitHub Actions（actions/checkout、actions/upload-artifact）是否有新版本，
+# 有则开 PR。PR 只改 .github/，会跑离线测试，不会触发规则同步；合并前请确认。
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

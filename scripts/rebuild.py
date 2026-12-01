@@ -5,8 +5,12 @@ list's sources. This module only downloads, parses and filters them into a
 candidate rule set; `Policy.clean_rebuilt` decides what may be published.
 """
 
+import http.client
 import ipaddress
 import json
+import ssl
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -16,6 +20,10 @@ import sync
 from safety import UnsafeRules, parse
 
 MAX_BYTES = 16 * 1024 * 1024
+RETRY_DELAYS = (5, 20)        # seconds before the 2nd and 3rd attempt
+MAX_RETRY_AFTER = 60          # cap on a server-requested wait
+RETRY_STATUS = {429, 500, 502, 503, 504}
+sleep = time.sleep            # replaced in tests
 MAX_V2FLY_FILES = 300
 QX_TYPES = {'host': 'DOMAIN', 'host-suffix': 'DOMAIN-SUFFIX', 'host-keyword': 'DOMAIN-KEYWORD',
             'ip-cidr': 'IP-CIDR', 'ip6-cidr': 'IP-CIDR6', 'ip-asn': 'IP-ASN', 'user-agent': 'USER-AGENT'}
@@ -37,14 +45,45 @@ def checked_source_url(url):
     return url
 
 
+def transient(exc):
+    """Worth another try: rate limits, server errors, timeouts, dropped connections. Never TLS failures."""
+    if isinstance(exc, urllib.error.HTTPError):
+        return exc.code in RETRY_STATUS
+    if isinstance(exc, ssl.SSLError) or isinstance(getattr(exc, 'reason', None), ssl.SSLError):
+        return False
+    return isinstance(exc, (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException))
+
+
+def retry_delay(exc, attempt):
+    """Our own backoff, or the server's Retry-After (in seconds) when larger, capped."""
+    delay = RETRY_DELAYS[attempt]
+    headers = getattr(exc, 'headers', None)
+    value = headers.get('Retry-After') if headers is not None else None
+    if value is not None and str(value).strip().isdigit():
+        delay = max(delay, min(int(value), MAX_RETRY_AFTER))
+    return delay
+
+
+def download(url, redirect_handler, limit=MAX_BYTES, label='原始来源'):
+    """GET one URL without redirects, retrying transient failures twice."""
+    req = urllib.request.Request(url, headers={'User-Agent': 'surge-rules-updater', 'Cache-Control': 'no-cache'})
+    for attempt in range(len(RETRY_DELAYS) + 1):
+        try:
+            with urllib.request.build_opener(redirect_handler).open(req, timeout=60) as resp:
+                data = resp.read(limit + 1)
+            break
+        except Exception as exc:
+            if attempt == len(RETRY_DELAYS) or not transient(exc):
+                raise
+            sleep(retry_delay(exc, attempt))
+    if len(data) > limit:
+        raise UnsafeRules(f'{label}超过 {limit // (1024 * 1024)} MiB 上限')
+    return data
+
+
 def fetch_source(url):
     checked_source_url(url)
-    req = urllib.request.Request(url, headers={'User-Agent': 'surge-rules-updater', 'Cache-Control': 'no-cache'})
-    with urllib.request.build_opener(NoRedirect()).open(req, timeout=60) as resp:
-        data = resp.read(MAX_BYTES + 1)
-    if len(data) > MAX_BYTES:
-        raise UnsafeRules('原始来源超过 16 MiB 上限')
-    return data
+    return download(url, NoRedirect())
 
 
 def _norm(rule):
@@ -100,6 +139,7 @@ class RebuildContext:
         self.fetcher = fetcher
         self.root = Path(root) if root else None
         self._files = {}
+        self._failed = {}
         self._v2fly = {}
         self._built = {}
         self._reject = None
@@ -107,9 +147,15 @@ class RebuildContext:
         self._parent_index = None
 
     def text(self, url):
+        if url in self._failed:
+            raise self._failed[url]  # Already failed in this run: don't ask the server again.
         if url not in self._files:
             checked_source_url(url)
-            self._files[url] = self.fetcher(url).decode('utf-8', errors='replace')
+            try:
+                self._files[url] = self.fetcher(url).decode('utf-8', errors='replace')
+            except Exception as exc:
+                self._failed[url] = exc
+                raise
         return self._files[url]
 
     def v2fly(self, name):

@@ -321,7 +321,7 @@ class PipelineTests(RepositoryCase):
     def refusing(self, network, refused, error=None):
         def fetcher(url):
             if url in refused:
-                raise error or urllib.error.HTTPError(url, 404, 'Not Found', None, None)
+                raise error or urllib.error.HTTPError(url, 503, 'Service Unavailable', None, None)
             return network[url]
         return fetcher
 
@@ -476,7 +476,7 @@ class PipelineTests(RepositoryCase):
         config, network = self.setup_rebuild({'One': 'DOMAIN,old.invalid\n'}, {}, {'One': 'DOMAIN,old.invalid\n'})
         def fetcher(url):
             if url == self.GH + 'One.list':
-                raise urllib.error.HTTPError(url, 404, 'Not Found', {}, None)
+                raise urllib.error.HTTPError(url, 429, 'Too Many Requests', {}, None)
             return network[url]
         def convert(mihomo, behavior, lines, out):
             out.write_bytes(b'x')
@@ -657,6 +657,29 @@ class PipelineTests(RepositoryCase):
         self.assertEqual(code, 1)
         self.assertEqual(report['lists']['One']['status'], 'failed')
 
+    def test_removed_source_file_turns_the_run_red(self):
+        # 404/410 mean the pinned file was removed or moved: a person must update providers.json.
+        for code_ in (404, 410):
+            with self.subTest(code=code_):
+                config, network = self.setup_rebuild({'One': 'DOMAIN,good.invalid\n'}, {}, {})
+                gone = urllib.error.HTTPError(self.GH + 'One.list', code_, 'Gone', None, None)
+                code, report = self.execute(config, network, fetcher=self.refusing(network, {self.GH + 'One.list'}, gone))
+                self.assertEqual((code, report['lists']['One']['status']), (1, 'failed'))
+                self.assertEqual((self.root / 'rules/One.list').read_text(), 'DOMAIN,good.invalid\n')
+        for code_ in (403, 429, 500, 502, 503, 504):
+            self.assertTrue(update.upstream_unavailable(urllib.error.HTTPError('u', code_, 'x', None, None)), code_)
+
+    def test_failed_download_is_not_requested_again_in_the_same_run(self):
+        calls = []
+        def fetcher(url):
+            calls.append(url)
+            raise urllib.error.HTTPError(url, 503, 'Service Unavailable', None, None)
+        context = rebuild.RebuildContext({'v2fly_base': self.V2}, [], fetcher=fetcher)
+        for _ in range(3):
+            with self.assertRaises(urllib.error.HTTPError):
+                context.text(self.GH + 'shared.list')
+        self.assertEqual(calls, [self.GH + 'shared.list'])
+
     def test_preview_labels_refused_downloads(self):
         config, network = self.setup_rebuild({'One': 'DOMAIN,good.invalid\n'}, {}, {})
         report = preview.preview(config, root=self.root, fetcher=self.refusing(network, {self.GH + 'One.list'}))
@@ -676,6 +699,61 @@ class PipelineTests(RepositoryCase):
         code, report = self.execute(config, network)
         self.assertEqual((code, report['lists']['One']['auto_approved_rules']), (0, ['DOMAIN,new.invalid']))
         self.assertEqual(before, {str(p): p.read_bytes() for p in (self.root / 'safety').rglob('*') if p.is_file()})
+
+
+class DownloadRetryTests(unittest.TestCase):
+    URL = 'https://raw.githubusercontent.com/Example/Rules/master/x.list'
+
+    def attempt(self, outcomes):
+        """Run rebuild.fetch_source against scripted outcomes; return (result or exception, sleeps, attempts)."""
+        sleeps, attempts = [], []
+
+        class Response:
+            def __init__(self, data): self.data = data
+            def __enter__(self): return self
+            def __exit__(self, *exc): return False
+            def read(self, limit): return self.data
+
+        class Opener:
+            def open(self, req, timeout):
+                attempts.append(req.full_url)
+                outcome = outcomes[len(attempts) - 1]
+                if isinstance(outcome, Exception):
+                    raise outcome
+                return Response(outcome)
+
+        with patch.object(rebuild.urllib.request, 'build_opener', return_value=Opener()), \
+                patch.object(rebuild, 'sleep', side_effect=sleeps.append):
+            try:
+                result = rebuild.fetch_source(self.URL)
+            except Exception as exc:
+                result = exc
+        return result, sleeps, len(attempts)
+
+    def http(self, code, retry_after=None):
+        headers = {'Retry-After': retry_after} if retry_after is not None else {}
+        return urllib.error.HTTPError(self.URL, code, 'x', headers, None)
+
+    def test_transient_failures_are_retried_twice_with_backoff(self):
+        result, sleeps, attempts = self.attempt([self.http(429), TimeoutError(), b'DOMAIN,a.invalid\n'])
+        self.assertEqual((result, sleeps, attempts), (b'DOMAIN,a.invalid\n', [5, 20], 3))
+        result, sleeps, attempts = self.attempt([self.http(503)] * 3)
+        self.assertIsInstance(result, urllib.error.HTTPError)
+        self.assertEqual((sleeps, attempts), ([5, 20], 3))
+
+    def test_retry_after_is_honoured_but_capped(self):
+        self.assertEqual(self.attempt([self.http(429, '30'), b'x'])[1], [30])
+        self.assertEqual(self.attempt([self.http(429, '3600'), b'x'])[1], [60])
+        self.assertEqual(self.attempt([self.http(429, 'soon'), b'x'])[1], [5])
+
+    def test_permanent_and_tls_failures_are_not_retried(self):
+        import ssl
+        for error in (self.http(404), self.http(403), urllib.error.URLError(ssl.SSLCertVerificationError('bad')),
+                      UnsafeRules('原始来源不允许重定向')):
+            with self.subTest(error=error):
+                result, sleeps, attempts = self.attempt([error, b'x'])
+                self.assertIs(result, error)
+                self.assertEqual((sleeps, attempts), ([], 1))
 
 
 class ArtifactTests(RepositoryCase):
