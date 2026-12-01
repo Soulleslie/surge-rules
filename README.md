@@ -1,6 +1,6 @@
 # surge-rules
 
-每天北京时间 08:17 同步经过本地审核的 Surge 规则，并生成 Clash 产物。除 China 和 Global 外的 29 个列表从 [MagicRule](https://magicrule.pages.dev/) 当初汇总的原始来源重建（见下文“原始来源重建”），China 来自 Rabbit-Spec，Global 暂时仍来自 MagicRule。GitHub Actions 调度可能延迟，也可在 Actions → Sync rules → Run workflow 手动运行。
+每天北京时间 0:00 同步经过本地审核的 Surge 规则，并生成 Clash 产物。除 China 和 Global 外的 29 个列表从 [MagicRule](https://magicrule.pages.dev/) 当初汇总的原始来源重建（见下文“原始来源重建”），China 来自 Rabbit-Spec，Global 暂时仍来自 MagicRule。GitHub Actions 调度可能延迟（整点最拥挤，常延后几分钟到几十分钟），也可在 Actions → Sync rules → Run workflow 手动运行。
 
 > 自 2026-11-28 起，MagicRule 拒绝 GitHub Actions 运行环境的下载请求（先是 HTTP 403，2026-12-01 起为 404），目前只剩 Global 受影响，它在定时同步中下载失败、保留旧版；同步把这类“上游不可用”记为警告，并写入运行页面的摘要，不再把整个任务标红。Global 需要更新时，在其他环境中按下文“本地手动同步”运行，通过 PR 提交 `rules/` 和 `clash/` 的变化。China 和其余 29 个列表都从 GitHub 下载，每天自动更新。另外，2026-11-28 起上游索引不再提供 `manifest` 和 `providers` 字段；同步不依赖它们，过期提示所需的更新时间和条数仍在。
 

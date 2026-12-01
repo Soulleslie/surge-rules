@@ -2,8 +2,8 @@ name: Sync rules
 
 on:
   schedule:
-    # 每天北京时间 08:17。避开整点：整点是 GitHub 调度最拥挤的时段，延迟最大
-    - cron: "17 0 * * *"
+    # 每天北京时间 0:00（UTC 16:00），按用户要求定在整点。整点是 GitHub 调度最拥挤的时段，实际开始时间可能延后
+    - cron: "0 16 * * *"
   workflow_dispatch:
   push:
     branches: [main]
