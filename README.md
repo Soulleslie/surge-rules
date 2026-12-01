@@ -49,7 +49,7 @@ RULE-SET:https://raw.githubusercontent.com/Soulleslie/surge-rules/refs/heads/mai
 
 - 来源清单是 `safety/providers.json`，列出 29 个列表各自的来源文件（Sukka、Loyalsoldier、blackmatrix7、ACL4SSR 等共 110 个文件，另有 24 个列表使用 v2fly 的对应类别），由 `safety/policy.json` 固定校验和。来源取自 MagicRule 索引 2026-11-27 的 `providers` 字段；Sukka 的来源改用内容相同的 GitHub 镜像 SukkaLab/ruleset.skk.moe，Telegram 官方 CIDR 地址因已被其他来源完整包含而不再使用，TestFlight 使用 blackmatrix7。
 - 只从 `raw.githubusercontent.com` 下载，不允许重定向，单个文件不超过 16 MiB。GitHub Actions 可以正常访问。
-- 在 `sources.json` 中给列表加上 `"rebuild": true` 即改用重建，此时不能再配置 `artifact_url`。**目前还没有任何列表启用。** 计划分步切换：先切换重建结果与现在完全相同的 15 个列表；再把其余 14 个列表中暂扣的 145 条一次性人工审核后切换；最后移除对 MagicRule 的依赖。
+- 在 `sources.json` 中给列表加上 `"rebuild": true` 即改用重建，此时不能再配置 `artifact_url`。**目前还没有任何列表启用。** 计划分步切换：先切换无需审核、也不删除任何规则的 15 个列表（其中 14 个完全相同，YouTube 会恢复白名单中已有、但 MagicRule 现未发布的 `DOMAIN-SUFFIX,youtube`）；再把其余 14 个列表中暂扣的 145 条一次性人工审核后切换；最后移除对 MagicRule 的依赖。
 
 重建时，每条规则按以下方式处理：
 
