@@ -1,8 +1,7 @@
 # NAME: Facebook
-# AUTHOR: MagicRule (review-filtered)
-# REPO: https://magicrule.pages.dev
-# UPDATED: 2026-11-28 18:25:20
-# SAFETY: exact per-list reviewed allowlist; unknown additions require review
+# AUTHOR: rebuilt from original sources (source-checked)
+# REPO: https://github.com/Soulleslie/surge-rules/blob/main/safety/providers.json
+# SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
 # DOMAIN: 1
 # DOMAIN-KEYWORD: 2
 # DOMAIN-SUFFIX: 552
@@ -10,6 +9,8 @@
 # IP-CIDR: 36
 
 DOMAIN,fbcdn-a.akamaihd.net
+DOMAIN-KEYWORD,facebook
+DOMAIN-KEYWORD,fbcdn
 DOMAIN-SUFFIX,aboutfacebook.com
 DOMAIN-SUFFIX,accessfacebookfromschool.com
 DOMAIN-SUFFIX,accountkit.com
@@ -562,8 +563,7 @@ DOMAIN-SUFFIX,wwwmfacebook.com
 DOMAIN-SUFFIX,yogalayout.com
 DOMAIN-SUFFIX,zuckerberg.com
 DOMAIN-SUFFIX,zuckerberg.net
-DOMAIN-KEYWORD,facebook
-DOMAIN-KEYWORD,fbcdn
+IP-ASN,32934,no-resolve
 IP-CIDR,103.4.96.0/22,no-resolve
 IP-CIDR,108.168.176.192/26,no-resolve
 IP-CIDR,108.168.177.0/27,no-resolve
@@ -600,4 +600,3 @@ IP-CIDR,66.220.144.0/20,no-resolve
 IP-CIDR,69.171.224.0/19,no-resolve
 IP-CIDR,69.63.176.0/20,no-resolve
 IP-CIDR,74.119.76.0/22,no-resolve
-IP-ASN,32934,no-resolve

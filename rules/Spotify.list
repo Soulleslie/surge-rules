@@ -1,8 +1,7 @@
 # NAME: Spotify
-# AUTHOR: MagicRule (review-filtered)
-# REPO: https://magicrule.pages.dev
-# UPDATED: 2026-11-28 18:27:28
-# SAFETY: exact per-list reviewed allowlist; unknown additions require review
+# AUTHOR: rebuilt from original sources (source-checked)
+# REPO: https://github.com/Soulleslie/surge-rules/blob/main/safety/providers.json
+# SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
 # DOMAIN: 10
 # DOMAIN-KEYWORD: 4
 # DOMAIN-SUFFIX: 23
@@ -20,6 +19,10 @@ DOMAIN,heads-ak-spotify-com.akamaized.net
 DOMAIN,heads4-ak-spotify-com.akamaized.net
 DOMAIN,spotify.map.fastly.net
 DOMAIN,spotify.map.fastlylb.net
+DOMAIN-KEYWORD,-spotify-
+DOMAIN-KEYWORD,-spotify-com
+DOMAIN-KEYWORD,spotify
+DOMAIN-KEYWORD,spotify.com
 DOMAIN-SUFFIX,audio-ak-spotify-com.akamaized.net
 DOMAIN-SUFFIX,byspotify.com
 DOMAIN-SUFFIX,heads4-ak-spotify-com.akamaized.net
@@ -43,10 +46,6 @@ DOMAIN-SUFFIX,spotifyforvendors.com
 DOMAIN-SUFFIX,spotifyjobs.com
 DOMAIN-SUFFIX,spotilocal.com
 DOMAIN-SUFFIX,tospotify.com
-DOMAIN-KEYWORD,-spotify-
-DOMAIN-KEYWORD,-spotify-com
-DOMAIN-KEYWORD,spotify
-DOMAIN-KEYWORD,spotify.com
-USER-AGENT,Spotify*
 IP-CIDR,35.186.224.47/32,no-resolve
 PROCESS-NAME,com.spotify.music
+USER-AGENT,Spotify*

@@ -2,7 +2,7 @@
 
 每天北京时间 08:17 从 [MagicRule](https://magicrule.pages.dev/) 同步经过本地审核的 Surge 规则，并生成 Clash 产物。GitHub Actions 调度可能延迟，也可在 Actions → Sync rules → Run workflow 手动运行。
 
-> 自 2026-11-28 起，MagicRule 拒绝 GitHub Actions 运行环境的下载请求（先是 HTTP 403，2026-12-01 起为 404），这些列表在定时同步中下载失败、保留旧版；同步把这类“上游不可用”记为警告，并写入运行页面的摘要，不再把整个任务标红。在此期间改为在其他环境中按下文“本地手动同步”运行，通过 PR 提交 `rules/` 和 `clash/` 的变化。China 改用 GitHub 上的来源（见下文），仍会每天自动更新。另外，2026-11-28 起上游索引不再提供 `manifest` 和 `providers` 字段；同步不依赖它们，过期提示所需的更新时间和条数仍在。
+> 自 2026-11-28 起，MagicRule 拒绝 GitHub Actions 运行环境的下载请求（先是 HTTP 403，2026-12-01 起为 404），这些列表在定时同步中下载失败、保留旧版；同步把这类“上游不可用”记为警告，并写入运行页面的摘要，不再把整个任务标红。在此期间改为在其他环境中按下文“本地手动同步”运行，通过 PR 提交 `rules/` 和 `clash/` 的变化。China 改用 GitHub 上的来源（见下文），已改为原始来源重建的列表（见下文“原始来源重建”）也从 GitHub 下载，这些列表每天都会自动更新。另外，2026-11-28 起上游索引不再提供 `manifest` 和 `providers` 字段；同步不依赖它们，过期提示所需的更新时间和条数仍在。
 
 PR 会自动运行离线单元测试（`.github/workflows/test.yml`），不下载上游，也不提交文件。
 
@@ -12,7 +12,7 @@ PR 会自动运行离线单元测试（`.github/workflows/test.yml`），不下�
 - 已知未批准条目由 `safety/excluded.list` 或目标列表的 `safety/quarantine/` 文件隔离。
 - 出现任何其他未经审核的新条目，即使只有一条，也暂停更新该列表并保留 Surge 和 Clash 旧版。
 - 从原始上游下载开始验证 TLS、发布地址、manifest 身份和 SHA-256。优先核对整文件指纹。上游明确声明支持的头部标准化格式时，校验规定的元数据行后可核对其余完整字节的 `semantic_sha256`。
-- 上游自 2026-11-28 起对 `magicrule.pages.dev` 的 manifest 要求人机验证（403，`x-magicrule-block-reason: turnstile-required`），因此现在每个列表都在 `sources.json` 中配置了固定的 `artifact_url`。配置了这个地址的列表直接下载它，不再请求索引和 manifest；地址必须是该列表自己的 `rules` 产物，文件头必须是标准的 NAME、AUTHOR、REPO、UPDATED 四行。这种方式不核对上游指纹，报告中记为 `fixed-artifact`；逐条白名单、隔离和保留比例检查照常执行。没有配置 `artifact_url` 的列表仍按上述 manifest 流程校验。上游更换产物地址时，需要更新对应的 `artifact_url`。
+- 上游自 2026-11-28 起对 `magicrule.pages.dev` 的 manifest 要求人机验证（403，`x-magicrule-block-reason: turnstile-required`），因此仍从 MagicRule 下载的列表都在 `sources.json` 中配置了固定的 `artifact_url`。配置了这个地址的列表直接下载它，不再请求索引和 manifest；地址必须是该列表自己的 `rules` 产物，文件头必须是标准的 NAME、AUTHOR、REPO、UPDATED 四行。这种方式不核对上游指纹，报告中记为 `fixed-artifact`；逐条白名单、隔离和保留比例检查照常执行。没有配置 `artifact_url` 的列表仍按上述 manifest 流程校验。上游更换产物地址时，需要更新对应的 `artifact_url`。
 - 清理后剩余条数不能低于固定白名单的 90%，防止逐次减少绕过检查。
 - 网络任务只提交 `rules/` 和 `clash/`，不能自动修改或扩大审核白名单。
 
@@ -43,13 +43,13 @@ RULE-SET:https://raw.githubusercontent.com/Soulleslie/surge-rules/refs/heads/mai
 
 列表约 3 MB、11 万条，用于 `[Host]` DNS 映射时负担比原来大得多；如设备性能有限，可只在 `[Rule]` 中使用。
 
-## 原始来源重建（准备中，尚未启用）
+## 原始来源重建（分步启用中）
 
 按用户 2026-12-01 的决定，除 China 外的列表将不再经过 MagicRule，改为直接从 MagicRule 当初汇总的原始来源重建，以便 GitHub Actions 每天自动更新，同时尽量保持现有分流不变。Global 暂不迁移，等单独研究后再定。
 
 - 来源清单是 `safety/providers.json`，列出 29 个列表各自的来源文件（Sukka、Loyalsoldier、blackmatrix7、ACL4SSR 等共 110 个文件，另有 24 个列表使用 v2fly 的对应类别），由 `safety/policy.json` 固定校验和。来源取自 MagicRule 索引 2026-11-27 的 `providers` 字段；Sukka 的来源改用内容相同的 GitHub 镜像 SukkaLab/ruleset.skk.moe，Telegram 官方 CIDR 地址因已被其他来源完整包含而不再使用，TestFlight 使用 blackmatrix7。
 - 只从 `raw.githubusercontent.com` 下载，不允许重定向，单个文件不超过 16 MiB。GitHub Actions 可以正常访问。
-- 在 `sources.json` 中给列表加上 `"rebuild": true` 即改用重建，此时不能再配置 `artifact_url`。**目前还没有任何列表启用。** 计划分步切换：先切换无需审核、也不删除任何规则的 15 个列表（其中 14 个完全相同，YouTube 会恢复白名单中已有、但 MagicRule 现未发布的 `DOMAIN-SUFFIX,youtube`）；再把其余 14 个列表中暂扣的 145 条一次性人工审核后切换；最后移除对 MagicRule 的依赖。
+- 在 `sources.json` 中给列表加上 `"rebuild": true` 即改用重建，此时不能再配置 `artifact_url`。**目前已启用 15 个列表**：Bybit、Cloudflare、Cryptocurrency、Discord、Epic、Facebook、Nintendo、PayPal、Reddit、Sony、Spotify、Twitch、Twitter、YouTube、YouTubeMusic。它们无需审核、没有删除任何规则：其中 14 个规则完全相同，YouTube 恢复了白名单中已有、但 MagicRule 未发布的 `DOMAIN-SUFFIX,youtube`。这些列表不再依赖 MagicRule，GitHub Actions 每天自动更新。接下来会把其余 14 个列表中暂扣的 145 条一次性人工审核后切换；最后研究 Global，并移除对 MagicRule 的依赖。
 
 重建时，每条规则按以下方式处理：
 
