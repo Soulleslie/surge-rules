@@ -4,7 +4,7 @@
 # SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
 # DOMAIN: 76
 # DOMAIN-KEYWORD: 25
-# DOMAIN-SUFFIX: 1088
+# DOMAIN-SUFFIX: 1084
 # IP-CIDR: 266
 # IP-CIDR6: 200
 # PROCESS-NAME: 3
@@ -727,7 +727,6 @@ DOMAIN-SUFFIX,intl-subscription.iqiyi.com
 DOMAIN-SUFFIX,intl.iqiyi.com
 DOMAIN-SUFFIX,iole.tv
 DOMAIN-SUFFIX,ipstatp.com
-DOMAIN-SUFFIX,iq.com
 DOMAIN-SUFFIX,italkbb.com
 DOMAIN-SUFFIX,italkbbtv.com
 DOMAIN-SUFFIX,itv.com
@@ -743,7 +742,6 @@ DOMAIN-SUFFIX,japronx.tv
 DOMAIN-SUFFIX,japronx.vip
 DOMAIN-SUFFIX,joeswall.com
 DOMAIN-SUFFIX,joinmaidez.com
-DOMAIN-SUFFIX,joox.com
 DOMAIN-SUFFIX,js-agent.newrelic.com
 DOMAIN-SUFFIX,jtvnw.net
 DOMAIN-SUFFIX,kakao.co.kr
@@ -1015,7 +1013,6 @@ DOMAIN-SUFFIX,skygo.co.nz
 DOMAIN-SUFFIX,skyking.com.tw
 DOMAIN-SUFFIX,smartmediarep.com
 DOMAIN-SUFFIX,sndcdn.com
-DOMAIN-SUFFIX,snssdk.com
 DOMAIN-SUFFIX,soccermatchpass.com
 DOMAIN-SUFFIX,socdm.com
 DOMAIN-SUFFIX,sorcerersarena.com
@@ -1165,7 +1162,6 @@ DOMAIN-SUFFIX,voxmedia.com
 DOMAIN-SUFFIX,voxops.net
 DOMAIN-SUFFIX,watchdisneyfe.com
 DOMAIN-SUFFIX,watchespn.com
-DOMAIN-SUFFIX,wetv.vip
 DOMAIN-SUFFIX,wetvinfo.com
 DOMAIN-SUFFIX,whatthefox.com
 DOMAIN-SUFFIX,whosthehost.com

@@ -162,12 +162,12 @@
     },
     "Microsoft": {
       "path": "safety/approved/Microsoft.list",
-      "sha256": "8dce39ae06d20a8779c69b10cae724493df54d3f00f5a961ead3840a7e4eb8cd",
-      "count": 969,
+      "sha256": "5b54d5cd8bfa71b68a4b12748482ce065625ee6c6dce97d08c5d8bd018394959",
+      "count": 964,
       "excluded": {
         "path": "safety/quarantine/Microsoft.list",
-        "sha256": "e0a2d930787663308f41a5c908a9dc94c9bc8193e1966eebaef17f95682a3637",
-        "count": 1
+        "sha256": "d8ff87d1aca1a00fd65b266a4021025e48dc12ba8807da4e384360c299e6db5d",
+        "count": 6
       }
     },
     "Reddit": {
@@ -182,22 +182,22 @@
     },
     "GlobalMedia": {
       "path": "safety/approved/GlobalMedia.list",
-      "sha256": "650887901d355e42a7b9e294f41a4ed46ddf6d366664a8d1c8a157ecffde174c",
-      "count": 1725,
+      "sha256": "58bf90a7d6d9070948d574d32b395a0b40d4c596d167373796a5a119d21dfb22",
+      "count": 1721,
       "excluded": {
         "path": "safety/quarantine/GlobalMedia.list",
-        "sha256": "4ed2989a82520e797d727ddde684089c7095e1131db078aeb29c791d48fcfe17",
-        "count": 1
+        "sha256": "de568de4c795b29e7a6aab83e3be27e580b5d21a2377492387bb8fcbf063a66f",
+        "count": 5
       }
     },
     "Global": {
       "path": "safety/approved/Global.list",
-      "sha256": "22aa84de987f65433dc6571d1ffc0a700a340a81500b53dc15dcc3a96e7a549e",
-      "count": 24612,
+      "sha256": "9ced9cd59622018cf2248d247909a1a09bc1f76efb42df4d02589498bedf5186",
+      "count": 24611,
       "excluded": {
         "path": "safety/quarantine/Global.list",
-        "sha256": "0fadc165cb22f8f2ae03bfe7099fc703cd52b211f9374c93f128524a392ba554",
-        "count": 60
+        "sha256": "f73b7065840401d764545205a0b98a9329dd76a2150635a845024aeec32926e9",
+        "count": 61
       }
     },
     "GlobalAI": {
@@ -364,6 +364,12 @@
       "sha256": "35132db39514c8980b5b8eea0fb5042d66479a4958eba2d16349e858ab1e9e80",
       "approved": 79,
       "quarantined": 19
+    },
+    {
+      "path": "safety/reviews/2026-12-01-domestic-and-keyword-removals.json",
+      "sha256": "47294c9234e146a947d5b412e279118c71a406edb44a7000076db1577377eed1",
+      "approved": 0,
+      "quarantined": 10
     }
   ]
 }

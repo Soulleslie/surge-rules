@@ -3,7 +3,7 @@
 # REPO: https://github.com/Soulleslie/surge-rules/blob/main/safety/providers.json
 # SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
 # DOMAIN: 121
-# DOMAIN-KEYWORD: 49
+# DOMAIN-KEYWORD: 44
 # DOMAIN-SUFFIX: 787
 # USER-AGENT: 3
 
@@ -137,10 +137,8 @@ DOMAIN-KEYWORD,azuredigitaltwins
 DOMAIN-KEYWORD,azuredns-prd
 DOMAIN-KEYWORD,azurefd
 DOMAIN-KEYWORD,azureplanetscale
-DOMAIN-KEYWORD,bing
 DOMAIN-KEYWORD,biying
 DOMAIN-KEYWORD,cosmosdb
-DOMAIN-KEYWORD,here
 DOMAIN-KEYWORD,hotmail
 DOMAIN-KEYWORD,internetexplorer
 DOMAIN-KEYWORD,joinms
@@ -158,9 +156,7 @@ DOMAIN-KEYWORD,msauth
 DOMAIN-KEYWORD,msft
 DOMAIN-KEYWORD,msftauth
 DOMAIN-KEYWORD,msminico
-DOMAIN-KEYWORD,msn
 DOMAIN-KEYWORD,msnewskids
-DOMAIN-KEYWORD,office
 DOMAIN-KEYWORD,onedrive
 DOMAIN-KEYWORD,onenote
 DOMAIN-KEYWORD,outlook
@@ -170,7 +166,6 @@ DOMAIN-KEYWORD,skype
 DOMAIN-KEYWORD,skypeassets
 DOMAIN-KEYWORD,vfsforgit
 DOMAIN-KEYWORD,visualstudio
-DOMAIN-KEYWORD,windows
 DOMAIN-KEYWORD,windowsazure
 DOMAIN-KEYWORD,winhec
 DOMAIN-KEYWORD,xbox
