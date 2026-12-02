@@ -10,6 +10,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import artifacts
+import check_custom
 import clash
 import preview
 import rebuild
@@ -754,6 +755,28 @@ class DownloadRetryTests(unittest.TestCase):
                 result, sleeps, attempts = self.attempt([error, b'x'])
                 self.assertIs(result, error)
                 self.assertEqual((sleeps, attempts), ([], 1))
+
+
+class CheckCustomTests(RepositoryCase):
+    def test_reports_uncovered_reference_rules_and_dead_domains(self):
+        self.write('custom/Oracle.list', 'DOMAIN-SUFFIX,oracle.com\nDOMAIN,old.invalid\nDOMAIN-SUFFIX,java\n')
+        self.write('custom/Other.list', 'DOMAIN,other.invalid\n')
+        network = {check_custom.V2FLY + 'oracle': b'oracle.com\nfull:cloud.oracle.com\nvirtualbox.org\n',
+                   check_custom.BM7 + 'Oracle/Oracle.list': b'DOMAIN-SUFFIX,oracle.com\nDOMAIN-KEYWORD,oracle\n'}
+        report = check_custom.check(root=self.root, fetcher=network.__getitem__,
+                                    dns=lambda host: {'old.invalid': True, 'oracle.com': False}.get(host))
+        refs = report['Oracle']['references']
+        self.assertEqual(refs['v2fly:oracle']['missing'], ['DOMAIN-SUFFIX,virtualbox.org'])
+        self.assertEqual(refs[check_custom.BM7 + 'Oracle/Oracle.list']['missing'], ['DOMAIN-KEYWORD,oracle'])
+        self.assertEqual(report['Oracle']['dead'], ['DOMAIN,old.invalid'])
+        self.assertEqual(report['Other']['references'], {})
+        # Rules the user already decided against are not suggested again.
+        with patch.dict(check_custom.IGNORED, {'Oracle': {'DOMAIN-SUFFIX,virtualbox.org'}}):
+            report = check_custom.check(root=self.root, fetcher=network.__getitem__)
+        self.assertEqual(report['Oracle']['references']['v2fly:oracle']['missing'], [])
+        # Read-only: the custom files are untouched.
+        self.assertEqual((self.root / 'custom/Oracle.list').read_text(),
+                         'DOMAIN-SUFFIX,oracle.com\nDOMAIN,old.invalid\nDOMAIN-SUFFIX,java\n')
 
 
 class ArtifactTests(RepositoryCase):
