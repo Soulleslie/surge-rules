@@ -1,0 +1,41 @@
+{
+  "reviewed_at": "2026-12-02",
+  "baseline_commit": "bee3434",
+  "list": "GlobalAI",
+  "summary": "GlobalAI 暂扣的 2 条（Meta AI），用户批准。",
+  "authorization": "user decision in session on 2026-12-02",
+  "source_catalog": {
+    "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list": "0b440525e39a5f87ec4b73b5cee40b058d1d484399926eb1e3333928b3dded14",
+    "v2fly:category-ai-!cn": "v2fly category (follows include:), base https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/"
+  },
+  "decisions": [
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN-SUFFIX,ai.meta.com",
+      "decision": "user-approved",
+      "reason": "来源把原有的 DOMAIN 写法改为 DOMAIN-SUFFIX；批准后该域名继续走 GlobalAI（否则旧写法被删，改由 Facebook 的 meta.com 匹配）",
+      "held_reason": "已被其他列表覆盖：Facebook",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+          "v2fly:category-ai-!cn"
+        ],
+        "dns": "https://dns.google/resolve?name=ai.meta.com&type=A → star.c10r.facebook.com"
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN-SUFFIX,aidemos.meta.com",
+      "decision": "user-approved",
+      "reason": "来源把原有的 DOMAIN 写法改为 DOMAIN-SUFFIX；批准后该域名继续走 GlobalAI（否则旧写法被删，改由 Facebook 的 meta.com 匹配）",
+      "held_reason": "已被其他列表覆盖：Facebook",
+      "evidence": {
+        "sources": [
+          "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+          "v2fly:category-ai-!cn"
+        ],
+        "dns": "https://dns.google/resolve?name=aidemos.meta.com&type=A → star.c10r.facebook.com"
+      }
+    }
+  ]
+}
