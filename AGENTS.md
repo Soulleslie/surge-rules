@@ -21,6 +21,7 @@ Python 3 standard library only; nothing to install except the pinned mihomo bina
 python3 -B -m unittest discover -s tests -v                      # all offline tests (CI runs this on every PR)
 python3 -B -m unittest tests.test_safety.PipelineTests.test_unknown_blocks_entire_group_but_other_list_updates   # one test
 python3 -B scripts/preview.py                                     # read-only: rebuild everything and compare with published lists
+python3 -B scripts/check_custom.py --dns                          # read-only: suggest additions to custom/*.list, flag dead domains
 python3 -B scripts/sync.py --mihomo /path/to/mihomo --report /tmp/sync-report.json   # real sync (writes rules/ and clash/)
 python3 -B tests/smoke_mihomo.py --mihomo /path/to/mihomo         # load every .mrs in a real mihomo
 ```
@@ -86,7 +87,7 @@ Per-list options in `sources.json` (stored as single-line compact JSON; anything
 - `exclude_lists`: drop rules approved in other lists, using the pinned allowlists only. Excluded rules don't count toward the retention floor. Apple excludes TestFlight.
 - `drop_bare_suffix` / `keep_bare` (Google), `min_rules`, `must_contain`.
 
-`custom/*.list` files are maintained by hand. The pipeline converts them to Clash and never fetches or rewrites them.
+`custom/*.list` files (Oracle, TMobile) are maintained by hand. The pipeline converts them to Clash and never fetches or rewrites them. `scripts/check_custom.py` compares them with the reference sources in its `REFERENCES` (v2fly `oracle`, blackmatrix7 Oracle; none known for T-Mobile), skipping rules the user decided against (`IGNORED`), and, with `--dns`, flags rules whose domain is NXDOMAIN on dns.google. It only prints suggestions.
 
 ## Reviewing held rules
 
@@ -98,6 +99,8 @@ CI must never change `safety/`, and nothing may widen an allowlist automatically
 4. Recompute `sha256` and `count` in `policy.json`, written with `indent=2, ensure_ascii=False`.
 5. Write a review file in `safety/reviews/` with source URLs, source SHA-256s and per-rule decisions. Append it with its SHA-256 to `policy.json` `reviews`. Approved decisions there also protect the rule from being dropped later.
 6. Run the tests, then the real sync, and commit the review data together with the regenerated outputs in a PR.
+
+Standing request from the user (2026-12-02): whenever they ask to review new rules and sync ("审核新增规则并同步"), also run `python3 -B scripts/check_custom.py --dns` and report any domains worth adding to or removing from `custom/*.list`. Edit those files only after the user agrees, then regenerate Clash with the real sync.
 
 A new list needs a `sources.json` entry, an allowlist, a `policy.json` entry, a `providers.json` entry (re-pin it) and an existing `rules/<Name>.list`.
 
