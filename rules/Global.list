@@ -2,9 +2,9 @@
 # AUTHOR: rebuilt from original sources (source-checked)
 # REPO: https://github.com/Soulleslie/surge-rules/blob/main/safety/providers.json
 # SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
-# DOMAIN: 3563
+# DOMAIN: 3561
 # DOMAIN-KEYWORD: 53
-# DOMAIN-SUFFIX: 28878
+# DOMAIN-SUFFIX: 28879
 # IP-CIDR: 65
 # IP-CIDR6: 3
 # PROCESS-NAME: 8
@@ -120,7 +120,6 @@ DOMAIN,app.roboflow.com
 DOMAIN,app.shop.pe
 DOMAIN,app.viral-loops.com
 DOMAIN,appassets.mvtdev.com
-DOMAIN,apple.com.akadns.net
 DOMAIN,appleworldwidedeveloper.hb-api.omtrdc.net
 DOMAIN,appleworldwidedeveloper.sc.omtrdc.net
 DOMAIN,apps-static.route4me.com
@@ -1177,7 +1176,6 @@ DOMAIN,components.cyclingfactory.be
 DOMAIN,components.justanswer.com
 DOMAIN,components.trynow.net
 DOMAIN,conf.config-security.com
-DOMAIN,configuration-lb.ls-apple.com.akadns.net
 DOMAIN,connect.getflowbox.com
 DOMAIN,connect.nosto.com
 DOMAIN,consent-manager.ft.com
@@ -1815,6 +1813,7 @@ DOMAIN,img.atom.com
 DOMAIN,img.atwiki.jp
 DOMAIN,img.badgesize.io
 DOMAIN,img.biguz.net
+DOMAIN,img.cf.47news.jp
 DOMAIN,img.clerk.com
 DOMAIN,img.community.ui.com
 DOMAIN,img.connatix.com
@@ -3554,7 +3553,6 @@ DOMAIN,wwis-dubc1-vip96.adobe.com
 DOMAIN,wwis-dubc1-vip97.adobe.com
 DOMAIN,wwis-dubc1-vip98.adobe.com
 DOMAIN,wwis-dubc1-vip99.adobe.com
-DOMAIN,www-cdn.icloud.com.akadns.net
 DOMAIN,www-cdn.uscardforum.com
 DOMAIN,www-res.cablelabs.com
 DOMAIN,www-static.ripe.net
@@ -5083,6 +5081,7 @@ DOMAIN-SUFFIX,alibabacloud.com.hk
 DOMAIN-SUFFIX,alibabacloud.com.my
 DOMAIN-SUFFIX,alibabacloud.com.sg
 DOMAIN-SUFFIX,alibabacloud.com.tw
+DOMAIN-SUFFIX,alibabacloudsso.com
 DOMAIN-SUFFIX,alicejapan.co.jp
 DOMAIN-SUFFIX,alicloud.com
 DOMAIN-SUFFIX,aliengu.com
