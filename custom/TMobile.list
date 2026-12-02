@@ -1,5 +1,5 @@
 # NAME: T-Mobile
-# 手动维护，不参与 MagicRule 自动同步
+# 手动维护，同步任务只把它转换成 Clash 格式，不会改动内容
 DOMAIN-SUFFIX,t-mobile.com
 DOMAIN-SUFFIX,tmobile.com
 DOMAIN-SUFFIX,metrobyt-mobile.com

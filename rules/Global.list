@@ -2,9 +2,9 @@
 # AUTHOR: rebuilt from original sources (source-checked)
 # REPO: https://github.com/Soulleslie/surge-rules/blob/main/safety/providers.json
 # SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
-# DOMAIN: 3561
+# DOMAIN: 3562
 # DOMAIN-KEYWORD: 53
-# DOMAIN-SUFFIX: 28879
+# DOMAIN-SUFFIX: 28881
 # IP-CIDR: 65
 # IP-CIDR6: 3
 # PROCESS-NAME: 8
@@ -1436,6 +1436,7 @@ DOMAIN,featureflags.netlify.com
 DOMAIN,fesdk.nexon.com
 DOMAIN,fiddle.fastly.dev
 DOMAIN,fiddle.jshell.net
+DOMAIN,file-paa.zoom.us
 DOMAIN,file.ahu.moe
 DOMAIN,file.izanm.org
 DOMAIN,file.zoom.us
@@ -16805,6 +16806,7 @@ DOMAIN-SUFFIX,incesto.blog.br
 DOMAIN-SUFFIX,incestporn.xxx
 DOMAIN-SUFFIX,incestvidz.com
 DOMAIN-SUFFIX,incezt.net
+DOMAIN-SUFFIX,incloak.com
 DOMAIN-SUFFIX,inclusivegrowthscore.com
 DOMAIN-SUFFIX,incommon-rsa.org
 DOMAIN-SUFFIX,incredibox.fr
@@ -26168,6 +26170,7 @@ DOMAIN-SUFFIX,sinchew.my
 DOMAIN-SUFFIX,sing-box.app
 DOMAIN-SUFFIX,sing4.lat
 DOMAIN-SUFFIX,sing68.com
+DOMAIN-SUFFIX,singaporeair.com
 DOMAIN-SUFFIX,singaporepools.com.sg
 DOMAIN-SUFFIX,singfortibet.com
 DOMAIN-SUFFIX,singlelogin.app
