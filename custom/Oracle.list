@@ -1,6 +1,6 @@
 # NAME: Oracle
-# 手动维护，不参与 MagicRule 自动同步
-# 来源：blackmatrix7 Oracle.list（2025-06-06 版，2026 年底停更）+ 补充的 OCI 域名
+# 手动维护，同步任务只把它转换成 Clash 格式，不会改动内容
+# 来源：blackmatrix7 Oracle.list（2025-06-06 版）+ v2fly oracle 类别 + 补充的 OCI 域名
 
 # Oracle Cloud（OCI）
 DOMAIN-SUFFIX,oracle.com
@@ -15,11 +15,12 @@ DOMAIN-SUFFIX,ocir.io
 # 补充：OCI 对象存储专用端点（如 *.objectstorage.us-sanjose-1.oci.customer-oci.com）
 DOMAIN-SUFFIX,customer-oci.com
 
-# Java / Sun
+# Java / Sun / VirtualBox
 DOMAIN-SUFFIX,java
 DOMAIN-SUFFIX,java.com
 DOMAIN-SUFFIX,java.net
 DOMAIN-SUFFIX,sun.com
+DOMAIN-SUFFIX,virtualbox.org
 
 # Oracle 营销与广告产品（AddThis、BlueKai、Eloqua、Responsys、Bronto）
 DOMAIN-SUFFIX,addthis.com
@@ -33,8 +34,9 @@ DOMAIN-SUFFIX,eloquaeditors.com
 DOMAIN-SUFFIX,eloquapreview.com
 DOMAIN-SUFFIX,en25.com
 DOMAIN-SUFFIX,responsys.net
+# Oracle 客服门户托管服务（B2C Service，如 xxx.custhelp.com）
+DOMAIN-SUFFIX,custhelp.com
 
 # 其他（沿用 blackmatrix7）
 DOMAIN-SUFFIX,covid19-rx.org
 DOMAIN-SUFFIX,covid19rx.org
-DOMAIN-SUFFIX,a1cbafa5ea9a6480cb8e9ffba46cbad9-466059813.us-west-2.elb.amazonaws.com
