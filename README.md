@@ -1,12 +1,12 @@
 # surge-rules
 
-每天北京时间 23:43 在 GitHub Actions 中自动同步 31 个 Surge 规则列表，并同时生成 Clash（mihomo）产物：
+每天北京时间 23:43 和 11:27（备用）在 GitHub Actions 中自动同步 31 个 Surge 规则列表，并同时生成 Clash（mihomo）产物：
 
 - 除 China 外的 30 个列表从各自的原始来源（v2fly、Sukka、Loyalsoldier、blackmatrix7、ACL4SSR 等）重建，见下文“规则来源与重建”。
 - China 来自 Rabbit-Spec，见下文。
 - 所有来源都从 GitHub（`raw.githubusercontent.com`）下载。
 
-GitHub Actions 的定时任务可能延后几分钟到几十分钟才开始；为此特意避开了最拥挤的整点。也可以在 Actions → Sync rules → Run workflow 手动运行。
+GitHub Actions 的定时任务可能延后几个小时，甚至被跳过，所以每天安排两次、都避开最拥挤的整点；两次都运行也没关系，规则没有变化就不会产生提交。也可以在 Actions → Sync rules → Run workflow 手动运行。
 
 PR 会自动运行离线单元测试（`.github/workflows/test.yml`），不下载任何来源，也不提交文件。Dependabot（`.github/dependabot.yml`）每周检查工作流用到的 GitHub Actions 是否有新版本，有则开 PR，需要你确认后合并。
 
