@@ -106,7 +106,7 @@ A new list needs a `sources.json` entry, an allowlist, a `policy.json` entry, a 
 
 ## Current operational constraints (as of 2026-12-01)
 
-- **Schedule.** `sync.yml` runs daily at 15:43 UTC (23:43 China time; kept off the hour, where GitHub delays or drops scheduled runs), and on merges that touch `scripts/`, `safety/`, `tests/`, `custom/` or `sources.json`. A PR with only `rules/` and `clash/` changes does not trigger it.
+- **Schedule.** `sync.yml` runs daily at 15:43 UTC (23:43 China time) and again at 03:27 UTC (11:27) as a backup, both off the hour, because GitHub delays scheduled runs by hours or drops them (none ran from 2026-11-30 to 2026-12-03), and on merges that touch `scripts/`, `safety/`, `tests/`, `custom/` or `sources.json`. A PR with only `rules/` and `clash/` changes does not trigger it.
 - **Failure classes.** After the retries, `update.upstream_unavailable()` treats HTTP errors, refused or lost connections and timeouts as `unavailable`: old output kept, a `::warning::` and a job-summary line, exit code unaffected. HTTP 404/410 (a pinned source file was removed or moved) and TLS verification failures are not `unavailable`. They, and everything else (held rules, guard or checksum failures, conversion errors), exit 1 and turn the run red. `preview.py` exits 1 for both.
 - **Dependabot.** `.github/dependabot.yml` opens weekly PRs for the GitHub Actions used in the workflows. Those PRs touch only `.github/`, run the tests and don't trigger `sync.yml`; merge only when the user asks.
 - **Don't route around blocking.** No other User-Agents, no proxies, no hosts other than the pinned raw.githubusercontent.com URLs.
