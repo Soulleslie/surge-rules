@@ -2,9 +2,9 @@
 # AUTHOR: rebuilt from original sources (source-checked)
 # REPO: https://github.com/Soulleslie/surge-rules/blob/main/safety/providers.json
 # SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
-# DOMAIN: 84
+# DOMAIN: 86
 # DOMAIN-KEYWORD: 9
-# DOMAIN-SUFFIX: 296
+# DOMAIN-SUFFIX: 298
 # IP-ASN: 3
 # IP-CIDR: 2
 # IP-CIDR6: 2
@@ -69,6 +69,8 @@ DOMAIN,llama.developer.meta.com
 DOMAIN,location.microsoft.com
 DOMAIN,notebooklm-pa.googleapis.com
 DOMAIN,notebooklm.googleapis.com
+DOMAIN,o207216.ingest.sentry.io
+DOMAIN,o207216.ingest.us.sentry.io
 DOMAIN,o33249.ingest.sentry.io
 DOMAIN,o33249.ingest.us.sentry.io
 DOMAIN,odc.officeapps.live.com
@@ -326,6 +328,7 @@ DOMAIN-SUFFIX,openai.com.cdn.cloudflare.net
 DOMAIN-SUFFIX,openai.org
 DOMAIN-SUFFIX,openaiapi-site.azureedge.net
 DOMAIN-SUFFIX,openaicom.imgix.net
+DOMAIN-SUFFIX,openaimerge.com
 DOMAIN-SUFFIX,openart.ai
 DOMAIN-SUFFIX,openclaw.ai
 DOMAIN-SUFFIX,opencode.ai
@@ -357,6 +360,7 @@ DOMAIN-SUFFIX,replit.dev
 DOMAIN-SUFFIX,robinfrontend-pa.googleapis.com
 DOMAIN-SUFFIX,runway.com
 DOMAIN-SUFFIX,runwayml.com
+DOMAIN-SUFFIX,searchgpt.com
 DOMAIN-SUFFIX,segment.io
 DOMAIN-SUFFIX,sentry.io
 DOMAIN-SUFFIX,sf16-short-sg.bytedapm.com

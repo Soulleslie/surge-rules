@@ -1,0 +1,60 @@
+{
+  "reviewed_at": "2026-12-05",
+  "baseline_commit": "0bd062c",
+  "summary": "OpenAI、GlobalAI 暂扣的 OpenAI Sentry 上报地址 2 条，用户批准。",
+  "authorization": "user decision in session on 2026-12-05",
+  "source_catalog": {
+    "v2fly:openai": "v2fly category (follows include:), base https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/",
+    "v2fly:category-ai-!cn": "v2fly category (follows include:), base https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/"
+  },
+  "decisions": [
+    {
+      "list": "OpenAI",
+      "rule": "DOMAIN,o207216.ingest.sentry.io",
+      "decision": "user-approved",
+      "reason": "OpenAI 的另一个 Sentry 上报地址，与已批准的 o33249 同类（v2fly 标注 @telemetry）",
+      "held_reason": "已被其他列表覆盖：Anthropic、GlobalMedia（DOMAIN-SUFFIX,sentry.io）",
+      "evidence": {
+        "sources": [
+          "v2fly:openai"
+        ]
+      }
+    },
+    {
+      "list": "OpenAI",
+      "rule": "DOMAIN,o207216.ingest.us.sentry.io",
+      "decision": "user-approved",
+      "reason": "OpenAI 的另一个 Sentry 上报地址，与已批准的 o33249 同类（v2fly 标注 @telemetry）",
+      "held_reason": "已被其他列表覆盖：Anthropic、GlobalMedia（DOMAIN-SUFFIX,sentry.io）",
+      "evidence": {
+        "sources": [
+          "v2fly:openai"
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,o207216.ingest.sentry.io",
+      "decision": "user-approved",
+      "reason": "OpenAI 的另一个 Sentry 上报地址，与已批准的 o33249 同类（v2fly 标注 @telemetry）",
+      "held_reason": "已被其他列表覆盖：Anthropic、GlobalMedia（DOMAIN-SUFFIX,sentry.io）",
+      "evidence": {
+        "sources": [
+          "v2fly:category-ai-!cn"
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,o207216.ingest.us.sentry.io",
+      "decision": "user-approved",
+      "reason": "OpenAI 的另一个 Sentry 上报地址，与已批准的 o33249 同类（v2fly 标注 @telemetry）",
+      "held_reason": "已被其他列表覆盖：Anthropic、GlobalMedia（DOMAIN-SUFFIX,sentry.io）",
+      "evidence": {
+        "sources": [
+          "v2fly:category-ai-!cn"
+        ]
+      }
+    }
+  ]
+}
