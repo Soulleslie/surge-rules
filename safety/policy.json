@@ -82,8 +82,8 @@
     },
     "OpenAI": {
       "path": "safety/approved/OpenAI.list",
-      "sha256": "6424ee7ef18e15e86643bce5233d539f0931e9f47936ddb66d99dc20ad619d9c",
-      "count": 60
+      "sha256": "ad2d2821a665afe5780781e478e710e67b76a347680dd0da796aa6f3b3e330d9",
+      "count": 62
     },
     "Anthropic": {
       "path": "safety/approved/Anthropic.list",
@@ -202,8 +202,8 @@
     },
     "GlobalAI": {
       "path": "safety/approved/GlobalAI.list",
-      "sha256": "7b259208e0cffadb9dc3e3c030932e31e52b56a6055337817caeceb04c12b089",
-      "count": 482,
+      "sha256": "b6c731901b27cc36a5baee4d75fcd03908727a8412be2b72a409ee0a90d27864",
+      "count": 484,
       "excluded": {
         "path": "safety/quarantine/GlobalAI.list",
         "sha256": "15f23bcf08162f3697829b28f8aa17d70a09687fe13617fb05d0984bf02da26a",
@@ -375,6 +375,12 @@
       "path": "safety/reviews/2026-12-02-globalai-meta-ai.json",
       "sha256": "ad0427a9be73ef82006efa77335b2811e15f039d153c47d546d1065c009533ca",
       "approved": 2,
+      "quarantined": 0
+    },
+    {
+      "path": "safety/reviews/2026-12-05-openai-sentry.json",
+      "sha256": "c8fbd0e836058c51834856f162b5ff0300a72c0245b7b3fc63847735368f1ab3",
+      "approved": 4,
       "quarantined": 0
     }
   ]
