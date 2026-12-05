@@ -2,7 +2,7 @@
 # AUTHOR: rebuilt from original sources (source-checked)
 # REPO: https://github.com/Soulleslie/surge-rules/blob/main/safety/providers.json
 # SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
-# DOMAIN: 3563
+# DOMAIN: 3564
 # DOMAIN-KEYWORD: 53
 # DOMAIN-SUFFIX: 28888
 # IP-CIDR: 65
@@ -1689,6 +1689,7 @@ DOMAIN,images.anandtech.com
 DOMAIN,images.applegamingwiki.com
 DOMAIN,images.arigatotravel.com
 DOMAIN,images.axios.com
+DOMAIN,images.barrons.com
 DOMAIN,images.bfmtv.com
 DOMAIN,images.blackmagicdesign.com
 DOMAIN,images.blockscan.com

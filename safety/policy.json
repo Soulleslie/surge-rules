@@ -117,13 +117,13 @@
     },
     "Cryptocurrency": {
       "path": "safety/approved/Cryptocurrency.list",
-      "sha256": "feb0d7889080531b2bf0ae7cf617f1bc4fb9f70aa414dfd95e3a6529ee50c65b",
-      "count": 241
+      "sha256": "4b2bb5c296428d43f6c3ecc6dfc6e183674e347d4e4e996cf204b12e28d190dd",
+      "count": 243
     },
     "Bybit": {
       "path": "safety/approved/Bybit.list",
-      "sha256": "23f3e5dc660a5cdb531b78c2e4084f0b31b272c6576cc1d4a5772b5c27ba18fe",
-      "count": 16
+      "sha256": "17ff12920c766056638924f2d6846d8707280aa4fa22b6885340055bb07a8605",
+      "count": 18
     },
     "PayPal": {
       "path": "safety/approved/PayPal.list",
@@ -380,6 +380,12 @@
     {
       "path": "safety/reviews/2026-12-05-openai-sentry.json",
       "sha256": "c8fbd0e836058c51834856f162b5ff0300a72c0245b7b3fc63847735368f1ab3",
+      "approved": 4,
+      "quarantined": 0
+    },
+    {
+      "path": "safety/reviews/2026-12-05-bybit-telemetry.json",
+      "sha256": "d4457e874d923b1f8b0378488eb3d4ff90babf425dbad0ae0915112eeaea87dc",
       "approved": 4,
       "quarantined": 0
     }

@@ -1,0 +1,64 @@
+{
+  "reviewed_at": "2026-12-05",
+  "baseline_commit": "b31f99a",
+  "summary": "Cryptocurrency、Bybit 暂扣的 Bybit 遥测域名 2 条，用户批准（建议是隔离，用户选择批准）。",
+  "authorization": "user decision in session on 2026-12-05",
+  "source_catalog": {
+    "v2fly:category-cryptocurrency": "v2fly category (follows include:), base https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/",
+    "v2fly:bybit": "v2fly category (follows include:), base https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/"
+  },
+  "decisions": [
+    {
+      "list": "Cryptocurrency",
+      "rule": "DOMAIN-SUFFIX,ffbbbdc6d3c353211fe2ba39c9f744cd.com",
+      "decision": "user-approved",
+      "reason": "Bybit 的遥测/风控地址（v2fly bybit 标注 @telemetry）；用户决定让它跟随 Bybit 分组",
+      "held_reason": "命中 Sukka 拒绝列表",
+      "evidence": {
+        "sources": [
+          "v2fly:category-cryptocurrency"
+        ],
+        "dns": "apex has no A record on dns.google (NOERROR, empty answer); subdomains expected"
+      }
+    },
+    {
+      "list": "Cryptocurrency",
+      "rule": "DOMAIN-SUFFIX,ffe390afd658c19dcbf707e0597b846d.de",
+      "decision": "user-approved",
+      "reason": "Bybit 的遥测/风控地址（v2fly bybit 标注 @telemetry）；用户决定让它跟随 Bybit 分组",
+      "held_reason": "命中 Sukka 拒绝列表",
+      "evidence": {
+        "sources": [
+          "v2fly:category-cryptocurrency"
+        ],
+        "dns": "apex has no A record on dns.google (NOERROR, empty answer); subdomains expected"
+      }
+    },
+    {
+      "list": "Bybit",
+      "rule": "DOMAIN-SUFFIX,ffbbbdc6d3c353211fe2ba39c9f744cd.com",
+      "decision": "user-approved",
+      "reason": "Bybit 的遥测/风控地址（v2fly bybit 标注 @telemetry）；用户决定让它跟随 Bybit 分组",
+      "held_reason": "命中 Sukka 拒绝列表",
+      "evidence": {
+        "sources": [
+          "v2fly:bybit"
+        ],
+        "dns": "apex has no A record on dns.google (NOERROR, empty answer); subdomains expected"
+      }
+    },
+    {
+      "list": "Bybit",
+      "rule": "DOMAIN-SUFFIX,ffe390afd658c19dcbf707e0597b846d.de",
+      "decision": "user-approved",
+      "reason": "Bybit 的遥测/风控地址（v2fly bybit 标注 @telemetry）；用户决定让它跟随 Bybit 分组",
+      "held_reason": "命中 Sukka 拒绝列表",
+      "evidence": {
+        "sources": [
+          "v2fly:bybit"
+        ],
+        "dns": "apex has no A record on dns.google (NOERROR, empty answer); subdomains expected"
+      }
+    }
+  ]
+}
