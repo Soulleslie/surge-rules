@@ -2,7 +2,7 @@
 # AUTHOR: rebuilt from original sources (source-checked)
 # REPO: https://github.com/Soulleslie/surge-rules/blob/main/safety/providers.json
 # SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
-# DOMAIN: 3564
+# DOMAIN: 3566
 # DOMAIN-KEYWORD: 53
 # DOMAIN-SUFFIX: 28888
 # IP-CIDR: 65
@@ -367,6 +367,7 @@ DOMAIN,attach2.mobile01.com
 DOMAIN,attachments.office.net
 DOMAIN,audio.rfa.org
 DOMAIN,auth.split.io
+DOMAIN,avatar.erome.com
 DOMAIN,avatar.freepik.com
 DOMAIN,avatar.stefanjudis.com
 DOMAIN,avatar.tangled.sh
@@ -2619,6 +2620,7 @@ DOMAIN,s3media.squarespace.com
 DOMAIN,s4.anilist.co
 DOMAIN,s4.freebeacon.com
 DOMAIN,s4.itho.me
+DOMAIN,s53.erome.com
 DOMAIN,s8.maxstream.org
 DOMAIN,sa78gs.wpc.edgecastcdn.net
 DOMAIN,safebrowsing.brave.com
