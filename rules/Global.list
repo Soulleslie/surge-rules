@@ -2,9 +2,9 @@
 # AUTHOR: rebuilt from original sources (source-checked)
 # REPO: https://github.com/Soulleslie/surge-rules/blob/main/safety/providers.json
 # SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
-# DOMAIN: 3566
+# DOMAIN: 3564
 # DOMAIN-KEYWORD: 53
-# DOMAIN-SUFFIX: 28889
+# DOMAIN-SUFFIX: 28887
 # IP-CIDR: 65
 # IP-CIDR6: 3
 # PROCESS-NAME: 8
@@ -2254,13 +2254,10 @@ DOMAIN,ntdofifreemobile-tgc.cdn.hinet.net
 DOMAIN,ntdofifreepc-tgc.cdn.hinet.net
 DOMAIN,ntdofifreetv-tgc.cdn.hinet.net
 DOMAIN,ntdofifreevcpc-tgc.cdn.hinet.net
-DOMAIN,ntp-b.nist.gov
-DOMAIN,ntp-c.colorado.edu
-DOMAIN,ntp-d.nist.gov
-DOMAIN,ntp-wwv.nist.gov
 DOMAIN,ntp.msn.com
 DOMAIN,ntp.time.nl
 DOMAIN,ntp.ubuntu.com
+DOMAIN,ntp.ufe.cz
 DOMAIN,ntp0.ntp-servers.net
 DOMAIN,ntp1.ntp-servers.net
 DOMAIN,ntp1.time.nl
@@ -3088,6 +3085,7 @@ DOMAIN,status.canarymail.io
 DOMAIN,status.ui.com
 DOMAIN,stbff.newfold.com
 DOMAIN,stc.utdstc.com
+DOMAIN,stdtime.gov.hk
 DOMAIN,stimg.sooplive.com
 DOMAIN,storage-b.picacomic.com
 DOMAIN,storage.courtlistener.com
@@ -3219,7 +3217,11 @@ DOMAIN,time-e-g.nist.gov
 DOMAIN,time-e-wwv.nist.gov
 DOMAIN,time.akamai.com
 DOMAIN,time.aws.com
+DOMAIN,time.chu.nrc.ca
 DOMAIN,time.nist.gov
+DOMAIN,time.nrc.ca
+DOMAIN,time.smg.gov.mo
+DOMAIN,time.ufe.cz
 DOMAIN,time.windows.com
 DOMAIN,tlmr-hamivideo2.cdn.hinet.net
 DOMAIN,tmdb-image-prod.b-cdn.net
@@ -3322,11 +3324,7 @@ DOMAIN,user-uploads.perchance.org
 DOMAIN,usercontent.flodesk.com
 DOMAIN,userpic.redgifs.com
 DOMAIN,useruploads.visualwebsiteoptimizer.com
-DOMAIN,ut1-time.colorado.edu
 DOMAIN,ut1-wwv.nist.gov
-DOMAIN,utcnist.colorado.edu
-DOMAIN,utcnist2.colorado.edu
-DOMAIN,utcnist3.colorado.edu
 DOMAIN,utteranc.es
 DOMAIN,v.w-x.co
 DOMAIN,v2.listenloop.com
@@ -22087,7 +22085,6 @@ DOMAIN-SUFFIX,ntp.se
 DOMAIN-SUFFIX,ntp.t.ring.gr.jp
 DOMAIN-SUFFIX,ntp.tohoku.ac.jp
 DOMAIN-SUFFIX,ntp.tut.ac.jp
-DOMAIN-SUFFIX,ntp.ufe.cz
 DOMAIN-SUFFIX,ntp0.ring.gr.jp
 DOMAIN-SUFFIX,ntp1.jst.mfeed.ad.jp
 DOMAIN-SUFFIX,ntp1.plala.or.jp
@@ -28153,7 +28150,6 @@ DOMAIN-SUFFIX,timdir.com
 DOMAIN-SUFFIX,time-messenger.ru
 DOMAIN-SUFFIX,time.com
 DOMAIN-SUFFIX,time.gov
-DOMAIN-SUFFIX,time.nrc.ca
 DOMAIN-SUFFIX,timefxapp.com
 DOMAIN-SUFFIX,timeinc.net
 DOMAIN-SUFFIX,timelinestoryteller.com
