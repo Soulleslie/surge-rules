@@ -2,7 +2,7 @@
 # AUTHOR: rebuilt from original sources (source-checked)
 # REPO: https://github.com/Soulleslie/surge-rules/blob/main/safety/providers.json
 # SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
-# DOMAIN: 3447
+# DOMAIN: 3449
 # DOMAIN-KEYWORD: 1
 # DOMAIN-SUFFIX: 417
 # USER-AGENT: 1
@@ -1936,6 +1936,7 @@ DOMAIN,speedtest.lon1.hivelocity.net
 DOMAIN,speedtest.longlines.com
 DOMAIN,speedtest.lorscheid-edv.de
 DOMAIN,speedtest.lrecok.net
+DOMAIN,speedtest.lsan.ca.ogital.ai
 DOMAIN,speedtest.lsvl.cooptel.ca
 DOMAIN,speedtest.lucas.company
 DOMAIN,speedtest.lumianetwork.it
@@ -3066,6 +3067,7 @@ DOMAIN,st34ata.netspeed.tr
 DOMAIN,st35.speedtest.techminds.ca
 DOMAIN,st36.speedtest.techminds.ca
 DOMAIN,st37.speedtest.techminds.ca
+DOMAIN,st38.speedtest.techminds.ca
 DOMAIN,staffdigital.com.br
 DOMAIN,stajax.netcrawler.ca
 DOMAIN,stajax.rogers.com
