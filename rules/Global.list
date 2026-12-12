@@ -4,7 +4,7 @@
 # SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
 # DOMAIN: 3564
 # DOMAIN-KEYWORD: 53
-# DOMAIN-SUFFIX: 28887
+# DOMAIN-SUFFIX: 28888
 # IP-CIDR: 65
 # IP-CIDR6: 3
 # PROCESS-NAME: 8
@@ -8548,6 +8548,7 @@ DOMAIN-SUFFIX,buycheapbeatsbydreshop.com
 DOMAIN-SUFFIX,buycheapbeatsdreuk.com
 DOMAIN-SUFFIX,buydrdrebeatbox.com
 DOMAIN-SUFFIX,buyfast-paysmart.net
+DOMAIN-SUFFIX,buygpt.pro
 DOMAIN-SUFFIX,buyitnow.com
 DOMAIN-SUFFIX,buyitnow.net
 DOMAIN-SUFFIX,buyitnow.org
