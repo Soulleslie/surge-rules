@@ -1,0 +1,111 @@
+{
+  "reviewed_at": "2026-12-12",
+  "baseline_commit": "b2426a2",
+  "summary": "Google、GlobalAI 暂扣的 Google AI（Gemini、AI Studio、Antigravity）域名 7 条，用户批准。",
+  "authorization": "user decision in session on 2026-12-12",
+  "source_catalog": {
+    "v2fly:google": "v2fly category (follows include:), base https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/",
+    "v2fly:category-ai-!cn": "v2fly category (follows include:), base https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/"
+  },
+  "sukka_reject_check": "no match (held only for overlap)",
+  "decisions": [
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,antigravity.google.com",
+      "decision": "user-approved",
+      "reason": "Google Antigravity（AI 编程工具）官网；GlobalAI 已收录同一规则",
+      "held_reason": "已被其他列表覆盖：GlobalAI",
+      "evidence": {
+        "sources": [
+          "v2fly:google > google-deepmind"
+        ],
+        "file": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/google-deepmind",
+        "file_sha256": "4c52d6f9620d3deb9504434a03bb7ef75ecd50af073872abc948b648b5ac8d4e"
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,aicode.clients.google.com",
+      "decision": "user-approved",
+      "reason": "Gemini Code Assist 接口，与已收录的 aicode.googleapis.com 同类",
+      "held_reason": "已被其他列表覆盖：Google（DOMAIN-SUFFIX,google.com / goog）",
+      "evidence": {
+        "sources": [
+          "v2fly:category-ai-!cn > google-deepmind"
+        ],
+        "file": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/google-deepmind",
+        "file_sha256": "4c52d6f9620d3deb9504434a03bb7ef75ecd50af073872abc948b648b5ac8d4e"
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,aicode.clients6.google.com",
+      "decision": "user-approved",
+      "reason": "Gemini Code Assist 接口，与已收录的 aicode.googleapis.com 同类",
+      "held_reason": "已被其他列表覆盖：Google（DOMAIN-SUFFIX,google.com / goog）",
+      "evidence": {
+        "sources": [
+          "v2fly:category-ai-!cn > google-deepmind"
+        ],
+        "file": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/google-deepmind",
+        "file_sha256": "4c52d6f9620d3deb9504434a03bb7ef75ecd50af073872abc948b648b5ac8d4e"
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,alkalicore-pa.clients.google.com",
+      "decision": "user-approved",
+      "reason": "AI Studio 后端，已收录 clients6 版本",
+      "held_reason": "已被其他列表覆盖：Google（DOMAIN-SUFFIX,google.com / goog）",
+      "evidence": {
+        "sources": [
+          "v2fly:category-ai-!cn > google-deepmind"
+        ],
+        "file": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/google-deepmind",
+        "file_sha256": "4c52d6f9620d3deb9504434a03bb7ef75ecd50af073872abc948b648b5ac8d4e"
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,alkalimakersuite-pa.clients.google.com",
+      "decision": "user-approved",
+      "reason": "AI Studio（MakerSuite）接口，已收录 clients6 版本",
+      "held_reason": "已被其他列表覆盖：Google（DOMAIN-SUFFIX,google.com / goog）",
+      "evidence": {
+        "sources": [
+          "v2fly:category-ai-!cn > google-deepmind"
+        ],
+        "file": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/google-deepmind",
+        "file_sha256": "4c52d6f9620d3deb9504434a03bb7ef75ecd50af073872abc948b648b5ac8d4e"
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,webchannel-alkalimakersuite-pa.clients.google.com",
+      "decision": "user-approved",
+      "reason": "AI Studio 长连接通道，已收录 clients6 版本",
+      "held_reason": "已被其他列表覆盖：Google（DOMAIN-SUFFIX,google.com / goog）",
+      "evidence": {
+        "sources": [
+          "v2fly:category-ai-!cn > google-deepmind"
+        ],
+        "file": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/google-deepmind",
+        "file_sha256": "4c52d6f9620d3deb9504434a03bb7ef75ecd50af073872abc948b648b5ac8d4e"
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,antigravity.static.usercontent.goog",
+      "decision": "user-approved",
+      "reason": "Antigravity 静态资源",
+      "held_reason": "已被其他列表覆盖：Google（DOMAIN-SUFFIX,google.com / goog）",
+      "evidence": {
+        "sources": [
+          "v2fly:category-ai-!cn > google-deepmind"
+        ],
+        "file": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/google-deepmind",
+        "file_sha256": "4c52d6f9620d3deb9504434a03bb7ef75ecd50af073872abc948b648b5ac8d4e"
+      }
+    }
+  ]
+}
