@@ -62,8 +62,8 @@
     },
     "Google": {
       "path": "safety/approved/Google.list",
-      "sha256": "6c216c981605d0a76b5452632227d1d9db347ec92697c47ce1ad71a7270e10ff",
-      "count": 1161,
+      "sha256": "0e4da8673719b2f962c8921b2748843090351327917645a404288d0223acaab3",
+      "count": 1162,
       "excluded": {
         "path": "safety/quarantine/Google.list",
         "sha256": "b6f1e9985b109d0d0a5afe8eda587d66bd0c50e91aa904489b18def206c72798",
@@ -202,8 +202,8 @@
     },
     "GlobalAI": {
       "path": "safety/approved/GlobalAI.list",
-      "sha256": "b6c731901b27cc36a5baee4d75fcd03908727a8412be2b72a409ee0a90d27864",
-      "count": 484,
+      "sha256": "048a02550b1d3d8e9fc418b94730202d6f858c7910c6797dc84adc1a55b4330f",
+      "count": 490,
       "excluded": {
         "path": "safety/quarantine/GlobalAI.list",
         "sha256": "15f23bcf08162f3697829b28f8aa17d70a09687fe13617fb05d0984bf02da26a",
@@ -387,6 +387,12 @@
       "path": "safety/reviews/2026-12-05-bybit-telemetry.json",
       "sha256": "d4457e874d923b1f8b0378488eb3d4ff90babf425dbad0ae0915112eeaea87dc",
       "approved": 4,
+      "quarantined": 0
+    },
+    {
+      "path": "safety/reviews/2026-12-12-google-ai-overlap.json",
+      "sha256": "a069fe6267d3a274cf39a045c2f92daf310c1b4292caffb0e7879b2a22f9de4f",
+      "approved": 7,
       "quarantined": 0
     }
   ]
