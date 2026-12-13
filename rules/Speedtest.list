@@ -2,7 +2,7 @@
 # AUTHOR: rebuilt from original sources (source-checked)
 # REPO: https://github.com/Soulleslie/surge-rules/blob/main/safety/providers.json
 # SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
-# DOMAIN: 3450
+# DOMAIN: 3451
 # DOMAIN-KEYWORD: 1
 # DOMAIN-SUFFIX: 417
 # USER-AGENT: 1
@@ -1367,6 +1367,7 @@ DOMAIN,speedtest.3jglobal.com
 DOMAIN,speedtest.3s-labo.com
 DOMAIN,speedtest.3wave.net
 DOMAIN,speedtest.45networks.ca
+DOMAIN,speedtest.4all.it
 DOMAIN,speedtest.4isp.it
 DOMAIN,speedtest.4qh.de
 DOMAIN,speedtest.58243.as
