@@ -1,0 +1,29 @@
+{
+  "reviewed_at": "2026-12-14",
+  "baseline_commit": "97c832a",
+  "summary": "Google 暂扣的 Google 搜索 AI 模式域名 g.ai 1 条，用户批准。",
+  "authorization": "user decision in session on 2026-12-14",
+  "source_catalog": {
+    "v2fly:google": "v2fly category (follows include:), base https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/"
+  },
+  "sukka_reject_check": "no match (held only for overlap)",
+  "decisions": [
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,g.ai",
+      "decision": "user-approved",
+      "reason": "Google 搜索 AI 模式入口（https://g.ai 301 跳转到 https://www.google.com/search?udm=50），GlobalAI 自 2026-11-21 已收录同一规则",
+      "held_reason": "已被其他列表覆盖：GlobalAI",
+      "evidence": {
+        "sources": [
+          "v2fly:google > google-deepmind"
+        ],
+        "file": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/google-deepmind",
+        "file_sha256": "2d667663854873309c53c8ae6074994489e32df51661645c39563de4f7643ef0",
+        "line": 87,
+        "text": "g.ai",
+        "comment": "# Google Search AI Mode"
+      }
+    }
+  ]
+}
