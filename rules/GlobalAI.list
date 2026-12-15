@@ -4,7 +4,7 @@
 # SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
 # DOMAIN: 92
 # DOMAIN-KEYWORD: 9
-# DOMAIN-SUFFIX: 299
+# DOMAIN-SUFFIX: 300
 # IP-ASN: 3
 # IP-CIDR: 2
 # IP-CIDR6: 2
@@ -400,6 +400,7 @@ DOMAIN-SUFFIX,tron-sg.bytelemon.com
 DOMAIN-SUFFIX,turn.livekit.cloud
 DOMAIN-SUFFIX,typesafe.ai
 DOMAIN-SUFFIX,udio.com
+DOMAIN-SUFFIX,undetectable.ai
 DOMAIN-SUFFIX,v0.app
 DOMAIN-SUFFIX,v0.dev
 DOMAIN-SUFFIX,vibes.ai
