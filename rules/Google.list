@@ -4,7 +4,7 @@
 # SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
 # DOMAIN: 245
 # DOMAIN-KEYWORD: 6
-# DOMAIN-SUFFIX: 908
+# DOMAIN-SUFFIX: 909
 # IP-CIDR: 2
 # PROCESS-NAME: 5
 
@@ -494,6 +494,7 @@ DOMAIN-SUFFIX,docs.new
 DOMAIN-SUFFIX,doubleclick-cn.net
 DOMAIN-SUFFIX,doubleclick.cn
 DOMAIN-SUFFIX,doubleclick.com
+DOMAIN-SUFFIX,doubleclick.ne.jp
 DOMAIN-SUFFIX,doubleclick.net
 DOMAIN-SUFFIX,download.mlcc.google.com
 DOMAIN-SUFFIX,download.tensorflow.google.com
