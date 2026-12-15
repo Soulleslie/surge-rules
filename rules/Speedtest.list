@@ -2,7 +2,7 @@
 # AUTHOR: rebuilt from original sources (source-checked)
 # REPO: https://github.com/Soulleslie/surge-rules/blob/main/safety/providers.json
 # SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
-# DOMAIN: 3451
+# DOMAIN: 3452
 # DOMAIN-KEYWORD: 1
 # DOMAIN-SUFFIX: 417
 # USER-AGENT: 1
@@ -1627,6 +1627,7 @@ DOMAIN,speedtest.dongfong.com.tw
 DOMAIN,speedtest.dreamnetgigafiber.com
 DOMAIN,speedtest.drei.at
 DOMAIN,speedtest.drie-host.nl
+DOMAIN,speedtest.dropmail.icu
 DOMAIN,speedtest.drw2.launtel.net.au
 DOMAIN,speedtest.dscw.fr
 DOMAIN,speedtest.dsgroupmedia.com
