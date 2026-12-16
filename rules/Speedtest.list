@@ -2,7 +2,7 @@
 # AUTHOR: rebuilt from original sources (source-checked)
 # REPO: https://github.com/Soulleslie/surge-rules/blob/main/safety/providers.json
 # SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
-# DOMAIN: 3452
+# DOMAIN: 3453
 # DOMAIN-KEYWORD: 1
 # DOMAIN-SUFFIX: 417
 # USER-AGENT: 1
@@ -1999,6 +1999,7 @@ DOMAIN,speedtest.mismenet.net
 DOMAIN,speedtest.mixam.com.br
 DOMAIN,speedtest.mnetplus.in
 DOMAIN,speedtest.mobtelecom.com.br
+DOMAIN,speedtest.moklav.co.jp
 DOMAIN,speedtest.mornington.ca
 DOMAIN,speedtest.moscow.gldn.net
 DOMAIN,speedtest.mosline.ru
