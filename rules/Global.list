@@ -2,7 +2,7 @@
 # AUTHOR: rebuilt from original sources (source-checked)
 # REPO: https://github.com/Soulleslie/surge-rules/blob/main/safety/providers.json
 # SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
-# DOMAIN: 3295
+# DOMAIN: 3297
 # DOMAIN-KEYWORD: 53
 # DOMAIN-SUFFIX: 28912
 # IP-CIDR: 65
@@ -1486,6 +1486,7 @@ DOMAIN,hb4bbbbb.pmhcjk.com
 DOMAIN,headway-widget.net
 DOMAIN,heatmap-external-a.strava.com
 DOMAIN,hello.zonos.com
+DOMAIN,help.ubnt.com
 DOMAIN,hentai0.com
 DOMAIN,hentaiworldtv.b-cdn.net
 DOMAIN,heroicons.com
@@ -2299,6 +2300,7 @@ DOMAIN,pool.jortage.com
 DOMAIN,pp-static.monotype.com
 DOMAIN,pptstatic.iyf.tv
 DOMAIN,practicaldev-herokuapp-com.freetls.fastly.net
+DOMAIN,prd-www-cdn.ubnt.com
 DOMAIN,prego-cache.prod.sketch.com
 DOMAIN,prettier.io
 DOMAIN,preview.anysex.com
