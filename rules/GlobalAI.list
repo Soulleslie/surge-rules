@@ -4,7 +4,7 @@
 # SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
 # DOMAIN: 92
 # DOMAIN-KEYWORD: 9
-# DOMAIN-SUFFIX: 302
+# DOMAIN-SUFFIX: 304
 # IP-ASN: 3
 # IP-CIDR: 2
 # IP-CIDR6: 2
@@ -291,7 +291,9 @@ DOMAIN-SUFFIX,llama.com
 DOMAIN-SUFFIX,llamameta.net
 DOMAIN-SUFFIX,lmarena.ai
 DOMAIN-SUFFIX,lmstudio.ai
+DOMAIN-SUFFIX,lovable.app
 DOMAIN-SUFFIX,lovable.dev
+DOMAIN-SUFFIX,lovableproject.com
 DOMAIN-SUFFIX,lovart.ai
 DOMAIN-SUFFIX,lpsnmedia.net
 DOMAIN-SUFFIX,lumalabs.ai
