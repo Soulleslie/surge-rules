@@ -2,7 +2,7 @@
 # AUTHOR: rebuilt from original sources (source-checked)
 # REPO: https://github.com/Soulleslie/surge-rules/blob/main/safety/providers.json
 # SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
-# DOMAIN: 3459
+# DOMAIN: 3461
 # DOMAIN-KEYWORD: 1
 # DOMAIN-SUFFIX: 417
 # USER-AGENT: 1
@@ -1815,6 +1815,7 @@ DOMAIN,speedtest.igennetworks.in
 DOMAIN,speedtest.ihrtelecom.com
 DOMAIN,speedtest.il.mycci.net
 DOMAIN,speedtest.ilitha.com
+DOMAIN,speedtest.ilpt.com
 DOMAIN,speedtest.image1tech.net
 DOMAIN,speedtest.imais.com.br
 DOMAIN,speedtest.imcloud.tw
@@ -2096,6 +2097,7 @@ DOMAIN,speedtest.northernaccess.de
 DOMAIN,speedtest.norwoodlight.com
 DOMAIN,speedtest.novateldigital.com
 DOMAIN,speedtest.novatelekom.com.tr
+DOMAIN,speedtest.novatio.es
 DOMAIN,speedtest.nrbn.ca
 DOMAIN,speedtest.nrflvaaa.metronetinc.com
 DOMAIN,speedtest.nsxt.eu

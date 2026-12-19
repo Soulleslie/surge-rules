@@ -1,11 +1,11 @@
 # NAME: China
 # AUTHOR: trusted upstream (structure-checked, not per-rule reviewed)
 # REPO: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/China.list
-# UPDATED: 2026-12-19 07:12:31
+# UPDATED: 2026-12-20 06:36:49
 # SAFETY: domain types only; count bounds; never-direct guard; known exclusions removed
 # DOMAIN: 47
 # DOMAIN-KEYWORD: 1
-# DOMAIN-SUFFIX: 108253
+# DOMAIN-SUFFIX: 108254
 
 DOMAIN-SUFFIX,immersivetranslate.com
 DOMAIN-SUFFIX,petkit.com
@@ -33104,6 +33104,7 @@ DOMAIN-SUFFIX,flaredup.com
 DOMAIN-SUFFIX,flash8.net
 DOMAIN-SUFFIX,flash8f.com
 DOMAIN-SUFFIX,flashcat.cloud
+DOMAIN-SUFFIX,flashduty.com
 DOMAIN-SUFFIX,flashgame163.com
 DOMAIN-SUFFIX,flashgene.com
 DOMAIN-SUFFIX,flashkrypton.com
