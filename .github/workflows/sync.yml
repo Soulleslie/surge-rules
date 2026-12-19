@@ -40,7 +40,7 @@ jobs:
           MIHOMO_SHA256: 132f6f3edf9a65e62f04853aed3358472e0b2b7666daa8419edfa2ddf5bb6323
         run: |
           set -euo pipefail
-          curl -fsSL -o "$RUNNER_TEMP/mihomo.gz" "https://github.com/MetaCubeX/mihomo/releases/download/${MIHOMO_VERSION}/mihomo-linux-amd64-${MIHOMO_VERSION}.gz"
+          curl -fsSL --retry 3 --retry-delay 10 --retry-all-errors -o "$RUNNER_TEMP/mihomo.gz" "https://github.com/MetaCubeX/mihomo/releases/download/${MIHOMO_VERSION}/mihomo-linux-amd64-${MIHOMO_VERSION}.gz"
           printf '%s  %s\n' "$MIHOMO_SHA256" "$RUNNER_TEMP/mihomo.gz" | sha256sum --check --strict -
           gunzip "$RUNNER_TEMP/mihomo.gz"
           chmod +x "$RUNNER_TEMP/mihomo"
