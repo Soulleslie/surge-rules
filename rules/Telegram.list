@@ -3,7 +3,7 @@
 # REPO: https://github.com/Soulleslie/surge-rules/blob/main/safety/providers.json
 # SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
 # DOMAIN-KEYWORD: 1
-# DOMAIN-SUFFIX: 24
+# DOMAIN-SUFFIX: 26
 # IP-ASN: 5
 # IP-CIDR: 25
 # IP-CIDR6: 7
@@ -13,9 +13,11 @@ DOMAIN-KEYWORD,telegram
 DOMAIN-SUFFIX,cdn-telegram.org
 DOMAIN-SUFFIX,comments.app
 DOMAIN-SUFFIX,contest.com
+DOMAIN-SUFFIX,contest.dev
 DOMAIN-SUFFIX,fragment.com
 DOMAIN-SUFFIX,graph.org
 DOMAIN-SUFFIX,legra.ph
+DOMAIN-SUFFIX,magic.org
 DOMAIN-SUFFIX,quiz.directory
 DOMAIN-SUFFIX,stel.com
 DOMAIN-SUFFIX,t.me
