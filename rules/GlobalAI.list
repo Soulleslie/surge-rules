@@ -4,7 +4,7 @@
 # SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
 # DOMAIN: 92
 # DOMAIN-KEYWORD: 9
-# DOMAIN-SUFFIX: 304
+# DOMAIN-SUFFIX: 305
 # IP-ASN: 3
 # IP-CIDR: 2
 # IP-CIDR6: 2
@@ -278,6 +278,7 @@ DOMAIN-SUFFIX,jules.google.com
 DOMAIN-SUFFIX,kilo.ai
 DOMAIN-SUFFIX,kilo.codes
 DOMAIN-SUFFIX,kiro.dev
+DOMAIN-SUFFIX,kling.ai
 DOMAIN-SUFFIX,labs.google
 DOMAIN-SUFFIX,labs.google.com
 DOMAIN-SUFFIX,labstailwind.pa.googleapis.com
