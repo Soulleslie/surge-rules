@@ -430,6 +430,27 @@ class PipelineTests(RepositoryCase):
         # Old parts with nothing left to hold are removed together with the update.
         self.assertFalse((self.root / 'clash/One-IP.mrs').exists())
 
+    def test_quarantined_rules_do_not_count_for_retention(self):
+        # The source drops 9 of 20 published rules. Quarantining those 9 for the
+        # list lets it update; dropping 9 unquarantined rules is still held.
+        kept = ''.join(f'DOMAIN,k{i}.invalid\n' for i in range(11))
+        gone = ''.join(f'DOMAIN,g{i}.invalid\n' for i in range(9))
+        config, network = self.setup_rebuild({'One': kept}, {'One': kept + gone}, {'One': kept})
+        policy = json.loads((self.root / 'safety/policy.json').read_text())
+        quarantine = self.write('safety/quarantine/One.list', gone)
+        policy['lists']['One']['excluded'] = {'path': 'safety/quarantine/One.list', 'count': 9,
+                                              'sha256': hashlib.sha256(quarantine.read_bytes()).hexdigest()}
+        self.write('safety/policy.json', json.dumps(policy))
+        code, report = self.execute(config, network)
+        self.assertEqual(code, 0, report)
+        self.assertEqual(self.published('One'), set(parse(kept)))
+
+        config, network = self.setup_rebuild({'One': kept}, {'One': kept + gone}, {'One': kept})
+        code, report = self.execute(config, network)
+        self.assertEqual(code, 1)
+        self.assertIn('疑似来源不完整', report['lists']['One']['error'])
+        self.assertEqual((self.root / 'rules/One.list').read_text(), kept + gone)
+
     def test_configured_exclusions_do_not_count_for_retention(self):
         shared = ''.join(f'DOMAIN,s{i}.invalid\n' for i in range(5))
         approved = {'Big': shared + 'DOMAIN,big.invalid\n', 'Small': shared}

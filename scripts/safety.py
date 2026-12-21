@@ -210,7 +210,8 @@ class Policy:
         - Any other new rule blocks the list for review, like clean().
         - Known exclusions are quarantined; rules missing from the sources are dropped,
           except rules approved for this list by name in a pinned review file.
-        - At least the retention fraction of the published list must stay.
+        - At least the retention fraction of the published list must stay, not
+          counting config exclusions and quarantined rules.
 
         `skip_new_covered` / `skip_new_rejected` (providers.json, Global only) leave
         such new domain rules out silently instead of blocking the list. They only
@@ -248,7 +249,9 @@ class Policy:
             raise exc
         kept_protected = (published - rules - excluded_by_config) & self.protected.get(name, set()) & approved
         final = rules | kept_protected
-        base = published - excluded_by_config
+        # Config exclusions and quarantined rules are deliberate removals, not a
+        # sign of an incomplete source, so they don't count toward the floor.
+        base = published - excluded_by_config - known_bad
         retained = len(base & final)
         if retained < len(base) * self.config['minimum_retained_fraction']:
             raise UnsafeRules(f'重建后只保留了 {retained}/{len(base)} 条已发布规则，疑似来源不完整',

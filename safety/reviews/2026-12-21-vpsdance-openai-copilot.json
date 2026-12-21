@@ -1,0 +1,441 @@
+{
+  "reviewed_at": "2026-12-21",
+  "baseline_commit": "cffb1f2",
+  "summary": "VPSDance 重新整理 AI 规则：OpenAI 4 条、GlobalAI 14 条因与其他列表重叠被暂扣，用户全部批准；VPSDance 从 openai.list 删除的 9 条宽泛第三方规则，用户决定从 OpenAI 删除（隔离）。",
+  "authorization": "user decision in session on 2026-12-21",
+  "sukka_reject_check": "no match (held only for overlap)",
+  "decisions": [
+    {
+      "list": "OpenAI",
+      "rule": "DOMAIN,api.statsig.com",
+      "decision": "user-approved",
+      "reason": "VPSDance 由后缀改为精确写法；列表已有同名 DOMAIN-SUFFIX 规则，分流不变",
+      "held_reason": "已被其他列表覆盖：GlobalAI",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/openai.list",
+            "sha256": "beee59ffd477f3b8bd4a0bb91ca69af04ff518b0a6c9902d908d93f2a6418be9",
+            "line": 45
+          }
+        ]
+      }
+    },
+    {
+      "list": "OpenAI",
+      "rule": "DOMAIN,challenges.cloudflare.com",
+      "decision": "user-approved",
+      "reason": "Cloudflare 人机验证（ChatGPT/Copilot 登录用）；GlobalAI 已收录其 DOMAIN-SUFFIX 版本，本次加入 OpenAI",
+      "held_reason": "已被其他列表覆盖：Cloudflare、GlobalAI",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/openai.list",
+            "sha256": "beee59ffd477f3b8bd4a0bb91ca69af04ff518b0a6c9902d908d93f2a6418be9",
+            "line": 35
+          }
+        ]
+      }
+    },
+    {
+      "list": "OpenAI",
+      "rule": "DOMAIN,client-api.arkoselabs.com",
+      "decision": "user-approved",
+      "reason": "VPSDance 由后缀改为精确写法；列表已有同名 DOMAIN-SUFFIX 规则，分流不变",
+      "held_reason": "已被其他列表覆盖：GlobalAI",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/openai.list",
+            "sha256": "beee59ffd477f3b8bd4a0bb91ca69af04ff518b0a6c9902d908d93f2a6418be9",
+            "line": 36
+          }
+        ]
+      }
+    },
+    {
+      "list": "OpenAI",
+      "rule": "DOMAIN,js.stripe.com",
+      "decision": "user-approved",
+      "reason": "Stripe 支付脚本（ChatGPT 订阅）；列表已有 DOMAIN-SUFFIX,stripe.com，分流不变",
+      "held_reason": "已被其他列表覆盖：GlobalAI",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/openai.list",
+            "sha256": "beee59ffd477f3b8bd4a0bb91ca69af04ff518b0a6c9902d908d93f2a6418be9",
+            "line": 46
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,bing-shopping.microsoft-falcon.io",
+      "decision": "user-approved",
+      "reason": "VPSDance 由后缀改为精确写法；GlobalAI 已有同名 DOMAIN-SUFFIX 规则，分流不变",
+      "held_reason": "已被其他列表覆盖：Microsoft",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "9246b00b8fa800401be5f4a91176544e0d499fad9375ef417554d1525c8c634c",
+            "line": 258
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,challenges.cloudflare.com",
+      "decision": "user-approved",
+      "reason": "Cloudflare 人机验证（ChatGPT/Copilot 登录用）；GlobalAI 已收录其 DOMAIN-SUFFIX 版本",
+      "held_reason": "已被其他列表覆盖：Cloudflare",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "9246b00b8fa800401be5f4a91176544e0d499fad9375ef417554d1525c8c634c",
+            "line": 259
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,client-api.arkoselabs.com",
+      "decision": "user-approved",
+      "reason": "VPSDance 由后缀改为精确写法；列表已有同名 DOMAIN-SUFFIX 规则，分流不变",
+      "held_reason": "已被其他列表覆盖：OpenAI",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "9246b00b8fa800401be5f4a91176544e0d499fad9375ef417554d1525c8c634c",
+            "line": 591
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,copilot-reports.github.com",
+      "decision": "user-approved",
+      "reason": "GitHub Copilot 相关域名，与已收录的 copilot-proxy/copilot-telemetry 同类",
+      "held_reason": "已被其他列表覆盖：GitHub、Microsoft",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "9246b00b8fa800401be5f4a91176544e0d499fad9375ef417554d1525c8c634c",
+            "line": 237
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,default.exp-tas.com",
+      "decision": "user-approved",
+      "reason": "微软实验配置服务，Copilot 依赖；Microsoft 已收录",
+      "held_reason": "已被其他列表覆盖：Microsoft",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "9246b00b8fa800401be5f4a91176544e0d499fad9375ef417554d1525c8c634c",
+            "line": 263
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,edgeservices.bing.com",
+      "decision": "user-approved",
+      "reason": "VPSDance 由后缀改为精确写法；GlobalAI 已有同名 DOMAIN-SUFFIX 规则，分流不变",
+      "held_reason": "已被其他列表覆盖：Microsoft",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "9246b00b8fa800401be5f4a91176544e0d499fad9375ef417554d1525c8c634c",
+            "line": 264
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,js.stripe.com",
+      "decision": "user-approved",
+      "reason": "Stripe 支付脚本（ChatGPT 订阅）；列表已有 DOMAIN-SUFFIX,stripe.com，分流不变",
+      "held_reason": "已被其他列表覆盖：OpenAI",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "9246b00b8fa800401be5f4a91176544e0d499fad9375ef417554d1525c8c634c",
+            "line": 601
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,origin-tracker.githubusercontent.com",
+      "decision": "user-approved",
+      "reason": "Copilot 第三方依赖（VPSDance Copilot / Third-Party 分组）",
+      "held_reason": "已被其他列表覆盖：GitHub、Microsoft",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "9246b00b8fa800401be5f4a91176544e0d499fad9375ef417554d1525c8c634c",
+            "line": 267
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,production-copilot-host-austriaeast.webpubsub.azure.com",
+      "decision": "user-approved",
+      "reason": "Copilot 实时通道节点，与已收录的 production-copilot-host-westus 同类",
+      "held_reason": "已被其他列表覆盖：Microsoft",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "9246b00b8fa800401be5f4a91176544e0d499fad9375ef417554d1525c8c634c",
+            "line": 247
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,production-copilot-host-centralus-02.webpubsub.azure.com",
+      "decision": "user-approved",
+      "reason": "Copilot 实时通道节点，与已收录的 production-copilot-host-westus 同类",
+      "held_reason": "已被其他列表覆盖：Microsoft",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "9246b00b8fa800401be5f4a91176544e0d499fad9375ef417554d1525c8c634c",
+            "line": 248
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,production-copilot-host-centralus.webpubsub.azure.com",
+      "decision": "user-approved",
+      "reason": "Copilot 实时通道节点，与已收录的 production-copilot-host-westus 同类",
+      "held_reason": "已被其他列表覆盖：Microsoft",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "9246b00b8fa800401be5f4a91176544e0d499fad9375ef417554d1525c8c634c",
+            "line": 249
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,production-copilot-host-eastasia.webpubsub.azure.com",
+      "decision": "user-approved",
+      "reason": "Copilot 实时通道节点，与已收录的 production-copilot-host-westus 同类",
+      "held_reason": "已被其他列表覆盖：Microsoft",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "9246b00b8fa800401be5f4a91176544e0d499fad9375ef417554d1525c8c634c",
+            "line": 250
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,production-copilot-host-westus3.webpubsub.azure.com",
+      "decision": "user-approved",
+      "reason": "Copilot 实时通道节点，与已收录的 production-copilot-host-westus 同类",
+      "held_reason": "已被其他列表覆盖：Microsoft",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "9246b00b8fa800401be5f4a91176544e0d499fad9375ef417554d1525c8c634c",
+            "line": 252
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,production-copilot-host.webpubsub.azure.com",
+      "decision": "user-approved",
+      "reason": "Copilot 实时通道节点，与已收录的 production-copilot-host-westus 同类",
+      "held_reason": "已被其他列表覆盖：Microsoft",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "9246b00b8fa800401be5f4a91176544e0d499fad9375ef417554d1525c8c634c",
+            "line": 253
+          }
+        ]
+      }
+    },
+    {
+      "list": "OpenAI",
+      "rule": "DOMAIN-SUFFIX,stripe.com",
+      "decision": "quarantined",
+      "reason": "Stripe 支付，许多网站共用的第三方服务；VPSDance openai.list 已不再收录，用户决定从 OpenAI 删除（隔离，不计入保留下限）",
+      "held_reason": "上游删除，OpenAI 重建后只保留 56/65 条，触发 90% 保留下限",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/openai.list",
+            "sha256": "beee59ffd477f3b8bd4a0bb91ca69af04ff518b0a6c9902d908d93f2a6418be9",
+            "absent": true
+          }
+        ]
+      }
+    },
+    {
+      "list": "OpenAI",
+      "rule": "DOMAIN-SUFFIX,sentry.io",
+      "decision": "quarantined",
+      "reason": "Sentry 错误上报，许多网站共用的第三方服务；VPSDance openai.list 已不再收录，用户决定从 OpenAI 删除（隔离，不计入保留下限）",
+      "held_reason": "上游删除，OpenAI 重建后只保留 56/65 条，触发 90% 保留下限",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/openai.list",
+            "sha256": "beee59ffd477f3b8bd4a0bb91ca69af04ff518b0a6c9902d908d93f2a6418be9",
+            "absent": true
+          }
+        ]
+      }
+    },
+    {
+      "list": "OpenAI",
+      "rule": "DOMAIN-SUFFIX,segment.io",
+      "decision": "quarantined",
+      "reason": "Segment 数据统计，许多网站共用的第三方服务；VPSDance openai.list 已不再收录，用户决定从 OpenAI 删除（隔离，不计入保留下限）",
+      "held_reason": "上游删除，OpenAI 重建后只保留 56/65 条，触发 90% 保留下限",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/openai.list",
+            "sha256": "beee59ffd477f3b8bd4a0bb91ca69af04ff518b0a6c9902d908d93f2a6418be9",
+            "absent": true
+          }
+        ]
+      }
+    },
+    {
+      "list": "OpenAI",
+      "rule": "DOMAIN-SUFFIX,auth0.com",
+      "decision": "quarantined",
+      "reason": "Auth0 登录认证，许多网站共用的第三方服务；VPSDance openai.list 已不再收录，用户决定从 OpenAI 删除（隔离，不计入保留下限）",
+      "held_reason": "上游删除，OpenAI 重建后只保留 56/65 条，触发 90% 保留下限",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/openai.list",
+            "sha256": "beee59ffd477f3b8bd4a0bb91ca69af04ff518b0a6c9902d908d93f2a6418be9",
+            "absent": true
+          }
+        ]
+      }
+    },
+    {
+      "list": "OpenAI",
+      "rule": "DOMAIN-SUFFIX,launchdarkly.com",
+      "decision": "quarantined",
+      "reason": "LaunchDarkly 功能开关，许多网站共用的第三方服务；VPSDance openai.list 已不再收录，用户决定从 OpenAI 删除（隔离，不计入保留下限）",
+      "held_reason": "上游删除，OpenAI 重建后只保留 56/65 条，触发 90% 保留下限",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/openai.list",
+            "sha256": "beee59ffd477f3b8bd4a0bb91ca69af04ff518b0a6c9902d908d93f2a6418be9",
+            "absent": true
+          }
+        ]
+      }
+    },
+    {
+      "list": "OpenAI",
+      "rule": "DOMAIN-SUFFIX,algolia.net",
+      "decision": "quarantined",
+      "reason": "Algolia 搜索，许多网站共用的第三方服务；VPSDance openai.list 已不再收录，用户决定从 OpenAI 删除（隔离，不计入保留下限）",
+      "held_reason": "上游删除，OpenAI 重建后只保留 56/65 条，触发 90% 保留下限",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/openai.list",
+            "sha256": "beee59ffd477f3b8bd4a0bb91ca69af04ff518b0a6c9902d908d93f2a6418be9",
+            "absent": true
+          }
+        ]
+      }
+    },
+    {
+      "list": "OpenAI",
+      "rule": "DOMAIN-SUFFIX,identrust.com",
+      "decision": "quarantined",
+      "reason": "IdenTrust 证书，许多网站共用的第三方服务；VPSDance openai.list 已不再收录，用户决定从 OpenAI 删除（隔离，不计入保留下限）",
+      "held_reason": "上游删除，OpenAI 重建后只保留 56/65 条，触发 90% 保留下限",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/openai.list",
+            "sha256": "beee59ffd477f3b8bd4a0bb91ca69af04ff518b0a6c9902d908d93f2a6418be9",
+            "absent": true
+          }
+        ]
+      }
+    },
+    {
+      "list": "OpenAI",
+      "rule": "DOMAIN-SUFFIX,observeit.net",
+      "decision": "quarantined",
+      "reason": "ObserveIT，许多网站共用的第三方服务；VPSDance openai.list 已不再收录，用户决定从 OpenAI 删除（隔离，不计入保留下限）",
+      "held_reason": "上游删除，OpenAI 重建后只保留 56/65 条，触发 90% 保留下限",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/openai.list",
+            "sha256": "beee59ffd477f3b8bd4a0bb91ca69af04ff518b0a6c9902d908d93f2a6418be9",
+            "absent": true
+          }
+        ]
+      }
+    },
+    {
+      "list": "OpenAI",
+      "rule": "DOMAIN,static.cloudflareinsights.com",
+      "decision": "quarantined",
+      "reason": "Cloudflare 统计脚本，许多网站共用的第三方服务；VPSDance openai.list 已不再收录，用户决定从 OpenAI 删除（隔离，不计入保留下限）",
+      "held_reason": "上游删除，OpenAI 重建后只保留 56/65 条，触发 90% 保留下限",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/openai.list",
+            "sha256": "beee59ffd477f3b8bd4a0bb91ca69af04ff518b0a6c9902d908d93f2a6418be9",
+            "absent": true
+          }
+        ]
+      }
+    }
+  ]
+}
