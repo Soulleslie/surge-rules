@@ -66,8 +66,8 @@
       "count": 1163,
       "excluded": {
         "path": "safety/quarantine/Google.list",
-        "sha256": "b6f1e9985b109d0d0a5afe8eda587d66bd0c50e91aa904489b18def206c72798",
-        "count": 4
+        "sha256": "a9b1ca7cb7383ff0c06983125132cb443767ef171fb08f4bd7254a9b52c37e2c",
+        "count": 32
       }
     },
     "YouTube": {
@@ -400,6 +400,12 @@
       "sha256": "2cabfb9ea719e5bf4ea1f807de1fe2f2e4a78aba98001ed2b10e2f3fcc05d2ca",
       "approved": 1,
       "quarantined": 0
+    },
+    {
+      "path": "safety/reviews/2026-12-21-google-ads-quarantine.json",
+      "sha256": "5725f8680cbfd7673107307129290c1909e7cdd6ec693f4c895a70c7b1209f4a",
+      "approved": 0,
+      "quarantined": 28
     }
   ]
 }
