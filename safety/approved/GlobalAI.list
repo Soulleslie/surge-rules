@@ -102,6 +102,7 @@ DOMAIN,q-developer-integration.us-east-1.api.aws
 DOMAIN,qianfan.baidubce.com
 DOMAIN,qodercn-jb.oss-cn-hangzhou.aliyuncs.com
 DOMAIN,robinfrontend-pa.googleapis.com
+DOMAIN,rum.browser-intake-datadoghq.com
 DOMAIN,self.events.data.microsoft.com
 DOMAIN,servd-anthropic-website.b-cdn.net
 DOMAIN,static.cloudflareinsights.com
