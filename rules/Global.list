@@ -2,7 +2,7 @@
 # AUTHOR: rebuilt from original sources (source-checked)
 # REPO: https://github.com/Soulleslie/surge-rules/blob/main/safety/providers.json
 # SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
-# DOMAIN: 3297
+# DOMAIN: 3306
 # DOMAIN-KEYWORD: 53
 # DOMAIN-SUFFIX: 28949
 # IP-CIDR: 65
@@ -610,6 +610,7 @@ DOMAIN,cdn.arcade.software
 DOMAIN,cdn.arduino.cc
 DOMAIN,cdn.arstechnica.net
 DOMAIN,cdn.ashbyprd.com
+DOMAIN,cdn.auth0.com
 DOMAIN,cdn.autoketing.org
 DOMAIN,cdn.axieinfinity.com
 DOMAIN,cdn.babylonjs.com
@@ -1051,6 +1052,7 @@ DOMAIN,cdn11.bigcommerce.com
 DOMAIN,cdn2-imgix.macpaw.com
 DOMAIN,cdn2.abiresearch.com
 DOMAIN,cdn2.airdroid.com
+DOMAIN,cdn2.auth0.com
 DOMAIN,cdn2.bigcommerce.com
 DOMAIN,cdn2.cameo.com
 DOMAIN,cdn2.dan.com
@@ -1137,6 +1139,7 @@ DOMAIN,changelog-widget.canny.io
 DOMAIN,chat-assets.front.app
 DOMAIN,chat.digitalgenius.com
 DOMAIN,checkout-sdk.bigcommerce.com
+DOMAIN,checkout.stripe.com
 DOMAIN,chunk-composing.canva.com
 DOMAIN,ci.testling.com
 DOMAIN,cimg.cnyes.cool
@@ -1146,6 +1149,8 @@ DOMAIN,clck.yandex.net
 DOMAIN,clck.yango.com
 DOMAIN,click.rustore.ru
 DOMAIN,clickup.marketlinc.com
+DOMAIN,clientsdk.launchdarkly.com
+DOMAIN,clientstream.launchdarkly.com
 DOMAIN,clips.kick.com
 DOMAIN,cloud.oracle.com
 DOMAIN,cloud.redhat.com
@@ -1184,6 +1189,7 @@ DOMAIN,components.cyclingfactory.be
 DOMAIN,components.justanswer.com
 DOMAIN,components.trynow.net
 DOMAIN,conf.config-security.com
+DOMAIN,connect-js.stripe.com
 DOMAIN,connect.getflowbox.com
 DOMAIN,connect.nosto.com
 DOMAIN,consent-manager.ft.com
@@ -1357,6 +1363,7 @@ DOMAIN,eu3.hamreus.com
 DOMAIN,euc-widget.freshworks.com
 DOMAIN,event-assets.gsma.com
 DOMAIN,event.ithome.com.tw
+DOMAIN,events.launchdarkly.com
 DOMAIN,events.ld.catamorphic.com
 DOMAIN,events.split.io
 DOMAIN,events.tableplus.com
@@ -1412,6 +1419,7 @@ DOMAIN,files.reg.ru
 DOMAIN,files.scamadviser.com
 DOMAIN,files.slack.com
 DOMAIN,files.smashing.media
+DOMAIN,files.stripe.com
 DOMAIN,files.svc.ui.com
 DOMAIN,files.thehackernews.com
 DOMAIN,files.writefreely.org
@@ -2819,6 +2827,7 @@ DOMAIN,static.karousell.com
 DOMAIN,static.killedbygoogle.com
 DOMAIN,static.klaviyo.com
 DOMAIN,static.kobo.com
+DOMAIN,static.launchdarkly.com
 DOMAIN,static.licdn.com
 DOMAIN,static.linear.app
 DOMAIN,static.lingq.com
