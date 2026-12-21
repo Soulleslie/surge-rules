@@ -1,7 +1,7 @@
 {
   "reviewed_at": "2026-12-21",
   "baseline_commit": "2b54b79",
-  "summary": "LM-Firefly Google.list 新增 google-ads 分组带来的 28 条广告/统计规则，用户决定全部隔离。",
+  "summary": "LM-Firefly Google.list 新增 google-ads 分组：被暂扣的 28 条广告/统计规则，以及同一分组中符合自动发布条件但不属于 Google 的 16 个域名，用户决定全部隔离（共 44 条）。",
   "authorization": "user decision in session on 2026-12-21",
   "also_seen_in": [
     "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/PROXY/Google.yaml"
@@ -478,6 +478,278 @@
             "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
             "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
             "line": 313,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,azabu-u.ac.jp",
+      "decision": "quarantined",
+      "reason": "麻布大学，不是 Google 的域名，不应进入 Google 列表（符合自动发布条件，用户决定隔离）",
+      "held_reason": "未暂扣：符合自动发布条件",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 215,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,couchcoaster.jp",
+      "decision": "quarantined",
+      "reason": "日本网站，不是 Google 的域名，不应进入 Google 列表（符合自动发布条件，用户决定隔离）",
+      "held_reason": "未暂扣：符合自动发布条件",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 224,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,delivery.dmkt-sp.jp",
+      "decision": "quarantined",
+      "reason": "NTT docomo 相关投放域名，不是 Google 的域名，不应进入 Google 列表（符合自动发布条件，用户决定隔离）",
+      "held_reason": "未暂扣：符合自动发布条件",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 228,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,doubleclick-net.com",
+      "decision": "quarantined",
+      "reason": "仿冒 DoubleClick 的域名，不是 Google 的域名，不应进入 Google 列表（符合自动发布条件，用户决定隔离）",
+      "held_reason": "未暂扣：符合自动发布条件",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 229,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,doubleclick1.xyz",
+      "decision": "quarantined",
+      "reason": "仿冒 DoubleClick 的域名，不是 Google 的域名，不应进入 Google 列表（符合自动发布条件，用户决定隔离）",
+      "held_reason": "未暂扣：符合自动发布条件",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 232,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,doubleclick2.xyz",
+      "decision": "quarantined",
+      "reason": "仿冒 DoubleClick 的域名，不是 Google 的域名，不应进入 Google 列表（符合自动发布条件，用户决定隔离）",
+      "held_reason": "未暂扣：符合自动发布条件",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 233,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,doubleclick3.xyz",
+      "decision": "quarantined",
+      "reason": "仿冒 DoubleClick 的域名，不是 Google 的域名，不应进入 Google 列表（符合自动发布条件，用户决定隔离）",
+      "held_reason": "未暂扣：符合自动发布条件",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 234,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,doubleclick4.xyz",
+      "decision": "quarantined",
+      "reason": "仿冒 DoubleClick 的域名，不是 Google 的域名，不应进入 Google 列表（符合自动发布条件，用户决定隔离）",
+      "held_reason": "未暂扣：符合自动发布条件",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 235,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,doubleclick5.xyz",
+      "decision": "quarantined",
+      "reason": "仿冒 DoubleClick 的域名，不是 Google 的域名，不应进入 Google 列表（符合自动发布条件，用户决定隔离）",
+      "held_reason": "未暂扣：符合自动发布条件",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 236,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,doubleclick6.xyz",
+      "decision": "quarantined",
+      "reason": "仿冒 DoubleClick 的域名，不是 Google 的域名，不应进入 Google 列表（符合自动发布条件，用户决定隔离）",
+      "held_reason": "未暂扣：符合自动发布条件",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 237,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,doubleclicks.me",
+      "decision": "quarantined",
+      "reason": "仿冒 DoubleClick 的域名，不是 Google 的域名，不应进入 Google 列表（符合自动发布条件，用户决定隔离）",
+      "held_reason": "未暂扣：符合自动发布条件",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 239,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,ehg-youtube.hitbox.com",
+      "decision": "quarantined",
+      "reason": "Adobe（hitbox）统计域名，不是 Google 的域名，不应进入 Google 列表（符合自动发布条件，用户决定隔离）",
+      "held_reason": "未暂扣：符合自动发布条件",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 241,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,googleseo.life",
+      "decision": "quarantined",
+      "reason": "非 Google 域名，不是 Google 的域名，不应进入 Google 列表（符合自动发布条件，用户决定隔离）",
+      "held_reason": "未暂扣：符合自动发布条件",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 260,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,m-78.jp",
+      "decision": "quarantined",
+      "reason": "圆谷制作（奥特曼），不是 Google 的域名，不应进入 Google 列表（符合自动发布条件，用户决定隔离）",
+      "held_reason": "未暂扣：符合自动发布条件",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 274,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,nichibenren.or.jp",
+      "decision": "quarantined",
+      "reason": "日本律师联合会，不是 Google 的域名，不应进入 Google 列表（符合自动发布条件，用户决定隔离）",
+      "held_reason": "未暂扣：符合自动发布条件",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 285,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,nicorette.co.kr",
+      "decision": "quarantined",
+      "reason": "韩国力克雷（尼古丁戒烟产品）网站，不是 Google 的域名，不应进入 Google 列表（符合自动发布条件，用户决定隔离）",
+      "held_reason": "未暂扣：符合自动发布条件",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 286,
             "section": "## >> google-ads"
           }
         ]

@@ -4,7 +4,7 @@
 # SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
 # DOMAIN: 245
 # DOMAIN-KEYWORD: 6
-# DOMAIN-SUFFIX: 909
+# DOMAIN-SUFFIX: 957
 # IP-CIDR: 2
 # PROCESS-NAME: 5
 
@@ -266,22 +266,29 @@ DOMAIN-SUFFIX,265.com
 DOMAIN-SUFFIX,2mdn-cn.net
 DOMAIN-SUFFIX,2mdn.net
 DOMAIN-SUFFIX,466453.com
+DOMAIN-SUFFIX,a.admob.com
 DOMAIN-SUFFIX,abc.xyz
 DOMAIN-SUFFIX,actifio.com
+DOMAIN-SUFFIX,ad.doubleclick.net
 DOMAIN-SUFFIX,adgoogle.net
 DOMAIN-SUFFIX,admeld.com
 DOMAIN-SUFFIX,admob-cn.com
 DOMAIN-SUFFIX,admob.com
+DOMAIN-SUFFIX,ads.google.com
+DOMAIN-SUFFIX,adscaspion.appspot.com
 DOMAIN-SUFFIX,adsense.com
 DOMAIN-SUFFIX,adsensecustomsearchads.com
 DOMAIN-SUFFIX,adsenseformobileapps.com
 DOMAIN-SUFFIX,adservice.google.com
+DOMAIN-SUFFIX,adservice.google.com.hk
 DOMAIN-SUFFIX,adtrafficquality.google
+DOMAIN-SUFFIX,advancedtracker.appspot.com
 DOMAIN-SUFFIX,advertisercommunity.com
 DOMAIN-SUFFIX,advertiserscommunity.com
 DOMAIN-SUFFIX,adwords-community.com
 DOMAIN-SUFFIX,adwords.com
 DOMAIN-SUFFIX,adwordsexpress.com
+DOMAIN-SUFFIX,afd.l.google.com
 DOMAIN-SUFFIX,ai.studio
 DOMAIN-SUFFIX,aicode.googleapis.com
 DOMAIN-SUFFIX,aida.googleapis.com
@@ -292,6 +299,8 @@ DOMAIN-SUFFIX,ampproject.com
 DOMAIN-SUFFIX,ampproject.net
 DOMAIN-SUFFIX,ampproject.org
 DOMAIN-SUFFIX,analytics-alv.google.com
+DOMAIN-SUFFIX,analytics.admob.com
+DOMAIN-SUFFIX,analytics.google.com
 DOMAIN-SUFFIX,android
 DOMAIN-SUFFIX,android.com
 DOMAIN-SUFFIX,androidify.com
@@ -300,6 +309,7 @@ DOMAIN-SUFFIX,angulardart.org
 DOMAIN-SUFFIX,antigravity-unleash.goog
 DOMAIN-SUFFIX,antigravity.google
 DOMAIN-SUFFIX,antigravity.google.com
+DOMAIN-SUFFIX,api.admob.com
 DOMAIN-SUFFIX,api.ai
 DOMAIN-SUFFIX,apigee.com
 DOMAIN-SUFFIX,app-ads-services.com
@@ -318,6 +328,7 @@ DOMAIN-SUFFIX,area120.com
 DOMAIN-SUFFIX,asp-cc.com
 DOMAIN-SUFFIX,autodraw.com
 DOMAIN-SUFFIX,avail.googleflights.net
+DOMAIN-SUFFIX,badad.googleplex.com
 DOMAIN-SUFFIX,bandpage.com
 DOMAIN-SUFFIX,bard.google.com
 DOMAIN-SUFFIX,baselinestudy.com
@@ -329,11 +340,14 @@ DOMAIN-SUFFIX,beacons.gvt2.com
 DOMAIN-SUFFIX,beacons2.gvt2.com
 DOMAIN-SUFFIX,beacons3.gvt2.com
 DOMAIN-SUFFIX,beatthatquote.com
+DOMAIN-SUFFIX,bitdash-reporting.appspot.com
+DOMAIN-SUFFIX,blaaaa12.googlecode.com
 DOMAIN-SUFFIX,blink.org
 DOMAIN-SUFFIX,blog.google
 DOMAIN-SUFFIX,blogblog.com
 DOMAIN-SUFFIX,blogger.com
 DOMAIN-SUFFIX,blogger.googleusercontent.com
+DOMAIN-SUFFIX,bloggergreetbox.googlecode.com
 DOMAIN-SUFFIX,blogspot.ae
 DOMAIN-SUFFIX,blogspot.al
 DOMAIN-SUFFIX,blogspot.am
@@ -496,8 +510,10 @@ DOMAIN-SUFFIX,doubleclick.cn
 DOMAIN-SUFFIX,doubleclick.com
 DOMAIN-SUFFIX,doubleclick.ne.jp
 DOMAIN-SUFFIX,doubleclick.net
+DOMAIN-SUFFIX,doubleclickbygoogle.com
 DOMAIN-SUFFIX,download.mlcc.google.com
 DOMAIN-SUFFIX,download.tensorflow.google.com
+DOMAIN-SUFFIX,e.admob.com
 DOMAIN-SUFFIX,episodic.com
 DOMAIN-SUFFIX,fastlane.ci
 DOMAIN-SUFFIX,fastlane.tools
@@ -512,6 +528,7 @@ DOMAIN-SUFFIX,firebase.google.com
 DOMAIN-SUFFIX,firebase.io
 DOMAIN-SUFFIX,firebaseapp.com
 DOMAIN-SUFFIX,firebaseio.com
+DOMAIN-SUFFIX,firebaselogging-pa.googleapis.com
 DOMAIN-SUFFIX,fitbit.com
 DOMAIN-SUFFIX,flow.google
 DOMAIN-SUFFIX,flow.google.com
@@ -521,6 +538,7 @@ DOMAIN-SUFFIX,fontfiles.googleapis.com
 DOMAIN-SUFFIX,fonts.googleapis.com
 DOMAIN-SUFFIX,fonts.gstatic.com
 DOMAIN-SUFFIX,foofle.com
+DOMAIN-SUFFIX,footprints-pa.googleapis.com
 DOMAIN-SUFFIX,froogle.com
 DOMAIN-SUFFIX,fuchsia.dev
 DOMAIN-SUFFIX,g-tun.com
@@ -544,6 +562,7 @@ DOMAIN-SUFFIX,gemini.gstatic.com
 DOMAIN-SUFFIX,gemma.ai
 DOMAIN-SUFFIX,generativeai.google
 DOMAIN-SUFFIX,generativelanguage.googleapis.com
+DOMAIN-SUFFIX,geotargetly-1a441.appspot.com
 DOMAIN-SUFFIX,gerritcodereview.com
 DOMAIN-SUFFIX,get.app
 DOMAIN-SUFFIX,get.dev
@@ -556,6 +575,7 @@ DOMAIN-SUFFIX,getmdl.io
 DOMAIN-SUFFIX,getoutline.org
 DOMAIN-SUFFIX,ggoogle.com
 DOMAIN-SUFFIX,gipscorp.com
+DOMAIN-SUFFIX,githubbadge.appspot.com
 DOMAIN-SUFFIX,gkecnapps.cn
 DOMAIN-SUFFIX,gle
 DOMAIN-SUFFIX,globaledu.org
@@ -840,6 +860,7 @@ DOMAIN-SUFFIX,googlezip.net
 DOMAIN-SUFFIX,googlr.com
 DOMAIN-SUFFIX,goolge.com
 DOMAIN-SUFFIX,gooogle.com
+DOMAIN-SUFFIX,gplusapi.appspot.com
 DOMAIN-SUFFIX,gridaware.app
 DOMAIN-SUFFIX,gsrc.io
 DOMAIN-SUFFIX,gstatic-cn.com
@@ -849,6 +870,7 @@ DOMAIN-SUFFIX,gstaticadssl.l.google.com
 DOMAIN-SUFFIX,gstaticcnapps.cn
 DOMAIN-SUFFIX,gsuite.com
 DOMAIN-SUFFIX,gtm.oasisfeng.com
+DOMAIN-SUFFIX,gu-pix.appspot.com
 DOMAIN-SUFFIX,guge
 DOMAIN-SUFFIX,gv.com
 DOMAIN-SUFFIX,gvt0.com
@@ -866,6 +888,7 @@ DOMAIN-SUFFIX,hdrplusdata.org
 DOMAIN-SUFFIX,hey.boo
 DOMAIN-SUFFIX,hey.gle
 DOMAIN-SUFFIX,hindiweb.com
+DOMAIN-SUFFIX,hnbutton.appspot.com
 DOMAIN-SUFFIX,howtogetmo.co.uk
 DOMAIN-SUFFIX,html5rocks.com
 DOMAIN-SUFFIX,hwgo.com
@@ -873,7 +896,9 @@ DOMAIN-SUFFIX,iam.soy
 DOMAIN-SUFFIX,iamremarkable.org
 DOMAIN-SUFFIX,idx.dev
 DOMAIN-SUFFIX,igoogle.com
+DOMAIN-SUFFIX,ima3vpaid.appspot.com
 DOMAIN-SUFFIX,imasdk.googleapis.com
+DOMAIN-SUFFIX,imgpop.googlecode.com
 DOMAIN-SUFFIX,impermium.com
 DOMAIN-SUFFIX,itasoftware.com
 DOMAIN-SUFFIX,j2objc.org
@@ -893,17 +918,24 @@ DOMAIN-SUFFIX,labs.google.com
 DOMAIN-SUFFIX,labstailwind.pa.googleapis.com
 DOMAIN-SUFFIX,lanternal.com
 DOMAIN-SUFFIX,like.com
+DOMAIN-SUFFIX,m.doubleclick.net
 DOMAIN-SUFFIX,madewithcode.com
 DOMAIN-SUFFIX,mail-ads.google.com
 DOMAIN-SUFFIX,makersuite.google.com
 DOMAIN-SUFFIX,marketingplatform.google.com
 DOMAIN-SUFFIX,material.io
 DOMAIN-SUFFIX,mdialog.com
+DOMAIN-SUFFIX,media.admob.com
+DOMAIN-SUFFIX,mediavisor.doubleclick.net
 DOMAIN-SUFFIX,meet.new
+DOMAIN-SUFFIX,metric.gstatic.com
 DOMAIN-SUFFIX,mfg-inspector.com
+DOMAIN-SUFFIX,mm.admob.com
+DOMAIN-SUFFIX,mmv.admob.com
 DOMAIN-SUFFIX,mobileads.google.com
 DOMAIN-SUFFIX,mobileview.page
 DOMAIN-SUFFIX,moodstocks.com
+DOMAIN-SUFFIX,myscoop-tracking.googlecode.com
 DOMAIN-SUFFIX,near.by
 DOMAIN-SUFFIX,nest.com
 DOMAIN-SUFFIX,neverware.com
@@ -930,9 +962,13 @@ DOMAIN-SUFFIX,opensourceinsights.dev
 DOMAIN-SUFFIX,openthread.io
 DOMAIN-SUFFIX,openweave.io
 DOMAIN-SUFFIX,openxla.org
+DOMAIN-SUFFIX,optimizely.appspot.com
 DOMAIN-SUFFIX,orbitera.com
+DOMAIN-SUFFIX,p.admob.com
 DOMAIN-SUFFIX,page.link
 DOMAIN-SUFFIX,pagead-googlehosted.l.google.com
+DOMAIN-SUFFIX,pagead-tpc.l.google.com
+DOMAIN-SUFFIX,pagead.google.com
 DOMAIN-SUFFIX,pagead.l.google.com
 DOMAIN-SUFFIX,pagespeedmobilizer.com
 DOMAIN-SUFFIX,pageview.mobi
@@ -941,11 +977,13 @@ DOMAIN-SUFFIX,partnerad.l.google.com
 DOMAIN-SUFFIX,partylikeits1986.org
 DOMAIN-SUFFIX,paxlicense.org
 DOMAIN-SUFFIX,performanceparameters.googleapis.com
+DOMAIN-SUFFIX,petitionermaster.appspot.com
 DOMAIN-SUFFIX,picasa.com
 DOMAIN-SUFFIX,picasaweb.com
 DOMAIN-SUFFIX,picasaweb.net
 DOMAIN-SUFFIX,picasaweb.org
 DOMAIN-SUFFIX,picnik.com
+DOMAIN-SUFFIX,ping-dot-acp-magento.appspot.com
 DOMAIN-SUFFIX,pittpatt.com
 DOMAIN-SUFFIX,pixate.com
 DOMAIN-SUFFIX,pkg.go.dev
@@ -957,6 +995,7 @@ DOMAIN-SUFFIX,play-lh.googleusercontent.com
 DOMAIN-SUFFIX,play.google.com
 DOMAIN-SUFFIX,play.googleapis.com
 DOMAIN-SUFFIX,plus.codes
+DOMAIN-SUFFIX,plusone.google.com
 DOMAIN-SUFFIX,polymer-project.org
 DOMAIN-SUFFIX,polymerproject.org
 DOMAIN-SUFFIX,postini.com
@@ -974,6 +1013,7 @@ DOMAIN-SUFFIX,qpx.googleflights.net
 DOMAIN-SUFFIX,questvisual.com
 DOMAIN-SUFFIX,quickoffice.com
 DOMAIN-SUFFIX,quiksee.com
+DOMAIN-SUFFIX,r.admob.com
 DOMAIN-SUFFIX,recaptcha-cn.net
 DOMAIN-SUFFIX,recaptcha.net
 DOMAIN-SUFFIX,redhotlabs.com
@@ -988,12 +1028,15 @@ DOMAIN-SUFFIX,redirector.offline-maps.gvt1.com
 DOMAIN-SUFFIX,redirector.snap.gvt1.com
 DOMAIN-SUFFIX,redirector.xn--ngstr-lra8j.com
 DOMAIN-SUFFIX,registry.google
+DOMAIN-SUFFIX,revealads.appspot.com
 DOMAIN-SUFFIX,revolv.com
 DOMAIN-SUFFIX,ridepenguin.com
 DOMAIN-SUFFIX,robinfrontend-pa.googleapis.com
 DOMAIN-SUFFIX,run.app
 DOMAIN-SUFFIX,safebrowsing-cache.google.com
 DOMAIN-SUFFIX,safebrowsing.googleapis.com
+DOMAIN-SUFFIX,salefile.googlecode.com
+DOMAIN-SUFFIX,sales-pop-dot-autoketing-production-sdk.appspot.com
 DOMAIN-SUFFIX,savethedate.foo
 DOMAIN-SUFFIX,saynow.com
 DOMAIN-SUFFIX,schema.org
@@ -1087,6 +1130,8 @@ DOMAIN-SUFFIX,stadia.dev
 DOMAIN-SUFFIX,staging-controlbe.floonet.goog
 DOMAIN-SUFFIX,staging-databe.floonet.goog
 DOMAIN-SUFFIX,staging.databe.floonet.goog
+DOMAIN-SUFFIX,static.doubleclick.net
+DOMAIN-SUFFIX,stats.g.doubleclick.net
 DOMAIN-SUFFIX,stcroixmosquito.com
 DOMAIN-SUFFIX,stcroixmosquitoproject.com
 DOMAIN-SUFFIX,stitch.withgoogle.com
@@ -1096,6 +1141,7 @@ DOMAIN-SUFFIX,stxmosquito.com
 DOMAIN-SUFFIX,stxmosquitoproject.com
 DOMAIN-SUFFIX,stxmosquitoproject.net
 DOMAIN-SUFFIX,stxmosquitoproject.org
+DOMAIN-SUFFIX,suggestqueries.google.com
 DOMAIN-SUFFIX,synergyse.com
 DOMAIN-SUFFIX,tac.googleapis.com
 DOMAIN-SUFFIX,teachparentstech.org
@@ -1110,6 +1156,7 @@ DOMAIN-SUFFIX,thinkwithgoogle.com
 DOMAIN-SUFFIX,tiltbrush.com
 DOMAIN-SUFFIX,tools.google.com
 DOMAIN-SUFFIX,tools.l.google.com
+DOMAIN-SUFFIX,trakksocial.googlecode.com
 DOMAIN-SUFFIX,txcloud.net
 DOMAIN-SUFFIX,txvia.com
 DOMAIN-SUFFIX,unfiltered.news
@@ -1127,6 +1174,7 @@ DOMAIN-SUFFIX,verilylifesciences.com
 DOMAIN-SUFFIX,verilystudyhub.com
 DOMAIN-SUFFIX,verilystudywatch.com
 DOMAIN-SUFFIX,verilystudywatch.org
+DOMAIN-SUFFIX,vkcdnservice.appspot.com
 DOMAIN-SUFFIX,wallet.com
 DOMAIN-SUFFIX,waveprotocol.org
 DOMAIN-SUFFIX,waymo.com
