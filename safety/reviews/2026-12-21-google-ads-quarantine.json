@@ -1,0 +1,759 @@
+{
+  "reviewed_at": "2026-12-21",
+  "baseline_commit": "2b54b79",
+  "summary": "LM-Firefly Google.list 新增 google-ads 分组：被暂扣的 28 条广告/统计规则，以及同一分组中符合自动发布条件但不属于 Google 的 16 个域名，用户决定全部隔离（共 44 条）。",
+  "authorization": "user decision in session on 2026-12-21",
+  "also_seen_in": [
+    "https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/PROXY/Google.yaml"
+  ],
+  "decisions": [
+    {
+      "list": "Google",
+      "rule": "DOMAIN-KEYWORD,googleads",
+      "decision": "quarantined",
+      "reason": "与已发布的 DOMAIN-KEYWORD,google 完全重复，不改变任何分流；关键字规则范围难以控制",
+      "held_reason": "关键字规则需人工审核",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 314,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,ads.gmodules.com",
+      "decision": "quarantined",
+      "reason": "Google 广告/统计域名，已被 Google 列表现有后缀或关键字规则匹配，隔离不改变分流",
+      "held_reason": "命中 Sukka 拒绝列表",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 191,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,ads.google.cn",
+      "decision": "quarantined",
+      "reason": "Google 广告/统计域名，已被 Google 列表现有后缀或关键字规则匹配，隔离不改变分流",
+      "held_reason": "已被其他列表覆盖：China",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 192,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,adsense.google.cn",
+      "decision": "quarantined",
+      "reason": "Google 广告/统计域名，已被 Google 列表现有后缀或关键字规则匹配，隔离不改变分流",
+      "held_reason": "已被其他列表覆盖：China",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 196,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,adservice.google.cn",
+      "decision": "quarantined",
+      "reason": "Google 广告/统计域名，已被 Google 列表现有后缀或关键字规则匹配，隔离不改变分流",
+      "held_reason": "已被其他列表覆盖：China",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 197,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,afs.googlesyndication.com",
+      "decision": "quarantined",
+      "reason": "Google 广告/统计域名，已被 Google 列表现有后缀或关键字规则匹配，隔离不改变分流",
+      "held_reason": "命中 Sukka 拒绝列表",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 203,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,amp-error-reporting.appspot.com",
+      "decision": "quarantined",
+      "reason": "Google 广告/统计域名，已被 Google 列表现有后缀或关键字规则匹配，隔离不改变分流",
+      "held_reason": "命中 Sukka 拒绝列表",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 204,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,attributiontrackingga.googlecode.com",
+      "decision": "quarantined",
+      "reason": "Google 广告/统计域名，已被 Google 列表现有后缀或关键字规则匹配，隔离不改变分流",
+      "held_reason": "命中 Sukka 拒绝列表",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 213,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,axislogger.appspot.com",
+      "decision": "quarantined",
+      "reason": "Google 广告/统计域名，已被 Google 列表现有后缀或关键字规则匹配，隔离不改变分流",
+      "held_reason": "命中 Sukka 拒绝列表",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 214,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,caspionlog.appspot.com",
+      "decision": "quarantined",
+      "reason": "Google 广告/统计域名，已被 Google 列表现有后缀或关键字规则匹配，隔离不改变分流",
+      "held_reason": "命中 Sukka 拒绝列表",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 221,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,clouderrorreporting.googleapis.com",
+      "decision": "quarantined",
+      "reason": "Google 广告/统计域名，已被 Google 列表现有后缀或关键字规则匹配，隔离不改变分流",
+      "held_reason": "命中 Sukka 拒绝列表",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 223,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,csp-collector.appspot.com",
+      "decision": "quarantined",
+      "reason": "Google 广告/统计域名，已被 Google 列表现有后缀或关键字规则匹配，隔离不改变分流",
+      "held_reason": "命中 Sukka 拒绝列表",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 227,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,event-reporting-dot-webylytics.appspot.com",
+      "decision": "quarantined",
+      "reason": "Google 广告/统计域名，已被 Google 列表现有后缀或关键字规则匹配，隔离不改变分流",
+      "held_reason": "命中 Sukka 拒绝列表",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 242,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,fcmatch.youtube.com",
+      "decision": "quarantined",
+      "reason": "YouTube 广告匹配域名，已由 YouTube 列表覆盖；命中 Sukka 拒绝列表",
+      "held_reason": "命中 Sukka 拒绝列表",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 244,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,firebaselogging.googleapis.com",
+      "decision": "quarantined",
+      "reason": "Google 广告/统计域名，已被 Google 列表现有后缀或关键字规则匹配，隔离不改变分流",
+      "held_reason": "命中 Sukka 拒绝列表",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 246,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,fourmtagservices.appspot.com",
+      "decision": "quarantined",
+      "reason": "Google 广告/统计域名，已被 Google 列表现有后缀或关键字规则匹配，隔离不改变分流",
+      "held_reason": "命中 Sukka 拒绝列表",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 248,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,ga-beacon.appspot.com",
+      "decision": "quarantined",
+      "reason": "Google 广告/统计域名，已被 Google 列表现有后缀或关键字规则匹配，隔离不改变分流",
+      "held_reason": "命中 Sukka 拒绝列表",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 249,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,googleapi.club",
+      "decision": "quarantined",
+      "reason": "第三方统计或非 Google 域名（或已由 YouTube 覆盖），不应进入 Google 列表；命中 Sukka 拒绝列表",
+      "held_reason": "命中 Sukka 拒绝列表",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 257,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,green-griffin-860.appspot.com",
+      "decision": "quarantined",
+      "reason": "Google 广告/统计域名，已被 Google 列表现有后缀或关键字规则匹配，隔离不改变分流",
+      "held_reason": "命中 Sukka 拒绝列表",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 266,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,javascriptcounter.appspot.com",
+      "decision": "quarantined",
+      "reason": "Google 广告/统计域名，已被 Google 列表现有后缀或关键字规则匹配，隔离不改变分流",
+      "held_reason": "命中 Sukka 拒绝列表",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 272,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,literally-analytics.appspot.com",
+      "decision": "quarantined",
+      "reason": "Google 广告/统计域名，已被 Google 列表现有后缀或关键字规则匹配，隔离不改变分流",
+      "held_reason": "命中 Sukka 拒绝列表",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 273,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,pagead2.googleadservices.com",
+      "decision": "quarantined",
+      "reason": "Google 广告/统计域名，已被 Google 列表现有后缀或关键字规则匹配，隔离不改变分流",
+      "held_reason": "命中 Sukka 拒绝列表",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 292,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,pagead2.googlesyndication.com",
+      "decision": "quarantined",
+      "reason": "Google 广告/统计域名，已被 Google 列表现有后缀或关键字规则匹配，隔离不改变分流",
+      "held_reason": "命中 Sukka 拒绝列表",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 293,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,qubitanalytics.appspot.com",
+      "decision": "quarantined",
+      "reason": "Google 广告/统计域名，已被 Google 列表现有后缀或关键字规则匹配，隔离不改变分流",
+      "held_reason": "命中 Sukka 拒绝列表",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 298,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,ssl-youtube.2cnt.net",
+      "decision": "quarantined",
+      "reason": "第三方统计或非 Google 域名（或已由 YouTube 覆盖），不应进入 Google 列表；命中 Sukka 拒绝列表",
+      "held_reason": "命中 Sukka 拒绝列表",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 304,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,video-stats.video.google.com",
+      "decision": "quarantined",
+      "reason": "Google 广告/统计域名，已被 Google 列表现有后缀或关键字规则匹配，隔离不改变分流",
+      "held_reason": "已被其他列表覆盖：YouTube",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 309,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,youtube.112.2o7.net",
+      "decision": "quarantined",
+      "reason": "第三方统计或非 Google 域名（或已由 YouTube 覆盖），不应进入 Google 列表；命中 Sukka 拒绝列表",
+      "held_reason": "命中 Sukka 拒绝列表",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 312,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,youtube.2cnt.net",
+      "decision": "quarantined",
+      "reason": "第三方统计或非 Google 域名（或已由 YouTube 覆盖），不应进入 Google 列表；命中 Sukka 拒绝列表",
+      "held_reason": "命中 Sukka 拒绝列表",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 313,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,azabu-u.ac.jp",
+      "decision": "quarantined",
+      "reason": "麻布大学，不是 Google 的域名，不应进入 Google 列表（符合自动发布条件，用户决定隔离）",
+      "held_reason": "未暂扣：符合自动发布条件",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 215,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,couchcoaster.jp",
+      "decision": "quarantined",
+      "reason": "日本网站，不是 Google 的域名，不应进入 Google 列表（符合自动发布条件，用户决定隔离）",
+      "held_reason": "未暂扣：符合自动发布条件",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 224,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,delivery.dmkt-sp.jp",
+      "decision": "quarantined",
+      "reason": "NTT docomo 相关投放域名，不是 Google 的域名，不应进入 Google 列表（符合自动发布条件，用户决定隔离）",
+      "held_reason": "未暂扣：符合自动发布条件",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 228,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,doubleclick-net.com",
+      "decision": "quarantined",
+      "reason": "仿冒 DoubleClick 的域名，不是 Google 的域名，不应进入 Google 列表（符合自动发布条件，用户决定隔离）",
+      "held_reason": "未暂扣：符合自动发布条件",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 229,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,doubleclick1.xyz",
+      "decision": "quarantined",
+      "reason": "仿冒 DoubleClick 的域名，不是 Google 的域名，不应进入 Google 列表（符合自动发布条件，用户决定隔离）",
+      "held_reason": "未暂扣：符合自动发布条件",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 232,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,doubleclick2.xyz",
+      "decision": "quarantined",
+      "reason": "仿冒 DoubleClick 的域名，不是 Google 的域名，不应进入 Google 列表（符合自动发布条件，用户决定隔离）",
+      "held_reason": "未暂扣：符合自动发布条件",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 233,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,doubleclick3.xyz",
+      "decision": "quarantined",
+      "reason": "仿冒 DoubleClick 的域名，不是 Google 的域名，不应进入 Google 列表（符合自动发布条件，用户决定隔离）",
+      "held_reason": "未暂扣：符合自动发布条件",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 234,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,doubleclick4.xyz",
+      "decision": "quarantined",
+      "reason": "仿冒 DoubleClick 的域名，不是 Google 的域名，不应进入 Google 列表（符合自动发布条件，用户决定隔离）",
+      "held_reason": "未暂扣：符合自动发布条件",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 235,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,doubleclick5.xyz",
+      "decision": "quarantined",
+      "reason": "仿冒 DoubleClick 的域名，不是 Google 的域名，不应进入 Google 列表（符合自动发布条件，用户决定隔离）",
+      "held_reason": "未暂扣：符合自动发布条件",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 236,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,doubleclick6.xyz",
+      "decision": "quarantined",
+      "reason": "仿冒 DoubleClick 的域名，不是 Google 的域名，不应进入 Google 列表（符合自动发布条件，用户决定隔离）",
+      "held_reason": "未暂扣：符合自动发布条件",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 237,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,doubleclicks.me",
+      "decision": "quarantined",
+      "reason": "仿冒 DoubleClick 的域名，不是 Google 的域名，不应进入 Google 列表（符合自动发布条件，用户决定隔离）",
+      "held_reason": "未暂扣：符合自动发布条件",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 239,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,ehg-youtube.hitbox.com",
+      "decision": "quarantined",
+      "reason": "Adobe（hitbox）统计域名，不是 Google 的域名，不应进入 Google 列表（符合自动发布条件，用户决定隔离）",
+      "held_reason": "未暂扣：符合自动发布条件",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 241,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,googleseo.life",
+      "decision": "quarantined",
+      "reason": "非 Google 域名，不是 Google 的域名，不应进入 Google 列表（符合自动发布条件，用户决定隔离）",
+      "held_reason": "未暂扣：符合自动发布条件",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 260,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,m-78.jp",
+      "decision": "quarantined",
+      "reason": "圆谷制作（奥特曼），不是 Google 的域名，不应进入 Google 列表（符合自动发布条件，用户决定隔离）",
+      "held_reason": "未暂扣：符合自动发布条件",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 274,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,nichibenren.or.jp",
+      "decision": "quarantined",
+      "reason": "日本律师联合会，不是 Google 的域名，不应进入 Google 列表（符合自动发布条件，用户决定隔离）",
+      "held_reason": "未暂扣：符合自动发布条件",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 285,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,nicorette.co.kr",
+      "decision": "quarantined",
+      "reason": "韩国力克雷（尼古丁戒烟产品）网站，不是 Google 的域名，不应进入 Google 列表（符合自动发布条件，用户决定隔离）",
+      "held_reason": "未暂扣：符合自动发布条件",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Google.list",
+            "sha256": "63d6d43c947e639f4ca54ef4ff0ecda7a00676032433825c4c9069e11ff7eeea",
+            "line": 286,
+            "section": "## >> google-ads"
+          }
+        ]
+      }
+    }
+  ]
+}
