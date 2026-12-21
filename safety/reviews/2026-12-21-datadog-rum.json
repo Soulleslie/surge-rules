@@ -1,0 +1,52 @@
+{
+  "reviewed_at": "2026-12-21",
+  "baseline_commit": "68af841",
+  "summary": "VPSDance 新增 Datadog RUM 上报域名，因命中 Sukka 拒绝列表被暂扣；用户批准加入 OpenAI 和 GlobalAI。",
+  "authorization": "user decision in session on 2026-12-21",
+  "decisions": [
+    {
+      "list": "OpenAI",
+      "rule": "DOMAIN,rum.browser-intake-datadoghq.com",
+      "decision": "user-approved",
+      "reason": "Datadog 前端监控（RUM）上报地址；上级域名 DOMAIN,browser-intake-datadoghq.com 已批准并在本列表中，用途相同",
+      "held_reason": "命中 Sukka 拒绝列表",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/openai.list",
+            "sha256": "2a3ec44faabefd9e62d9f9b3b248da4944edaa25617bf3c15f7446b6e646e2e4",
+            "line": 56
+          }
+        ],
+        "sukka_reject": {
+          "url": "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/domainset/reject.conf",
+          "sha256": "6889c2fb6a31da11842806c503f6bd347623b7a288672ed39c6eabb463264063",
+          "line": 133454,
+          "match": ".browser-intake-datadoghq.com"
+        }
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,rum.browser-intake-datadoghq.com",
+      "decision": "user-approved",
+      "reason": "Datadog 前端监控（RUM）上报地址；上级域名 DOMAIN,browser-intake-datadoghq.com 已批准并在本列表中，用途相同",
+      "held_reason": "命中 Sukka 拒绝列表",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "406343b82c5dd5b2a1394cb12c1035f4fb8a22c4fcb0746ca78fb4060dbcd389",
+            "line": 614
+          }
+        ],
+        "sukka_reject": {
+          "url": "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/domainset/reject.conf",
+          "sha256": "6889c2fb6a31da11842806c503f6bd347623b7a288672ed39c6eabb463264063",
+          "line": 133454,
+          "match": ".browser-intake-datadoghq.com"
+        }
+      }
+    }
+  ]
+}
