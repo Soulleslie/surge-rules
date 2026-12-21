@@ -64,7 +64,7 @@ A failure in one list keeps all of its old outputs, and the other lists still up
   - Lists with `skip_new_covered` / `skip_new_rejected` (Global only) leave such new domain rules out (`skipped_new_rules`) instead of blocking.
   - Known exclusions are quarantined.
   - Rules missing from the sources are dropped, unless a pinned review approved them for that list by name (`protected`).
-  - At least 90% of the published list, minus config exclusions, must remain (`minimum_retained_fraction`).
+  - At least 90% of the published list, minus config exclusions and quarantined rules, must remain (`minimum_retained_fraction`). Quarantining a rule is how the user deliberately removes it when the source drops it.
   - The header has no timestamp, so an unchanged list produces no commit.
 - Rule identity includes the type and `no-resolve`. Approval is per list.
 - `clean_trusted()` handles a list with `trusted_upstream` in `policy.json`. Currently that is only China, authorized by the user on 2026-12-01; see `safety/reviews/2026-12-01-china-trusted-upstream.json`.
