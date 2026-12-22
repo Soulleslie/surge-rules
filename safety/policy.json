@@ -207,8 +207,8 @@
     },
     "GlobalAI": {
       "path": "safety/approved/GlobalAI.list",
-      "sha256": "989a32e0060c20f7fca8cfb2e4a29c3e0f7ac9d1d46137fde1f502a513b077e4",
-      "count": 505,
+      "sha256": "e45f4b6cc5f6a1b8158d0e99cc057d6cfc8f3751807b3d30622253b987a4b84c",
+      "count": 526,
       "excluded": {
         "path": "safety/quarantine/GlobalAI.list",
         "sha256": "15f23bcf08162f3697829b28f8aa17d70a09687fe13617fb05d0984bf02da26a",
@@ -422,6 +422,12 @@
       "path": "safety/reviews/2026-12-21-datadog-rum.json",
       "sha256": "ca20b5e7826371a31d18382c4aa912926489271e9db33aad4ee66880e1ff7e03",
       "approved": 2,
+      "quarantined": 0
+    },
+    {
+      "path": "safety/reviews/2026-12-22-globalai-speech-dreamina.json",
+      "sha256": "5b9af6af79c2a6d805eaaabc1492b0084b977e4b7a7e073e41f9110951d0dca3",
+      "approved": 21,
       "quarantined": 0
     }
   ]

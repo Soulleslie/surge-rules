@@ -1,0 +1,345 @@
+{
+  "reviewed_at": "2026-12-22",
+  "baseline_commit": "9c9924d",
+  "summary": "VPSDance 新增 AI 语音、视频服务；GlobalAI 21 条因与 Google、Microsoft、GlobalMedia 重叠被暂扣，用户全部批准。",
+  "authorization": "user decision in session on 2026-12-22",
+  "sukka_reject_check": "no match (held only for overlap)",
+  "decisions": [
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,aisandbox-pa-webchannel.clients6.google.com",
+      "decision": "user-approved",
+      "reason": "Google AI Sandbox 长连接通道，与已收录的 aisandbox-pa.googleapis.com 同类",
+      "held_reason": "已被其他列表覆盖：Google",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "d0f046a063e1d4232ba9b9d0a98fb9ee0bae4f63535884224f39ac144bcadea4",
+            "line": 433
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,asia-northeast1-texttospeech.googleapis.com",
+      "decision": "user-approved",
+      "reason": "Google Cloud 语音合成接口（VPSDance Google Cloud Text-to-Speech 分组）",
+      "held_reason": "已被其他列表覆盖：Google",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "d0f046a063e1d4232ba9b9d0a98fb9ee0bae4f63535884224f39ac144bcadea4",
+            "line": 502
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,asia-southeast1-texttospeech.googleapis.com",
+      "decision": "user-approved",
+      "reason": "Google Cloud 语音合成接口（VPSDance Google Cloud Text-to-Speech 分组）",
+      "held_reason": "已被其他列表覆盖：Google",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "d0f046a063e1d4232ba9b9d0a98fb9ee0bae4f63535884224f39ac144bcadea4",
+            "line": 503
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,content-texttospeech.googleapis.com",
+      "decision": "user-approved",
+      "reason": "Google Cloud 语音合成接口（VPSDance Google Cloud Text-to-Speech 分组）",
+      "held_reason": "已被其他列表覆盖：Google",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "d0f046a063e1d4232ba9b9d0a98fb9ee0bae4f63535884224f39ac144bcadea4",
+            "line": 504
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,content-texttospeech.mtls.googleapis.com",
+      "decision": "user-approved",
+      "reason": "Google Cloud 语音合成接口（VPSDance Google Cloud Text-to-Speech 分组）",
+      "held_reason": "已被其他列表覆盖：Google",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "d0f046a063e1d4232ba9b9d0a98fb9ee0bae4f63535884224f39ac144bcadea4",
+            "line": 505
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,eu-texttospeech.googleapis.com",
+      "decision": "user-approved",
+      "reason": "Google Cloud 语音合成接口（VPSDance Google Cloud Text-to-Speech 分组）",
+      "held_reason": "已被其他列表覆盖：Google",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "d0f046a063e1d4232ba9b9d0a98fb9ee0bae4f63535884224f39ac144bcadea4",
+            "line": 506
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,europe-west2-texttospeech.googleapis.com",
+      "decision": "user-approved",
+      "reason": "Google Cloud 语音合成接口（VPSDance Google Cloud Text-to-Speech 分组）",
+      "held_reason": "已被其他列表覆盖：Google",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "d0f046a063e1d4232ba9b9d0a98fb9ee0bae4f63535884224f39ac144bcadea4",
+            "line": 507
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,labs.google",
+      "decision": "user-approved",
+      "reason": "Google Flow；GlobalAI 已有同名 DOMAIN-SUFFIX 规则，分流不变",
+      "held_reason": "已被其他列表覆盖：Google",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "d0f046a063e1d4232ba9b9d0a98fb9ee0bae4f63535884224f39ac144bcadea4",
+            "line": 499
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,northamerica-northeast1-texttospeech.googleapis.com",
+      "decision": "user-approved",
+      "reason": "Google Cloud 语音合成接口（VPSDance Google Cloud Text-to-Speech 分组）",
+      "held_reason": "已被其他列表覆盖：Google",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "d0f046a063e1d4232ba9b9d0a98fb9ee0bae4f63535884224f39ac144bcadea4",
+            "line": 508
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,p16-dreamina-sign-sg.ibyteimg.com",
+      "decision": "user-approved",
+      "reason": "Dreamina 图片资源（VPSDance Dreamina / Resources 分组）",
+      "held_reason": "已被其他列表覆盖：GlobalMedia",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "d0f046a063e1d4232ba9b9d0a98fb9ee0bae4f63535884224f39ac144bcadea4",
+            "line": 384
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,p16-seeyou-sg.ibyteimg.com",
+      "decision": "user-approved",
+      "reason": "Dreamina 图片资源（VPSDance Dreamina / Resources 分组）",
+      "held_reason": "已被其他列表覆盖：GlobalMedia",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "d0f046a063e1d4232ba9b9d0a98fb9ee0bae4f63535884224f39ac144bcadea4",
+            "line": 385
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,p19-dreamina-sign-sg.ibyteimg.com",
+      "decision": "user-approved",
+      "reason": "Dreamina 图片资源（VPSDance Dreamina / Resources 分组）",
+      "held_reason": "已被其他列表覆盖：GlobalMedia",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "d0f046a063e1d4232ba9b9d0a98fb9ee0bae4f63535884224f39ac144bcadea4",
+            "line": 386
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,speech.microsoft.com",
+      "decision": "user-approved",
+      "reason": "Azure 语音服务（VPSDance Azure Speech 分组）",
+      "held_reason": "已被其他列表覆盖：Microsoft",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "d0f046a063e1d4232ba9b9d0a98fb9ee0bae4f63535884224f39ac144bcadea4",
+            "line": 152
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,texttospeech.googleapis.com",
+      "decision": "user-approved",
+      "reason": "Google Cloud 语音合成接口（VPSDance Google Cloud Text-to-Speech 分组）",
+      "held_reason": "已被其他列表覆盖：Google",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "d0f046a063e1d4232ba9b9d0a98fb9ee0bae4f63535884224f39ac144bcadea4",
+            "line": 509
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,texttospeech.mtls.googleapis.com",
+      "decision": "user-approved",
+      "reason": "Google Cloud 语音合成接口（VPSDance Google Cloud Text-to-Speech 分组）",
+      "held_reason": "已被其他列表覆盖：Google",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "d0f046a063e1d4232ba9b9d0a98fb9ee0bae4f63535884224f39ac144bcadea4",
+            "line": 510
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,us-central1-speechifymobile.cloudfunctions.net",
+      "decision": "user-approved",
+      "reason": "Speechify 朗读接口（VPSDance Speechify / Reader 分组）",
+      "held_reason": "已被其他列表覆盖：Google",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "d0f046a063e1d4232ba9b9d0a98fb9ee0bae4f63535884224f39ac144bcadea4",
+            "line": 942
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,us-central1-texttospeech.googleapis.com",
+      "decision": "user-approved",
+      "reason": "Google Cloud 语音合成接口（VPSDance Google Cloud Text-to-Speech 分组）",
+      "held_reason": "已被其他列表覆盖：Google",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "d0f046a063e1d4232ba9b9d0a98fb9ee0bae4f63535884224f39ac144bcadea4",
+            "line": 511
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,us-texttospeech.googleapis.com",
+      "decision": "user-approved",
+      "reason": "Google Cloud 语音合成接口（VPSDance Google Cloud Text-to-Speech 分组）",
+      "held_reason": "已被其他列表覆盖：Google",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "d0f046a063e1d4232ba9b9d0a98fb9ee0bae4f63535884224f39ac144bcadea4",
+            "line": 512
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN-SUFFIX,customvoice.api.speech.microsoft.com",
+      "decision": "user-approved",
+      "reason": "Azure 语音服务（VPSDance Azure Speech 分组）",
+      "held_reason": "已被其他列表覆盖：Microsoft",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "d0f046a063e1d4232ba9b9d0a98fb9ee0bae4f63535884224f39ac144bcadea4",
+            "line": 155
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN-SUFFIX,tts.speech.microsoft.com",
+      "decision": "user-approved",
+      "reason": "Azure 语音服务（VPSDance Azure Speech 分组）",
+      "held_reason": "已被其他列表覆盖：Microsoft",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "d0f046a063e1d4232ba9b9d0a98fb9ee0bae4f63535884224f39ac144bcadea4",
+            "line": 157
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN-SUFFIX,voice.speech.microsoft.com",
+      "decision": "user-approved",
+      "reason": "Azure 语音服务（VPSDance Azure Speech 分组）",
+      "held_reason": "已被其他列表覆盖：Microsoft",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "d0f046a063e1d4232ba9b9d0a98fb9ee0bae4f63535884224f39ac144bcadea4",
+            "line": 158
+          }
+        ]
+      }
+    }
+  ]
+}

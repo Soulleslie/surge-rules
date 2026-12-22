@@ -6,6 +6,7 @@ DOMAIN,aicode.clients6.google.com
 DOMAIN,aicode.googleapis.com
 DOMAIN,aida.googleapis.com
 DOMAIN,aidemos.meta.com
+DOMAIN,aisandbox-pa-webchannel.clients6.google.com
 DOMAIN,aisandbox-pa.googleapis.com
 DOMAIN,alkalicore-pa.clients.google.com
 DOMAIN,alkalicore-pa.clients6.google.com
@@ -28,6 +29,8 @@ DOMAIN,appsgenaiserver-pa.clients.google.com
 DOMAIN,appsgenaiserver-pa.clients6.google.com
 DOMAIN,appsgenaiserver-pa.googleapis.com
 DOMAIN,ark.cn-beijing.volces.com
+DOMAIN,asia-northeast1-texttospeech.googleapis.com
+DOMAIN,asia-southeast1-texttospeech.googleapis.com
 DOMAIN,assets.msn.com
 DOMAIN,aws-language-servers.us-east-1.amazonaws.com
 DOMAIN,aws-toolkit-language-servers.amazonaws.com
@@ -46,6 +49,8 @@ DOMAIN,cloudaicompanion.googleapis.com
 DOMAIN,cloudcode-pa.googleapis.com
 DOMAIN,codewhisperer.us-east-1.amazonaws.com
 DOMAIN,cognito-identity.us-east-1.amazonaws.com
+DOMAIN,content-texttospeech.googleapis.com
+DOMAIN,content-texttospeech.mtls.googleapis.com
 DOMAIN,copilot-proxy.githubusercontent.com
 DOMAIN,copilot-reports.github.com
 DOMAIN,copilot-telemetry-service.githubusercontent.com
@@ -59,6 +64,8 @@ DOMAIN,default.exp-tas.com
 DOMAIN,developer.meta.com
 DOMAIN,edgeservices.bing.com
 DOMAIN,ernie.baidu.com
+DOMAIN,eu-texttospeech.googleapis.com
+DOMAIN,europe-west2-texttospeech.googleapis.com
 DOMAIN,gateway.ai.cloudflare.com
 DOMAIN,gateway.bingviz.microsoft.net
 DOMAIN,gateway.bingviz.microsoftapp.net
@@ -71,8 +78,10 @@ DOMAIN,idetoolkits.amazonwebservices.com
 DOMAIN,in.appcenter.ms
 DOMAIN,js.stripe.com
 DOMAIN,jules.google.com
+DOMAIN,labs.google
 DOMAIN,llama.developer.meta.com
 DOMAIN,location.microsoft.com
+DOMAIN,northamerica-northeast1-texttospeech.googleapis.com
 DOMAIN,notebooklm-pa.googleapis.com
 DOMAIN,notebooklm.googleapis.com
 DOMAIN,o207216.ingest.sentry.io
@@ -88,6 +97,9 @@ DOMAIN,openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net
 DOMAIN,openaicom.imgix.net
 DOMAIN,openaicomproductionae4b.blob.core.windows.net
 DOMAIN,origin-tracker.githubusercontent.com
+DOMAIN,p16-dreamina-sign-sg.ibyteimg.com
+DOMAIN,p16-seeyou-sg.ibyteimg.com
+DOMAIN,p19-dreamina-sign-sg.ibyteimg.com
 DOMAIN,ppl-ai-file-upload.s3.amazonaws.com
 DOMAIN,pplx-res.cloudinary.com
 DOMAIN,production-copilot-host-austriaeast.webpubsub.azure.com
@@ -105,9 +117,15 @@ DOMAIN,robinfrontend-pa.googleapis.com
 DOMAIN,rum.browser-intake-datadoghq.com
 DOMAIN,self.events.data.microsoft.com
 DOMAIN,servd-anthropic-website.b-cdn.net
+DOMAIN,speech.microsoft.com
 DOMAIN,static.cloudflareinsights.com
 DOMAIN,storage.googleapis.com
 DOMAIN,sydney.bing.com
+DOMAIN,texttospeech.googleapis.com
+DOMAIN,texttospeech.mtls.googleapis.com
+DOMAIN,us-central1-speechifymobile.cloudfunctions.net
+DOMAIN,us-central1-texttospeech.googleapis.com
+DOMAIN,us-texttospeech.googleapis.com
 DOMAIN,webchannel-alkalimakersuite-pa.clients.google.com
 DOMAIN,webchannel-alkalimakersuite-pa.clients6.google.com
 DOMAIN,yiyan.baidu.com
@@ -231,6 +249,7 @@ DOMAIN-SUFFIX,cursor.com
 DOMAIN-SUFFIX,cursor.sh
 DOMAIN-SUFFIX,cursorapi.com
 DOMAIN-SUFFIX,cursorvm.com
+DOMAIN-SUFFIX,customvoice.api.speech.microsoft.com
 DOMAIN-SUFFIX,deepinfra.com
 DOMAIN-SUFFIX,deepmind.com
 DOMAIN-SUFFIX,deepmind.google
@@ -450,11 +469,13 @@ DOMAIN-SUFFIX,trae.com.cn
 DOMAIN-SUFFIX,trae.guru
 DOMAIN-SUFFIX,tripo3d.ai
 DOMAIN-SUFFIX,tron-sg.bytelemon.com
+DOMAIN-SUFFIX,tts.speech.microsoft.com
 DOMAIN-SUFFIX,turn.livekit.cloud
 DOMAIN-SUFFIX,typesafe.ai
 DOMAIN-SUFFIX,udio.com
 DOMAIN-SUFFIX,v0.app
 DOMAIN-SUFFIX,v0.dev
+DOMAIN-SUFFIX,voice.speech.microsoft.com
 DOMAIN-SUFFIX,windsurf.build
 DOMAIN-SUFFIX,windsurf.com
 DOMAIN-SUFFIX,x.ai
