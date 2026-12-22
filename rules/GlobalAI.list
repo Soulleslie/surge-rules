@@ -2,9 +2,9 @@
 # AUTHOR: rebuilt from original sources (source-checked)
 # REPO: https://github.com/Soulleslie/surge-rules/blob/main/safety/providers.json
 # SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
-# DOMAIN: 156
+# DOMAIN: 159
 # DOMAIN-KEYWORD: 9
-# DOMAIN-SUFFIX: 371
+# DOMAIN-SUFFIX: 373
 # IP-ASN: 3
 # IP-CIDR: 2
 # IP-CIDR6: 2
@@ -59,6 +59,7 @@ DOMAIN,cdn.wanxai.com
 DOMAIN,cdn.workos.com
 DOMAIN,challenges.cloudflare.com
 DOMAIN,claude.site
+DOMAIN,clawhub.com
 DOMAIN,client-api.arkoselabs.com
 DOMAIN,client-telemetry.us-east-1.amazonaws.com
 DOMAIN,cloud.zed.dev
@@ -104,6 +105,7 @@ DOMAIN,kieai.redpandaai.co
 DOMAIN,labs.google
 DOMAIN,llama.developer.meta.com
 DOMAIN,location.microsoft.com
+DOMAIN,mirror-cn.clawhub.com
 DOMAIN,northamerica-northeast1-texttospeech.googleapis.com
 DOMAIN,notebooklm-pa.googleapis.com
 DOMAIN,notebooklm.googleapis.com
@@ -167,6 +169,7 @@ DOMAIN,v16-cc.capcut.com
 DOMAIN,webchannel-alkalimakersuite-pa.clients.google.com
 DOMAIN,webchannel-alkalimakersuite-pa.clients6.google.com
 DOMAIN,workos.imgix.net
+DOMAIN,www.clawhub.com
 DOMAIN-KEYWORD,alkalimakersuite-pa.clients6.google.com
 DOMAIN-KEYWORD,chatgpt-async-webps-prod
 DOMAIN-KEYWORD,colab
@@ -418,6 +421,7 @@ DOMAIN-SUFFIX,notebook.google.com
 DOMAIN-SUFFIX,notebooklm.google
 DOMAIN-SUFFIX,notebooklm.google.com
 DOMAIN-SUFFIX,notegpt.io
+DOMAIN-SUFFIX,notegpt.jp
 DOMAIN-SUFFIX,nousresearch.com
 DOMAIN-SUFFIX,novelai.net
 DOMAIN-SUFFIX,novita.ai
@@ -480,6 +484,7 @@ DOMAIN-SUFFIX,seaart.ai
 DOMAIN-SUFFIX,seaart.me
 DOMAIN-SUFFIX,searchgpt.com
 DOMAIN-SUFFIX,segment.io
+DOMAIN-SUFFIX,senseavatar.ai
 DOMAIN-SUFFIX,sf16-short-sg.bytedapm.com
 DOMAIN-SUFFIX,sider.ai
 DOMAIN-SUFFIX,siliconflow.com
