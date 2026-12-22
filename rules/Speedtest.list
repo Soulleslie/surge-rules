@@ -2,7 +2,7 @@
 # AUTHOR: rebuilt from original sources (source-checked)
 # REPO: https://github.com/Soulleslie/surge-rules/blob/main/safety/providers.json
 # SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
-# DOMAIN: 3461
+# DOMAIN: 3463
 # DOMAIN-KEYWORD: 1
 # DOMAIN-SUFFIX: 417
 # USER-AGENT: 1
@@ -2463,6 +2463,7 @@ DOMAIN,speedtest.vpsfree.es
 DOMAIN,speedtest.vsm.sh
 DOMAIN,speedtest.vt.mycci.net
 DOMAIN,speedtest.vuduacres.com
+DOMAIN,speedtest.vulut.com
 DOMAIN,speedtest.vyme.fr
 DOMAIN,speedtest.w-net.us
 DOMAIN,speedtest.wa.edgeix.net.au
@@ -2926,6 +2927,7 @@ DOMAIN,spt-mia.edgeuno.com
 DOMAIN,spt-noc.umal-nds.com
 DOMAIN,spt-nyc.as13786.net
 DOMAIN,spt-sjo1.edgeuno.com
+DOMAIN,spt.ipnetbroadband.com
 DOMAIN,spt.valexcloud.com
 DOMAIN,spt1.seed.net.tw
 DOMAIN,spt2.valexcloud.com
