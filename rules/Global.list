@@ -2,7 +2,7 @@
 # AUTHOR: rebuilt from original sources (source-checked)
 # REPO: https://github.com/Soulleslie/surge-rules/blob/main/safety/providers.json
 # SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
-# DOMAIN: 3306
+# DOMAIN: 3307
 # DOMAIN-KEYWORD: 53
 # DOMAIN-SUFFIX: 28950
 # IP-CIDR: 65
@@ -656,6 +656,7 @@ DOMAIN,cdn.cliqz.com
 DOMAIN,cdn.cloud.unity.com
 DOMAIN,cdn.cloudcraft.co
 DOMAIN,cdn.cmcmarkets.com
+DOMAIN,cdn.cnstrc.com
 DOMAIN,cdn.cnx-software.com
 DOMAIN,cdn.codeblackbelt.com
 DOMAIN,cdn.comparitech.com
