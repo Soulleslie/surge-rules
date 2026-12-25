@@ -3,6 +3,9 @@ DOMAIN,2mdn.net
 DOMAIN,admob-cn.com
 DOMAIN,adservice.google.com
 DOMAIN,ai.google.dev
+DOMAIN,aicode.googleapis.com
+DOMAIN,aida.googleapis.com
+DOMAIN,aisandbox-pa.googleapis.com
 DOMAIN,alkalicore-pa.clients6.google.com
 DOMAIN,alkalimakersuite-pa.clients6.google.com
 DOMAIN,alt1-mtalk.google.com
@@ -78,8 +81,10 @@ DOMAIN,g0.gstatic.com
 DOMAIN,g1.gstatic.com
 DOMAIN,g2.gstatic.com
 DOMAIN,g3.gstatic.com
+DOMAIN,geller-pa.googleapis.com
 DOMAIN,geminiweb-pa.clients.google.com
 DOMAIN,geminiweb-pa.clients6.google.com
+DOMAIN,generativelanguage.googleapis.com
 DOMAIN,gonglchuangl.net
 DOMAIN,gongyichuangyi.net
 DOMAIN,google-analytics-cn.com
@@ -107,6 +112,7 @@ DOMAIN,gstaticadssl.l.google.com
 DOMAIN,gtm.oasisfeng.com
 DOMAIN,i.pki.goog
 DOMAIN,imasdk.googleapis.com
+DOMAIN,labstailwind.pa.googleapis.com
 DOMAIN,lens.l.google.com
 DOMAIN,mtalk-dev.google.com
 DOMAIN,mtalk-staging.google.com
@@ -121,6 +127,7 @@ DOMAIN,performanceparameters.googleapis.com
 DOMAIN,pki-goog.l.google.com
 DOMAIN,pki.google.com
 DOMAIN,preprod-publicca.googleapis.com
+DOMAIN,proactivebackend-pa.googleapis.com
 DOMAIN,prod-controlbe.floonet.goog
 DOMAIN,prod-databe.floonet.goog
 DOMAIN,prod.databe.floonet.goog
@@ -140,6 +147,7 @@ DOMAIN,redirector.gvt1.com
 DOMAIN,redirector.offline-maps.gvt1.com
 DOMAIN,redirector.snap.gvt1.com
 DOMAIN,redirector.xn--ngstr-lra8j.com
+DOMAIN,robinfrontend-pa.googleapis.com
 DOMAIN,safebrowsing-cache.google.com
 DOMAIN,safebrowsing.googleapis.com
 DOMAIN,scholar.google.ae
@@ -268,6 +276,7 @@ DOMAIN-SUFFIX,advertiserscommunity.com
 DOMAIN-SUFFIX,adwords-community.com
 DOMAIN-SUFFIX,adwords.com
 DOMAIN-SUFFIX,adwordsexpress.com
+DOMAIN-SUFFIX,ai.google.dev
 DOMAIN-SUFFIX,ai.studio
 DOMAIN-SUFFIX,aicode.googleapis.com
 DOMAIN-SUFFIX,aida.googleapis.com

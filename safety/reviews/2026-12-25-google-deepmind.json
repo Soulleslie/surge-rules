@@ -1,0 +1,249 @@
+{
+  "reviewed_at": "2026-12-25",
+  "baseline_commit": "b17ee32",
+  "summary": "v2fly google-deepmind 改为精确写法并新增 2 个 AI Studio 域名；Google 9 条、GlobalAI 6 条因互相重叠被暂扣，用户全部批准。",
+  "authorization": "user decision in session on 2026-12-25",
+  "sukka_reject_check": "no match (held only for overlap)",
+  "decisions": [
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,alkalimakersuiteapplets.pa.clients.google.com",
+      "decision": "user-approved",
+      "reason": "AI Studio 小应用接口，与已收录的 alkalimakersuite-pa 同类",
+      "held_reason": "已被其他列表覆盖：Google",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/google-deepmind",
+            "sha256": "ba0590c877c0fbb518ee7e483a1276db376825640b163d81372f349733f5c915",
+            "line": 19
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,alkalimakersuiteapplets.pa.clients6.google.com",
+      "decision": "user-approved",
+      "reason": "AI Studio 小应用接口，与已收录的 alkalimakersuite-pa 同类",
+      "held_reason": "已被其他列表覆盖：Google",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/google-deepmind",
+            "sha256": "ba0590c877c0fbb518ee7e483a1276db376825640b163d81372f349733f5c915",
+            "line": 20
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,geller-pa.googleapis.com",
+      "decision": "user-approved",
+      "reason": "v2fly 由后缀改为精确写法；GlobalAI 仍有同名 DOMAIN-SUFFIX 规则，分流不变",
+      "held_reason": "已被其他列表覆盖：Google",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/google-deepmind",
+            "sha256": "ba0590c877c0fbb518ee7e483a1276db376825640b163d81372f349733f5c915",
+            "line": 29
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,generativelanguage.googleapis.com",
+      "decision": "user-approved",
+      "reason": "v2fly 由后缀改为精确写法；GlobalAI 仍有同名 DOMAIN-SUFFIX 规则，分流不变",
+      "held_reason": "已被其他列表覆盖：Google",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/google-deepmind",
+            "sha256": "ba0590c877c0fbb518ee7e483a1276db376825640b163d81372f349733f5c915",
+            "line": 32
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,labstailwind.pa.googleapis.com",
+      "decision": "user-approved",
+      "reason": "v2fly 由后缀改为精确写法；GlobalAI 仍有同名 DOMAIN-SUFFIX 规则，分流不变",
+      "held_reason": "已被其他列表覆盖：Google",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/google-deepmind",
+            "sha256": "ba0590c877c0fbb518ee7e483a1276db376825640b163d81372f349733f5c915",
+            "line": 73
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,proactivebackend-pa.googleapis.com",
+      "decision": "user-approved",
+      "reason": "v2fly 由后缀改为精确写法；GlobalAI 仍有同名 DOMAIN-SUFFIX 规则，分流不变",
+      "held_reason": "已被其他列表覆盖：Google",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/google-deepmind",
+            "sha256": "ba0590c877c0fbb518ee7e483a1276db376825640b163d81372f349733f5c915",
+            "line": 33
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN,aicode.googleapis.com",
+      "decision": "user-approved",
+      "reason": "v2fly 由后缀改为精确写法；Google 仍有 DOMAIN-SUFFIX,googleapis.com，分流不变",
+      "held_reason": "已被其他列表覆盖：GlobalAI",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/google-deepmind",
+            "sha256": "ba0590c877c0fbb518ee7e483a1276db376825640b163d81372f349733f5c915",
+            "line": 53
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN,aida.googleapis.com",
+      "decision": "user-approved",
+      "reason": "v2fly 由后缀改为精确写法；Google 仍有 DOMAIN-SUFFIX,googleapis.com，分流不变",
+      "held_reason": "已被其他列表覆盖：GlobalAI",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/google-deepmind",
+            "sha256": "ba0590c877c0fbb518ee7e483a1276db376825640b163d81372f349733f5c915",
+            "line": 54
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN,aisandbox-pa.googleapis.com",
+      "decision": "user-approved",
+      "reason": "v2fly 由后缀改为精确写法；Google 仍有 DOMAIN-SUFFIX,googleapis.com，分流不变",
+      "held_reason": "已被其他列表覆盖：GlobalAI",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/google-deepmind",
+            "sha256": "ba0590c877c0fbb518ee7e483a1276db376825640b163d81372f349733f5c915",
+            "line": 82
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN,geller-pa.googleapis.com",
+      "decision": "user-approved",
+      "reason": "v2fly 由后缀改为精确写法；Google 仍有 DOMAIN-SUFFIX,googleapis.com，分流不变",
+      "held_reason": "已被其他列表覆盖：GlobalAI",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/google-deepmind",
+            "sha256": "ba0590c877c0fbb518ee7e483a1276db376825640b163d81372f349733f5c915",
+            "line": 29
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN,generativelanguage.googleapis.com",
+      "decision": "user-approved",
+      "reason": "v2fly 由后缀改为精确写法；Google 仍有 DOMAIN-SUFFIX,googleapis.com，分流不变",
+      "held_reason": "已被其他列表覆盖：GlobalAI",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/google-deepmind",
+            "sha256": "ba0590c877c0fbb518ee7e483a1276db376825640b163d81372f349733f5c915",
+            "line": 32
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN,labstailwind.pa.googleapis.com",
+      "decision": "user-approved",
+      "reason": "v2fly 由后缀改为精确写法；Google 仍有 DOMAIN-SUFFIX,googleapis.com，分流不变",
+      "held_reason": "已被其他列表覆盖：GlobalAI",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/google-deepmind",
+            "sha256": "ba0590c877c0fbb518ee7e483a1276db376825640b163d81372f349733f5c915",
+            "line": 73
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN,proactivebackend-pa.googleapis.com",
+      "decision": "user-approved",
+      "reason": "v2fly 由后缀改为精确写法；Google 仍有 DOMAIN-SUFFIX,googleapis.com，分流不变",
+      "held_reason": "已被其他列表覆盖：GlobalAI",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/google-deepmind",
+            "sha256": "ba0590c877c0fbb518ee7e483a1276db376825640b163d81372f349733f5c915",
+            "line": 33
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN,robinfrontend-pa.googleapis.com",
+      "decision": "user-approved",
+      "reason": "v2fly 由后缀改为精确写法；Google 仍有 DOMAIN-SUFFIX,googleapis.com，分流不变",
+      "held_reason": "已被其他列表覆盖：GlobalAI",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/google-deepmind",
+            "sha256": "ba0590c877c0fbb518ee7e483a1276db376825640b163d81372f349733f5c915",
+            "line": 34
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,ai.google.dev",
+      "decision": "user-approved",
+      "reason": "v2fly 写法为后缀；Google 已有 DOMAIN-SUFFIX,google.dev，分流不变",
+      "held_reason": "已被其他列表覆盖：GlobalAI",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/google-deepmind",
+            "sha256": "ba0590c877c0fbb518ee7e483a1276db376825640b163d81372f349733f5c915",
+            "line": 10
+          }
+        ]
+      }
+    }
+  ]
+}
