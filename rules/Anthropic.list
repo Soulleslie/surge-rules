@@ -2,9 +2,9 @@
 # AUTHOR: rebuilt from original sources (source-checked)
 # REPO: https://github.com/Soulleslie/surge-rules/blob/main/safety/providers.json
 # SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
-# DOMAIN: 10
+# DOMAIN: 9
 # DOMAIN-KEYWORD: 3
-# DOMAIN-SUFFIX: 33
+# DOMAIN-SUFFIX: 32
 # IP-ASN: 1
 # IP-CIDR: 1
 # IP-CIDR6: 1
@@ -13,7 +13,6 @@
 DOMAIN,anthropic-com.ghost.io
 DOMAIN,anthropic.auth0.com
 DOMAIN,anthropic.com.cdn.cloudflare.net
-DOMAIN,browser-intake-us5-datadoghq.com
 DOMAIN,cdn.growthbook.io
 DOMAIN,cdn.usefathom.com
 DOMAIN,http-intake.logs.us5.datadoghq.com
@@ -53,7 +52,6 @@ DOMAIN-SUFFIX,modelcontextprotocol.io
 DOMAIN-SUFFIX,modelcontextprotocol.net
 DOMAIN-SUFFIX,modelcontextprotocol.org
 DOMAIN-SUFFIX,muthos.com
-DOMAIN-SUFFIX,sentry.io
 DOMAIN-SUFFIX,sillylittleguy.org
 DOMAIN-SUFFIX,statsigapi.net
 IP-ASN,399358,no-resolve
