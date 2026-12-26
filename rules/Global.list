@@ -4,7 +4,7 @@
 # SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
 # DOMAIN: 3307
 # DOMAIN-KEYWORD: 53
-# DOMAIN-SUFFIX: 28953
+# DOMAIN-SUFFIX: 28954
 # IP-CIDR: 65
 # IP-CIDR6: 3
 # PROCESS-NAME: 8
@@ -30385,6 +30385,7 @@ DOMAIN-SUFFIX,welcomix.com
 DOMAIN-SUFFIX,weldberies.ru
 DOMAIN-SUFFIX,weldberres.ru
 DOMAIN-SUFFIX,weldberric.ru
+DOMAIN-SUFFIX,welib.gl
 DOMAIN-SUFFIX,wellberes.ru
 DOMAIN-SUFFIX,wellberies.ru
 DOMAIN-SUFFIX,wellfuckedwife.com
