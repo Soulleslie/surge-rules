@@ -2,9 +2,9 @@
 # AUTHOR: rebuilt from original sources (source-checked)
 # REPO: https://github.com/Soulleslie/surge-rules/blob/main/safety/providers.json
 # SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
-# DOMAIN: 3308
+# DOMAIN: 3311
 # DOMAIN-KEYWORD: 53
-# DOMAIN-SUFFIX: 28991
+# DOMAIN-SUFFIX: 28992
 # IP-CIDR: 65
 # IP-CIDR6: 3
 # PROCESS-NAME: 8
@@ -788,6 +788,7 @@ DOMAIN,cdn.javmiku.com
 DOMAIN,cdn.jetboost.io
 DOMAIN,cdn.jetphotos.com
 DOMAIN,cdn.jitbit.com
+DOMAIN,cdn.jjdsn.site
 DOMAIN,cdn.joincommunity.xyz
 DOMAIN,cdn.joinhoney.com
 DOMAIN,cdn.jolipage.co
@@ -1781,6 +1782,7 @@ DOMAIN,img.fortawesome.com
 DOMAIN,img.freepik.com
 DOMAIN,img.fzf404.art
 DOMAIN,img.gs
+DOMAIN,img.gurenla.com
 DOMAIN,img.hellofresh.com
 DOMAIN,img.helpnetsecurity.com
 DOMAIN,img.hentaihaven.xxx
@@ -3305,6 +3307,7 @@ DOMAIN,www.fumadocs.dev
 DOMAIN,www.pngmart.com
 DOMAIN,www.tbstat.com
 DOMAIN,www.typescriptlang.org
+DOMAIN,wwwfile.realtek.com
 DOMAIN,wwwimages2.adobe.com
 DOMAIN,xapi.ozon.by
 DOMAIN,xapi.ozon.com
@@ -7059,6 +7062,7 @@ DOMAIN-SUFFIX,bfsh.hk
 DOMAIN-SUFFIX,bftuvip.com
 DOMAIN-SUFFIX,bfzypic.com
 DOMAIN-SUFFIX,bg
+DOMAIN-SUFFIX,bgbstatic.com
 DOMAIN-SUFFIX,bget.ru
 DOMAIN-SUFFIX,bgicdn.com
 DOMAIN-SUFFIX,bgm.tv
