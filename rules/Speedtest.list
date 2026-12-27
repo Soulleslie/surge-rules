@@ -2,7 +2,7 @@
 # AUTHOR: rebuilt from original sources (source-checked)
 # REPO: https://github.com/Soulleslie/surge-rules/blob/main/safety/providers.json
 # SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
-# DOMAIN: 3503
+# DOMAIN: 3505
 # DOMAIN-KEYWORD: 1
 # DOMAIN-SUFFIX: 417
 # USER-AGENT: 1
@@ -1985,6 +1985,7 @@ DOMAIN,speedtest.macrosignal.net
 DOMAIN,speedtest.mad.fdcservers.net
 DOMAIN,speedtest.mad2.edgoo.net
 DOMAIN,speedtest.maisnetfibra.net.br
+DOMAIN,speedtest.makscommunications.in
 DOMAIN,speedtest.markahost.com.tr
 DOMAIN,speedtest.marshallfibernet.com
 DOMAIN,speedtest.maryno.net
@@ -2759,6 +2760,7 @@ DOMAIN,speedtest2.pacificinternet.com
 DOMAIN,speedtest2.par2.as216190.net
 DOMAIN,speedtest2.phx.1gservers.com
 DOMAIN,speedtest2.plusnet.com.tr
+DOMAIN,speedtest2.poohslab.xyz
 DOMAIN,speedtest2.power-speed.at
 DOMAIN,speedtest2.prtc.us
 DOMAIN,speedtest2.rainbowtel.net

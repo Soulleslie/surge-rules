@@ -435,6 +435,12 @@
       "sha256": "90952eee63f9e448b867d835da2b85b3ca304a2c32e7f521dbcc7d26edf0688e",
       "approved": 15,
       "quarantined": 0
+    },
+    {
+      "path": "safety/reviews/2026-12-27-lan-keep-reserved.json",
+      "sha256": "38e3a4ebf3a8923e38ea8f530998db138de8d36d9ca39ece196ba611a9001554",
+      "approved": 19,
+      "quarantined": 0
     }
   ]
 }

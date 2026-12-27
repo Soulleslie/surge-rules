@@ -1,0 +1,298 @@
+{
+  "reviewed_at": "2026-12-27",
+  "baseline_commit": "9bac12d",
+  "summary": "Loyalsoldier clash-rules 的 lancidr.txt 变为空文件，Lan 会丢失 19 条保留地址规则（保留 171/190，刚好达到 90% 下限）。同作者 geoip 仓库仍列出全部 19 条；用户决定保留。规则已在白名单中，本记录使其不会因来源缺失而被删除。",
+  "authorization": "user decision in session on 2026-12-27",
+  "empty_source": {
+    "url": "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/lancidr.txt",
+    "sha256": "8b6c0cbfbbadace92abaa5c05b362572271f30a05b2467b7835a0a5d1cc7d15f",
+    "content": "payload:\n"
+  },
+  "decisions": [
+    {
+      "list": "Lan",
+      "rule": "IP-CIDR,192.0.0.0/24,no-resolve",
+      "decision": "user-approved",
+      "reason": "保留地址段；上游 lancidr.txt 变空导致缺失，用户决定保留",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/Loyalsoldier/geoip/release/text/private.txt",
+            "sha256": "dcde78bca5ce41e7505b5612b0fa2f0f71761abfdb3cdad641759c929ec12440",
+            "line": 7
+          }
+        ]
+      }
+    },
+    {
+      "list": "Lan",
+      "rule": "IP-CIDR,192.0.2.0/24,no-resolve",
+      "decision": "user-approved",
+      "reason": "保留地址段；上游 lancidr.txt 变空导致缺失，用户决定保留",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/Loyalsoldier/geoip/release/text/private.txt",
+            "sha256": "dcde78bca5ce41e7505b5612b0fa2f0f71761abfdb3cdad641759c929ec12440",
+            "line": 8
+          }
+        ]
+      }
+    },
+    {
+      "list": "Lan",
+      "rule": "IP-CIDR,192.31.196.0/24,no-resolve",
+      "decision": "user-approved",
+      "reason": "保留地址段；上游 lancidr.txt 变空导致缺失，用户决定保留",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/Loyalsoldier/geoip/release/text/private.txt",
+            "sha256": "dcde78bca5ce41e7505b5612b0fa2f0f71761abfdb3cdad641759c929ec12440",
+            "line": 9
+          }
+        ]
+      }
+    },
+    {
+      "list": "Lan",
+      "rule": "IP-CIDR,192.52.193.0/24,no-resolve",
+      "decision": "user-approved",
+      "reason": "保留地址段；上游 lancidr.txt 变空导致缺失，用户决定保留",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/Loyalsoldier/geoip/release/text/private.txt",
+            "sha256": "dcde78bca5ce41e7505b5612b0fa2f0f71761abfdb3cdad641759c929ec12440",
+            "line": 10
+          }
+        ]
+      }
+    },
+    {
+      "list": "Lan",
+      "rule": "IP-CIDR,192.88.99.0/24,no-resolve",
+      "decision": "user-approved",
+      "reason": "保留地址段；上游 lancidr.txt 变空导致缺失，用户决定保留",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/Loyalsoldier/geoip/release/text/private.txt",
+            "sha256": "dcde78bca5ce41e7505b5612b0fa2f0f71761abfdb3cdad641759c929ec12440",
+            "line": 11
+          }
+        ]
+      }
+    },
+    {
+      "list": "Lan",
+      "rule": "IP-CIDR,198.18.0.0/15,no-resolve",
+      "decision": "user-approved",
+      "reason": "保留地址段；上游 lancidr.txt 变空导致缺失，用户决定保留",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/Loyalsoldier/geoip/release/text/private.txt",
+            "sha256": "dcde78bca5ce41e7505b5612b0fa2f0f71761abfdb3cdad641759c929ec12440",
+            "line": 13
+          }
+        ]
+      }
+    },
+    {
+      "list": "Lan",
+      "rule": "IP-CIDR,198.51.100.0/24,no-resolve",
+      "decision": "user-approved",
+      "reason": "保留地址段；上游 lancidr.txt 变空导致缺失，用户决定保留",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/Loyalsoldier/geoip/release/text/private.txt",
+            "sha256": "dcde78bca5ce41e7505b5612b0fa2f0f71761abfdb3cdad641759c929ec12440",
+            "line": 14
+          }
+        ]
+      }
+    },
+    {
+      "list": "Lan",
+      "rule": "IP-CIDR,203.0.113.0/24,no-resolve",
+      "decision": "user-approved",
+      "reason": "保留地址段；上游 lancidr.txt 变空导致缺失，用户决定保留",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/Loyalsoldier/geoip/release/text/private.txt",
+            "sha256": "dcde78bca5ce41e7505b5612b0fa2f0f71761abfdb3cdad641759c929ec12440",
+            "line": 15
+          }
+        ]
+      }
+    },
+    {
+      "list": "Lan",
+      "rule": "IP-CIDR,224.0.0.0/3,no-resolve",
+      "decision": "user-approved",
+      "reason": "保留地址段；上游 lancidr.txt 变空导致缺失，用户决定保留",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/Loyalsoldier/geoip/release/text/private.txt",
+            "sha256": "dcde78bca5ce41e7505b5612b0fa2f0f71761abfdb3cdad641759c929ec12440",
+            "line": 16
+          }
+        ]
+      }
+    },
+    {
+      "list": "Lan",
+      "rule": "IP-CIDR6,100::/64,no-resolve",
+      "decision": "user-approved",
+      "reason": "保留地址段；上游 lancidr.txt 变空导致缺失，用户决定保留",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/Loyalsoldier/geoip/release/text/private.txt",
+            "sha256": "dcde78bca5ce41e7505b5612b0fa2f0f71761abfdb3cdad641759c929ec12440",
+            "line": 20
+          }
+        ]
+      }
+    },
+    {
+      "list": "Lan",
+      "rule": "IP-CIDR6,2001::/23,no-resolve",
+      "decision": "user-approved",
+      "reason": "保留地址段；上游 lancidr.txt 变空导致缺失，用户决定保留",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/Loyalsoldier/geoip/release/text/private.txt",
+            "sha256": "dcde78bca5ce41e7505b5612b0fa2f0f71761abfdb3cdad641759c929ec12440",
+            "line": 21
+          }
+        ]
+      }
+    },
+    {
+      "list": "Lan",
+      "rule": "IP-CIDR6,2001:db8::/32,no-resolve",
+      "decision": "user-approved",
+      "reason": "保留地址段；上游 lancidr.txt 变空导致缺失，用户决定保留",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/Loyalsoldier/geoip/release/text/private.txt",
+            "sha256": "dcde78bca5ce41e7505b5612b0fa2f0f71761abfdb3cdad641759c929ec12440",
+            "line": 22
+          }
+        ]
+      }
+    },
+    {
+      "list": "Lan",
+      "rule": "IP-CIDR6,2620:4f:8000::/48,no-resolve",
+      "decision": "user-approved",
+      "reason": "保留地址段；上游 lancidr.txt 变空导致缺失，用户决定保留",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/Loyalsoldier/geoip/release/text/private.txt",
+            "sha256": "dcde78bca5ce41e7505b5612b0fa2f0f71761abfdb3cdad641759c929ec12440",
+            "line": 23
+          }
+        ]
+      }
+    },
+    {
+      "list": "Lan",
+      "rule": "IP-CIDR6,3fff::/20,no-resolve",
+      "decision": "user-approved",
+      "reason": "保留地址段；上游 lancidr.txt 变空导致缺失，用户决定保留",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/Loyalsoldier/geoip/release/text/private.txt",
+            "sha256": "dcde78bca5ce41e7505b5612b0fa2f0f71761abfdb3cdad641759c929ec12440",
+            "line": 24
+          }
+        ]
+      }
+    },
+    {
+      "list": "Lan",
+      "rule": "IP-CIDR6,5f00::/16,no-resolve",
+      "decision": "user-approved",
+      "reason": "保留地址段；上游 lancidr.txt 变空导致缺失，用户决定保留",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/Loyalsoldier/geoip/release/text/private.txt",
+            "sha256": "dcde78bca5ce41e7505b5612b0fa2f0f71761abfdb3cdad641759c929ec12440",
+            "line": 25
+          }
+        ]
+      }
+    },
+    {
+      "list": "Lan",
+      "rule": "IP-CIDR6,64:ff9b:1::/48,no-resolve",
+      "decision": "user-approved",
+      "reason": "保留地址段；上游 lancidr.txt 变空导致缺失，用户决定保留",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/Loyalsoldier/geoip/release/text/private.txt",
+            "sha256": "dcde78bca5ce41e7505b5612b0fa2f0f71761abfdb3cdad641759c929ec12440",
+            "line": 19
+          }
+        ]
+      }
+    },
+    {
+      "list": "Lan",
+      "rule": "IP-CIDR6,64:ff9b::/96,no-resolve",
+      "decision": "user-approved",
+      "reason": "保留地址段；上游 lancidr.txt 变空导致缺失，用户决定保留",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/Loyalsoldier/geoip/release/text/private.txt",
+            "sha256": "dcde78bca5ce41e7505b5612b0fa2f0f71761abfdb3cdad641759c929ec12440",
+            "line": 18
+          }
+        ]
+      }
+    },
+    {
+      "list": "Lan",
+      "rule": "IP-CIDR6,::/127,no-resolve",
+      "decision": "user-approved",
+      "reason": "保留地址段；上游 lancidr.txt 变空导致缺失，用户决定保留",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/Loyalsoldier/geoip/release/text/private.txt",
+            "sha256": "dcde78bca5ce41e7505b5612b0fa2f0f71761abfdb3cdad641759c929ec12440",
+            "line": 17
+          }
+        ]
+      }
+    },
+    {
+      "list": "Lan",
+      "rule": "IP-CIDR6,ff00::/8,no-resolve",
+      "decision": "user-approved",
+      "reason": "保留地址段；上游 lancidr.txt 变空导致缺失，用户决定保留",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/Loyalsoldier/geoip/release/text/private.txt",
+            "sha256": "dcde78bca5ce41e7505b5612b0fa2f0f71761abfdb3cdad641759c929ec12440",
+            "line": 28
+          }
+        ]
+      }
+    }
+  ]
+}
