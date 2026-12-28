@@ -125,6 +125,7 @@ DOMAIN,self.events.data.microsoft.com
 DOMAIN,servd-anthropic-website.b-cdn.net
 DOMAIN,speech.microsoft.com
 DOMAIN,static.cloudflareinsights.com
+DOMAIN,stitch.googleapis.com
 DOMAIN,storage.googleapis.com
 DOMAIN,sydney.bing.com
 DOMAIN,texttospeech.googleapis.com
@@ -453,6 +454,7 @@ DOMAIN-SUFFIX,starling.zijieapi.com
 DOMAIN-SUFFIX,statsigapi.net
 DOMAIN-SUFFIX,stepfun.ai
 DOMAIN-SUFFIX,stepfun.com
+DOMAIN-SUFFIX,stitch.google.com
 DOMAIN-SUFFIX,stitch.withgoogle.com
 DOMAIN-SUFFIX,stripe.com
 DOMAIN-SUFFIX,suno.ai

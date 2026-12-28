@@ -2,9 +2,9 @@
 # AUTHOR: rebuilt from original sources (source-checked)
 # REPO: https://github.com/Soulleslie/surge-rules/blob/main/safety/providers.json
 # SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
-# DOMAIN: 254
+# DOMAIN: 255
 # DOMAIN-KEYWORD: 6
-# DOMAIN-SUFFIX: 952
+# DOMAIN-SUFFIX: 953
 # IP-CIDR: 2
 # PROCESS-NAME: 5
 
@@ -247,6 +247,7 @@ DOMAIN,ssl.gstatic.com
 DOMAIN,staging-controlbe.floonet.goog
 DOMAIN,staging-databe.floonet.goog
 DOMAIN,staging.databe.floonet.goog
+DOMAIN,stitch.googleapis.com
 DOMAIN,tac.googleapis.com
 DOMAIN,tools.google.com
 DOMAIN,translate.googleapis.com
@@ -1136,6 +1137,7 @@ DOMAIN-SUFFIX,static.doubleclick.net
 DOMAIN-SUFFIX,stats.g.doubleclick.net
 DOMAIN-SUFFIX,stcroixmosquito.com
 DOMAIN-SUFFIX,stcroixmosquitoproject.com
+DOMAIN-SUFFIX,stitch.google.com
 DOMAIN-SUFFIX,stitch.withgoogle.com
 DOMAIN-SUFFIX,studywatchbyverily.com
 DOMAIN-SUFFIX,studywatchbyverily.org

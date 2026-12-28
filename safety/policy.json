@@ -72,8 +72,8 @@
     },
     "YouTube": {
       "path": "safety/approved/YouTube.list",
-      "sha256": "14bb8172a2bf3bde1ed0c3dc62c4e8eada0742d2b312f637c5ee128419f375a4",
-      "count": 190
+      "sha256": "586bbe488de887cfe06b350bfa9cadd50b259e722cecdee7e613d1837511047b",
+      "count": 195
     },
     "YouTubeMusic": {
       "path": "safety/approved/YouTubeMusic.list",
@@ -207,8 +207,8 @@
     },
     "GlobalAI": {
       "path": "safety/approved/GlobalAI.list",
-      "sha256": "70880bf369c7fb1d2b0af4989091af466fb805c862f4c66d9a71d34b2486641c",
-      "count": 532,
+      "sha256": "e2ccebdca41731cf7af5ae343c2e227f3d24908163aec2edfc2c3e6d38721575",
+      "count": 534,
       "excluded": {
         "path": "safety/quarantine/GlobalAI.list",
         "sha256": "15f23bcf08162f3697829b28f8aa17d70a09687fe13617fb05d0984bf02da26a",
@@ -440,6 +440,12 @@
       "path": "safety/reviews/2026-12-27-lan-keep-reserved.json",
       "sha256": "38e3a4ebf3a8923e38ea8f530998db138de8d36d9ca39ece196ba611a9001554",
       "approved": 19,
+      "quarantined": 0
+    },
+    {
+      "path": "safety/reviews/2026-12-28-youtube-stitch.json",
+      "sha256": "68eeca79bdefcbbe29b00a9391817f676afe2235f601ae7fdf46a18af56c5012",
+      "approved": 7,
       "quarantined": 0
     }
   ]
