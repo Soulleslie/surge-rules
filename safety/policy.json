@@ -147,8 +147,8 @@
     },
     "Twitter": {
       "path": "safety/approved/Twitter.list",
-      "sha256": "72f6f1d834eaecdff52589d69e2dc269e99cdfd1a7636bec66760ac5fb5ac823",
-      "count": 36
+      "sha256": "b62d31f10ea5b7dd1b27b89010b186827208f18ecc4a734be61100b85e3633dc",
+      "count": 37
     },
     "Discord": {
       "path": "safety/approved/Discord.list",
@@ -446,6 +446,12 @@
       "path": "safety/reviews/2026-12-28-youtube-stitch.json",
       "sha256": "68eeca79bdefcbbe29b00a9391817f676afe2235f601ae7fdf46a18af56c5012",
       "approved": 7,
+      "quarantined": 0
+    },
+    {
+      "path": "safety/reviews/2026-12-28-twitter-sentry.json",
+      "sha256": "4c31f9211c6ab947c0598536a9fcf203ca56c442705e4c03cddcb94934d28382",
+      "approved": 1,
       "quarantined": 0
     }
   ]
