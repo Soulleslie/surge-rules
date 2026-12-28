@@ -2,9 +2,9 @@
 # AUTHOR: rebuilt from original sources (source-checked)
 # REPO: https://github.com/Soulleslie/surge-rules/blob/main/safety/providers.json
 # SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
-# DOMAIN: 165
+# DOMAIN: 166
 # DOMAIN-KEYWORD: 9
-# DOMAIN-SUFFIX: 370
+# DOMAIN-SUFFIX: 371
 # IP-ASN: 3
 # IP-CIDR: 2
 # IP-CIDR6: 2
@@ -159,6 +159,7 @@ DOMAIN,speech.azure.us
 DOMAIN,speech.microsoft.com
 DOMAIN,static.aiquickdraw.com
 DOMAIN,static.cloudflareinsights.com
+DOMAIN,stitch.googleapis.com
 DOMAIN,storage.googleapis.com
 DOMAIN,sydney.bing.com
 DOMAIN,tempfile.aiquickdraw.com
@@ -506,6 +507,7 @@ DOMAIN-SUFFIX,stability.ai
 DOMAIN-SUFFIX,stableaudio.com
 DOMAIN-SUFFIX,statsigapi.net
 DOMAIN-SUFFIX,stepfun.ai
+DOMAIN-SUFFIX,stitch.google.com
 DOMAIN-SUFFIX,stitch.withgoogle.com
 DOMAIN-SUFFIX,suno.ai
 DOMAIN-SUFFIX,suno.com

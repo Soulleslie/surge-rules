@@ -1,0 +1,121 @@
+{
+  "reviewed_at": "2026-12-28",
+  "baseline_commit": "32a8c8b",
+  "summary": "v2fly youtube 改为精确写法并新增 jnn-pa.googleapis.com，google-deepmind 新增 Stitch 域名；YouTube 5 条、GlobalAI 2 条因与 Google 重叠被暂扣，用户全部批准。",
+  "authorization": "user decision in session on 2026-12-28",
+  "sukka_reject_check": "no match (held only for overlap)",
+  "decisions": [
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,stitch.googleapis.com",
+      "decision": "user-approved",
+      "reason": "Google AI 界面设计工具 Stitch，与已收录的 stitch.withgoogle.com 同一服务",
+      "held_reason": "已被其他列表覆盖：Google",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/google-deepmind",
+            "sha256": "be373521a0b6f59a61a031e6b1e5575059c30b909507a3744840b29232f22f0f",
+            "line": 91
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN-SUFFIX,stitch.google.com",
+      "decision": "user-approved",
+      "reason": "Google AI 界面设计工具 Stitch，与已收录的 stitch.withgoogle.com 同一服务",
+      "held_reason": "已被其他列表覆盖：Google",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/google-deepmind",
+            "sha256": "be373521a0b6f59a61a031e6b1e5575059c30b909507a3744840b29232f22f0f",
+            "line": 89
+          }
+        ]
+      }
+    },
+    {
+      "list": "YouTube",
+      "rule": "DOMAIN,jnn-pa.googleapis.com",
+      "decision": "user-approved",
+      "reason": "YouTube 网页播放的客户端验证接口",
+      "held_reason": "已被其他列表覆盖：Google",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/youtube",
+            "sha256": "1d0e1190be89cee0ce910227e673ec9018244af13b91c255fa1d920579b47427",
+            "line": 190
+          }
+        ]
+      }
+    },
+    {
+      "list": "YouTube",
+      "rule": "DOMAIN,wide-youtube.l.google.com",
+      "decision": "user-approved",
+      "reason": "v2fly 由后缀改为精确写法；YouTube 已收录同名后缀规则，域名本身分流不变",
+      "held_reason": "已被其他列表覆盖：Google",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/youtube",
+            "sha256": "1d0e1190be89cee0ce910227e673ec9018244af13b91c255fa1d920579b47427",
+            "line": 191
+          }
+        ]
+      }
+    },
+    {
+      "list": "YouTube",
+      "rule": "DOMAIN,youtube-ui.l.google.com",
+      "decision": "user-approved",
+      "reason": "v2fly 由后缀改为精确写法；YouTube 已收录同名后缀规则，域名本身分流不变",
+      "held_reason": "已被其他列表覆盖：Google",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/youtube",
+            "sha256": "1d0e1190be89cee0ce910227e673ec9018244af13b91c255fa1d920579b47427",
+            "line": 192
+          }
+        ]
+      }
+    },
+    {
+      "list": "YouTube",
+      "rule": "DOMAIN,youtube.googleapis.com",
+      "decision": "user-approved",
+      "reason": "v2fly 由后缀改为精确写法；YouTube 已收录同名后缀规则，域名本身分流不变",
+      "held_reason": "已被其他列表覆盖：Google",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/youtube",
+            "sha256": "1d0e1190be89cee0ce910227e673ec9018244af13b91c255fa1d920579b47427",
+            "line": 193
+          }
+        ]
+      }
+    },
+    {
+      "list": "YouTube",
+      "rule": "DOMAIN,youtubeembeddedplayer.googleapis.com",
+      "decision": "user-approved",
+      "reason": "v2fly 由后缀改为精确写法；YouTube 已收录同名后缀规则，域名本身分流不变",
+      "held_reason": "已被其他列表覆盖：Google",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/youtube",
+            "sha256": "1d0e1190be89cee0ce910227e673ec9018244af13b91c255fa1d920579b47427",
+            "line": 194
+          }
+        ]
+      }
+    }
+  ]
+}
