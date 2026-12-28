@@ -1,0 +1,25 @@
+{
+  "reviewed_at": "2026-12-28",
+  "baseline_commit": "484c23c",
+  "summary": "v2fly twitter 新增 X 的 Sentry 上报地址，因已被 GlobalMedia 覆盖而暂扣；用户批准。",
+  "authorization": "user decision in session on 2026-12-28",
+  "sukka_reject_check": "no match (held only for overlap)",
+  "decisions": [
+    {
+      "list": "Twitter",
+      "rule": "DOMAIN,o30969.ingest.us.sentry.io",
+      "decision": "user-approved",
+      "reason": "X（Twitter）的 Sentry 上报地址，精确域名，与已批准的 OpenAI Sentry 地址同类（v2fly 标注 @ads @telemetry）",
+      "held_reason": "已被其他列表覆盖：GlobalMedia",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/twitter",
+            "sha256": "410757d79d8f94d0c7f5e4d0fa16d100dad13d15d5519cb218c147c0794545cf",
+            "line": 26
+          }
+        ]
+      }
+    }
+  ]
+}
