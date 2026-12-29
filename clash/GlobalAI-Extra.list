@@ -25,6 +25,8 @@ PROCESS-NAME,Cursor
 PROCESS-NAME,Cursor.exe
 PROCESS-NAME,Windsurf
 PROCESS-NAME,Windsurf.exe
+PROCESS-NAME,agy
+PROCESS-NAME,agy.exe
 PROCESS-NAME,antigravity
 PROCESS-NAME,augment
 PROCESS-NAME,chatgpt

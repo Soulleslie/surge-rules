@@ -2,13 +2,13 @@
 # AUTHOR: rebuilt from original sources (source-checked)
 # REPO: https://github.com/Soulleslie/surge-rules/blob/main/safety/providers.json
 # SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
-# DOMAIN: 166
+# DOMAIN: 169
 # DOMAIN-KEYWORD: 9
-# DOMAIN-SUFFIX: 371
+# DOMAIN-SUFFIX: 373
 # IP-ASN: 3
 # IP-CIDR: 2
 # IP-CIDR6: 2
-# PROCESS-NAME: 23
+# PROCESS-NAME: 25
 # URL-REGEX: 1
 
 DOMAIN,ai-gateway.vercel.sh
@@ -30,6 +30,7 @@ DOMAIN,alkalimakersuiteapplets.pa.clients6.google.com
 DOMAIN,anthropic-com.ghost.io
 DOMAIN,anthropic.auth0.com
 DOMAIN,anthropic.com.cdn.cloudflare.net
+DOMAIN,antigravity-cli-auto-updater-974169037036.us-central1.run.app
 DOMAIN,antigravity-pa.googleapis.com
 DOMAIN,antigravity-unleash.goog
 DOMAIN,antigravity.google
@@ -103,11 +104,13 @@ DOMAIN,idetoolkits.amazonwebservices.com
 DOMAIN,images.higgs.ai
 DOMAIN,images.workoscdn.com
 DOMAIN,integrate.api.nvidia.com
+DOMAIN,jetski-webchannel.googleapis.com
 DOMAIN,js.stripe.com
 DOMAIN,jules.google.com
 DOMAIN,kieai.redpandaai.co
 DOMAIN,labs.google
 DOMAIN,labstailwind.pa.googleapis.com
+DOMAIN,lh3.googleusercontent.com
 DOMAIN,llama.developer.meta.com
 DOMAIN,location.microsoft.com
 DOMAIN,mirror-cn.clawhub.com
@@ -296,6 +299,7 @@ DOMAIN-SUFFIX,dify.ai
 DOMAIN-SUFFIX,dola.com
 DOMAIN-SUFFIX,domoai.app
 DOMAIN-SUFFIX,domoai.com
+DOMAIN-SUFFIX,doubao.link
 DOMAIN-SUFFIX,dreamgen.com
 DOMAIN-SUFFIX,dreamina.capcut.com
 DOMAIN-SUFFIX,dubverse.ai
@@ -336,6 +340,7 @@ DOMAIN-SUFFIX,generativeai.google
 DOMAIN-SUFFIX,generativelanguage.googleapis.com
 DOMAIN-SUFFIX,genspark.ai
 DOMAIN-SUFFIX,githubcopilot.com
+DOMAIN-SUFFIX,google.ai
 DOMAIN-SUFFIX,grammarly.com
 DOMAIN-SUFFIX,grazie.ai
 DOMAIN-SUFFIX,grazie.aws.intellij.net
@@ -578,6 +583,8 @@ PROCESS-NAME,Cursor
 PROCESS-NAME,Cursor.exe
 PROCESS-NAME,Windsurf
 PROCESS-NAME,Windsurf.exe
+PROCESS-NAME,agy
+PROCESS-NAME,agy.exe
 PROCESS-NAME,antigravity
 PROCESS-NAME,augment
 PROCESS-NAME,chatgpt
