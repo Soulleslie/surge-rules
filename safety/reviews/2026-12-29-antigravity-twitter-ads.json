@@ -1,0 +1,104 @@
+{
+  "reviewed_at": "2026-12-29",
+  "baseline_commit": "a535428",
+  "summary": "Twitter 1 条（命中 Sukka 拒绝列表）、GlobalAI 5 条（与 Google 重叠或进程名规则）被暂扣；用户全部批准，包括建议隔离的 lh3.googleusercontent.com。",
+  "authorization": "user decision in session on 2026-12-29",
+  "decisions": [
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,antigravity-cli-auto-updater-974169037036.us-central1.run.app",
+      "decision": "user-approved",
+      "reason": "VPSDance 归入 Google AI 的 Antigravity 相关域名",
+      "held_reason": "已被其他列表覆盖：Google",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "4041046c68d52c419d2bc0aeda23ef8b13e650612071f045441be1f145094e85",
+            "line": 486
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,jetski-webchannel.googleapis.com",
+      "decision": "user-approved",
+      "reason": "VPSDance 归入 Google AI 的 Antigravity 相关域名",
+      "held_reason": "已被其他列表覆盖：Google",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "4041046c68d52c419d2bc0aeda23ef8b13e650612071f045441be1f145094e85",
+            "line": 487
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,lh3.googleusercontent.com",
+      "decision": "user-approved",
+      "reason": "Google 通用图片域名；已说明会影响 Google 头像、相册等图片的分流，用户仍决定批准",
+      "held_reason": "已被其他列表覆盖：Google",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "4041046c68d52c419d2bc0aeda23ef8b13e650612071f045441be1f145094e85",
+            "line": 488
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "PROCESS-NAME,agy",
+      "decision": "user-approved",
+      "reason": "Antigravity 命令行进程名（VPSDance），与已收录的 antigravity、claude、codex 同类",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "4041046c68d52c419d2bc0aeda23ef8b13e650612071f045441be1f145094e85",
+            "line": 505
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "PROCESS-NAME,agy.exe",
+      "decision": "user-approved",
+      "reason": "Antigravity 命令行进程名（VPSDance），与已收录的 antigravity、claude、codex 同类",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "4041046c68d52c419d2bc0aeda23ef8b13e650612071f045441be1f145094e85",
+            "line": 506
+          }
+        ]
+      }
+    },
+    {
+      "list": "Twitter",
+      "rule": "DOMAIN,ads-api.twitter.com",
+      "decision": "user-approved",
+      "reason": "X 的广告接口；Twitter 已有 DOMAIN-SUFFIX,twitter.com，分流不变",
+      "held_reason": "命中 Sukka 拒绝列表",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/twitter",
+            "sha256": "5c56370a1574135019ac0c91fd0f68a878cb9a53b02c449b626f7f20d6159cb8",
+            "line": 27
+          }
+        ]
+      }
+    }
+  ]
+}
