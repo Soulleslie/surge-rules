@@ -1,7 +1,7 @@
 {
   "reviewed_at": "2026-12-29",
   "baseline_commit": "a535428",
-  "summary": "Twitter 1 条（命中 Sukka 拒绝列表）、GlobalAI 5 条（与 Google 重叠或进程名规则）被暂扣；用户全部批准，包括建议隔离的 lh3.googleusercontent.com。",
+  "summary": "Twitter 1 条（命中 Sukka 拒绝列表）、GlobalAI 5 条（与 Google 重叠或进程名规则）被暂扣；用户全部批准，包括建议隔离的 lh3.googleusercontent.com。随后定时同步先将 google.ai 发布到 Google，使其在 GlobalAI 中因重叠被暂扣；用户另行批准。",
   "authorization": "user decision in session on 2026-12-29",
   "decisions": [
     {
@@ -48,6 +48,27 @@
             "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
             "sha256": "4041046c68d52c419d2bc0aeda23ef8b13e650612071f045441be1f145094e85",
             "line": 488
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN-SUFFIX,google.ai",
+      "decision": "user-approved",
+      "reason": "Google 的 AI 域名，与已收录的 labs.google 等同类",
+      "held_reason": "已被其他列表覆盖：Google",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/google-deepmind",
+            "sha256": "3a5d2835d10df17935f832c4691ef60a595237ce06d1508ae8755b265be79b8b",
+            "line": 43
+          },
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "4041046c68d52c419d2bc0aeda23ef8b13e650612071f045441be1f145094e85",
+            "line": 1346
           }
         ]
       }

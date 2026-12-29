@@ -207,8 +207,8 @@
     },
     "GlobalAI": {
       "path": "safety/approved/GlobalAI.list",
-      "sha256": "d6239dbc0de554ba966ed748defde8674080b046cf382072d6734778d01b392b",
-      "count": 539,
+      "sha256": "d33cff9f334f8dd787657ae64e0988bb951fe40b4e769c6e70f5d3aad44e5a66",
+      "count": 540,
       "excluded": {
         "path": "safety/quarantine/GlobalAI.list",
         "sha256": "15f23bcf08162f3697829b28f8aa17d70a09687fe13617fb05d0984bf02da26a",
@@ -456,8 +456,8 @@
     },
     {
       "path": "safety/reviews/2026-12-29-antigravity-twitter-ads.json",
-      "sha256": "23769a3c6fb0965d98c860a44567c8f9f771fe497e9c255a58ea727dfedecc53",
-      "approved": 6,
+      "sha256": "14e87dc4f6f991f74784eb38704f9b7df562497fc0c1ce45e2dcd5b48c53d269",
+      "approved": 7,
       "quarantined": 0
     }
   ]
