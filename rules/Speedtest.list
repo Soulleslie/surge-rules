@@ -2,7 +2,7 @@
 # AUTHOR: rebuilt from original sources (source-checked)
 # REPO: https://github.com/Soulleslie/surge-rules/blob/main/safety/providers.json
 # SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
-# DOMAIN: 3505
+# DOMAIN: 3506
 # DOMAIN-KEYWORD: 1
 # DOMAIN-SUFFIX: 417
 # USER-AGENT: 1
@@ -784,6 +784,7 @@ DOMAIN,sp1.vaskywire.net
 DOMAIN,sp1.vilanetce.com.br
 DOMAIN,sp1.virtualnet.log.br
 DOMAIN,sp1.vlink.net.br
+DOMAIN,sp1.vmofiber.com
 DOMAIN,sp1.voyageurinternet.ca
 DOMAIN,sp1.wiprabroadband.in
 DOMAIN,sp1.worldfibernet.com
