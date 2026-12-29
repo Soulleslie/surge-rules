@@ -4,7 +4,7 @@
 # SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
 # DOMAIN: 3309
 # DOMAIN-KEYWORD: 53
-# DOMAIN-SUFFIX: 29028
+# DOMAIN-SUFFIX: 29030
 # IP-CIDR: 65
 # IP-CIDR6: 3
 # PROCESS-NAME: 8
@@ -24637,6 +24637,7 @@ DOMAIN-SUFFIX,regiongold.com
 DOMAIN-SUFFIX,registerhulu.com
 DOMAIN-SUFFIX,registeridm.com
 DOMAIN-SUFFIX,registry.gitplac.si
+DOMAIN-SUFFIX,regprivate.ru
 DOMAIN-SUFFIX,reimu.net
 DOMAIN-SUFFIX,reiporno.com
 DOMAIN-SUFFIX,relap.mail.ru
@@ -29079,6 +29080,7 @@ DOMAIN-SUFFIX,usvimosquito.com
 DOMAIN-SUFFIX,usvimosquitoproject.com
 DOMAIN-SUFFIX,ut-assets.com
 DOMAIN-SUFFIX,utdstc.com
+DOMAIN-SUFFIX,utopia.cool
 DOMAIN-SUFFIX,utopianpal.com
 DOMAIN-SUFFIX,uu-gg.com
 DOMAIN-SUFFIX,uug22.com

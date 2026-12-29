@@ -2,7 +2,7 @@
 # AUTHOR: rebuilt from original sources (source-checked)
 # REPO: https://github.com/Soulleslie/surge-rules/blob/main/safety/providers.json
 # SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
-# DOMAIN: 3506
+# DOMAIN: 3508
 # DOMAIN-KEYWORD: 1
 # DOMAIN-SUFFIX: 417
 # USER-AGENT: 1
@@ -23,6 +23,7 @@ DOMAIN,adn1speedtest.turktelekom.com.tr
 DOMAIN,aftermath.allpointsbroadband.net
 DOMAIN,afyonspeedtest.fixnet.com.tr
 DOMAIN,airspeed.airwavesinternet.com
+DOMAIN,ak.dropmail.icu
 DOMAIN,akrd-speedtest.loni.org
 DOMAIN,albuquerque-speedtest.sacredwindcommunications.com
 DOMAIN,albynynp-ookla01.gonetspeed.com
@@ -1050,6 +1051,7 @@ DOMAIN,speedme.ir
 DOMAIN,speedminas.wifiguay.es
 DOMAIN,speedmum.n-tel.in
 DOMAIN,speednet-atn.brsserver.com.br
+DOMAIN,speednet-jutaitelecom.brsserver.com.br
 DOMAIN,speednet.brsserver.com.br
 DOMAIN,speednetbc.brsserver.com.br
 DOMAIN,speednld.phoenixnap.com
