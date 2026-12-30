@@ -2,7 +2,7 @@
 # AUTHOR: rebuilt from original sources (source-checked)
 # REPO: https://github.com/Soulleslie/surge-rules/blob/main/safety/providers.json
 # SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
-# DOMAIN: 3508
+# DOMAIN: 3509
 # DOMAIN-KEYWORD: 1
 # DOMAIN-SUFFIX: 417
 # USER-AGENT: 1
@@ -2558,6 +2558,7 @@ DOMAIN,speedtest.xcdtelecom.com
 DOMAIN,speedtest.xcelx.net
 DOMAIN,speedtest.xipnet.com
 DOMAIN,speedtest.xirgo.ca
+DOMAIN,speedtest.xn--netcastrotelecomunicao-x4b9g.com.br
 DOMAIN,speedtest.xprimehost.com
 DOMAIN,speedtest.xsnews.nl
 DOMAIN,speedtest.xstreamservices.com
