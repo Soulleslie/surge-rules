@@ -1,0 +1,35 @@
+{
+  "reviewed_at": "2026-12-30",
+  "baseline_commit": "1b350d9",
+  "summary": "Rabbit-Spec China 一次新增 472 条，其中包含海外 AI 服务 lovart.ai；进入 China 会使其直连，并从 GlobalAI 移除。用户决定从 China 隔离，其余变化照常同步。",
+  "authorization": "user decision in session on 2026-12-30",
+  "decisions": [
+    {
+      "list": "China",
+      "rule": "DOMAIN-SUFFIX,lovart.ai",
+      "decision": "quarantined",
+      "reason": "海外 AI 设计服务，v2fly 归入 category-ai-!cn，Loyalsoldier gfw 收录；继续由 GlobalAI 处理",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/China.list",
+            "sha256": "da06067e416bfb5d5e12180e0d0f9c19119776ce70c8261dfea7ed1511e221ab",
+            "line": 60098
+          }
+        ],
+        "against": [
+          {
+            "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/category-ai-!cn",
+            "sha256": "8a0140e5ad4de83f726105c99637e63db777b17362fe582a21597c07948bc54c",
+            "line": 95
+          },
+          {
+            "url": "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/gfw.txt",
+            "sha256": "47169d3daf62da1f4523d0ae1ad24245849915a461d9780c090ac83eadc9223e",
+            "line": 2416
+          }
+        ]
+      }
+    }
+  ]
+}
