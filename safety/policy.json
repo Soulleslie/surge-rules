@@ -207,8 +207,8 @@
     },
     "GlobalAI": {
       "path": "safety/approved/GlobalAI.list",
-      "sha256": "d33cff9f334f8dd787657ae64e0988bb951fe40b4e769c6e70f5d3aad44e5a66",
-      "count": 540,
+      "sha256": "e508f00eca94153bceff22566e794d8895ac8838397af12f2afb9d92d0a6768b",
+      "count": 545,
       "excluded": {
         "path": "safety/quarantine/GlobalAI.list",
         "sha256": "15f23bcf08162f3697829b28f8aa17d70a09687fe13617fb05d0984bf02da26a",
@@ -465,6 +465,12 @@
       "sha256": "4557d4bb8b39733f94faa055099689d2ce25ccab373bbf26a6039722affc5da1",
       "approved": 0,
       "quarantined": 1
+    },
+    {
+      "path": "safety/reviews/2026-12-30-d-id-s3.json",
+      "sha256": "427d61baf1f4a16b78d5ae7150b5d74eb32c1e0946281913d6fe5727a7ce3ccb",
+      "approved": 5,
+      "quarantined": 0
     }
   ]
 }
