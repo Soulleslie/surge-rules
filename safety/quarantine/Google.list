@@ -2,6 +2,7 @@ DOMAIN,redirector.c.youtubeeducation.com
 DOMAIN-KEYWORD,googleads
 DOMAIN-SUFFIX,ads.gmodules.com
 DOMAIN-SUFFIX,ads.google.cn
+DOMAIN-SUFFIX,adsbygoogle.com
 DOMAIN-SUFFIX,adsense.google.cn
 DOMAIN-SUFFIX,adservice.google.cn
 DOMAIN-SUFFIX,afs.googlesyndication.com

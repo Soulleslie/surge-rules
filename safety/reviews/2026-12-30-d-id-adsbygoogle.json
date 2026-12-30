@@ -1,0 +1,103 @@
+{
+  "reviewed_at": "2026-12-30",
+  "baseline_commit": "c6f09d6",
+  "summary": "GlobalAI 5 条 S3 存储地址因与 GlobalMedia 重叠被暂扣，用户批准；Google 的广告域名 adsbygoogle.com 用户决定隔离。",
+  "authorization": "user decision in session on 2026-12-30",
+  "decisions": [
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,arpeggi-prod-public.s3.us-west-2.amazonaws.com",
+      "decision": "user-approved",
+      "reason": "Arpeggi（AI 音乐）的 S3 存储地址，精确域名",
+      "held_reason": "已被其他列表覆盖：GlobalMedia",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "45de0a844048ee5a537ba8f43bfb4fd603a6ca680a1edf6a215b92a2faf50e4c",
+            "line": 750
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,d-id-animations-prod.s3.us-west-2.amazonaws.com",
+      "decision": "user-approved",
+      "reason": "D-ID（AI 数字人视频）的 S3 存储地址，精确域名",
+      "held_reason": "已被其他列表覆盖：GlobalMedia",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "45de0a844048ee5a537ba8f43bfb4fd603a6ca680a1edf6a215b92a2faf50e4c",
+            "line": 403
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,d-id-clips-prod.s3.us-west-2.amazonaws.com",
+      "decision": "user-approved",
+      "reason": "D-ID（AI 数字人视频）的 S3 存储地址，精确域名",
+      "held_reason": "已被其他列表覆盖：GlobalMedia",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "45de0a844048ee5a537ba8f43bfb4fd603a6ca680a1edf6a215b92a2faf50e4c",
+            "line": 404
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,d-id-public-bucket.s3.us-west-2.amazonaws.com",
+      "decision": "user-approved",
+      "reason": "D-ID（AI 数字人视频）的 S3 存储地址，精确域名",
+      "held_reason": "已被其他列表覆盖：GlobalMedia",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "45de0a844048ee5a537ba8f43bfb4fd603a6ca680a1edf6a215b92a2faf50e4c",
+            "line": 405
+          }
+        ]
+      }
+    },
+    {
+      "list": "GlobalAI",
+      "rule": "DOMAIN,d-id-talks-prod.s3.us-west-2.amazonaws.com",
+      "decision": "user-approved",
+      "reason": "D-ID（AI 数字人视频）的 S3 存储地址，精确域名",
+      "held_reason": "已被其他列表覆盖：GlobalMedia",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/refs/heads/main/rules/surge/all.list",
+            "sha256": "45de0a844048ee5a537ba8f43bfb4fd603a6ca680a1edf6a215b92a2faf50e4c",
+            "line": 406
+          }
+        ]
+      }
+    },
+    {
+      "list": "Google",
+      "rule": "DOMAIN-SUFFIX,adsbygoogle.com",
+      "decision": "quarantined",
+      "reason": "广告域名（v2fly 标注 @ads），沿用 2026-12-21 隔离 google-ads 规则的标准",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/google",
+            "sha256": "34e0fdba737d898e18378362665ed87f7691500a09b8f4977d1563546c7df2bc",
+            "line": 543
+          }
+        ]
+      }
+    }
+  ]
+}
