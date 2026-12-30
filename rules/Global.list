@@ -2,7 +2,7 @@
 # AUTHOR: rebuilt from original sources (source-checked)
 # REPO: https://github.com/Soulleslie/surge-rules/blob/main/safety/providers.json
 # SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
-# DOMAIN: 3309
+# DOMAIN: 3310
 # DOMAIN-KEYWORD: 53
 # DOMAIN-SUFFIX: 29032
 # IP-CIDR: 65
@@ -3222,6 +3222,7 @@ DOMAIN,wac-cdn.atlassian.com
 DOMAIN,waitlisted.co
 DOMAIN,wall-ui-cdn.p.aws.economist.com
 DOMAIN,wandi-6402.kxcdn.com
+DOMAIN,watch.tableplus.com
 DOMAIN,wcpstatic.microsoft.com
 DOMAIN,wctour-images.worldchess.com
 DOMAIN,weather.istatmenus.app
