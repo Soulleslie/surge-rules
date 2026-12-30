@@ -4,7 +4,7 @@
 # SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
 # DOMAIN: 255
 # DOMAIN-KEYWORD: 6
-# DOMAIN-SUFFIX: 955
+# DOMAIN-SUFFIX: 956
 # IP-CIDR: 2
 # PROCESS-NAME: 5
 
@@ -285,6 +285,7 @@ DOMAIN-SUFFIX,admeld.com
 DOMAIN-SUFFIX,admob-cn.com
 DOMAIN-SUFFIX,admob.com
 DOMAIN-SUFFIX,ads.google.com
+DOMAIN-SUFFIX,adsbygoogle.com
 DOMAIN-SUFFIX,adscaspion.appspot.com
 DOMAIN-SUFFIX,adsense.com
 DOMAIN-SUFFIX,adsensecustomsearchads.com
