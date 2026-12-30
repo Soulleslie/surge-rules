@@ -4,7 +4,7 @@
 # SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
 # DOMAIN: 3309
 # DOMAIN-KEYWORD: 53
-# DOMAIN-SUFFIX: 29030
+# DOMAIN-SUFFIX: 29032
 # IP-CIDR: 65
 # IP-CIDR6: 3
 # PROCESS-NAME: 8
@@ -5130,6 +5130,7 @@ DOMAIN-SUFFIX,amazonianblog.com
 DOMAIN-SUFFIX,amazonimages.com
 DOMAIN-SUFFIX,amazonlaunchpad.com
 DOMAIN-SUFFIX,amazonliterarypartnership.com
+DOMAIN-SUFFIX,amazonlumberyard.wang
 DOMAIN-SUFFIX,amazonpay.com
 DOMAIN-SUFFIX,amazonpay.in
 DOMAIN-SUFFIX,amazonsdi.com
@@ -29839,6 +29840,7 @@ DOMAIN-SUFFIX,vmwservices.com
 DOMAIN-SUFFIX,vmwxw.com
 DOMAIN-SUFFIX,vn
 DOMAIN-SUFFIX,vnanchoi.ca
+DOMAIN-SUFFIX,vneshtbank.ru
 DOMAIN-SUFFIX,vnet.link
 DOMAIN-SUFFIX,vnware.net
 DOMAIN-SUFFIX,voa.mobi

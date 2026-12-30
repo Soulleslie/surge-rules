@@ -10,8 +10,8 @@
       "count": 10374,
       "excluded": {
         "path": "safety/quarantine/China.list",
-        "sha256": "a9abb99e5c052048e4072e053ebec4c1e274c52213d8e4fc18c8d234f537f2b4",
-        "count": 1
+        "sha256": "b1c69215099b94a6aa8c4e538947b12575da1fee3f6b92f7e419fcf1d2862593",
+        "count": 2
       },
       "trusted_upstream": {
         "url": "https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/China.list",
@@ -459,6 +459,12 @@
       "sha256": "14e87dc4f6f991f74784eb38704f9b7df562497fc0c1ce45e2dcd5b48c53d269",
       "approved": 7,
       "quarantined": 0
+    },
+    {
+      "path": "safety/reviews/2026-12-30-china-lovart.json",
+      "sha256": "4557d4bb8b39733f94faa055099689d2ce25ccab373bbf26a6039722affc5da1",
+      "approved": 0,
+      "quarantined": 1
     }
   ]
 }

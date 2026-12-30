@@ -2,9 +2,9 @@
 # AUTHOR: rebuilt from original sources (source-checked)
 # REPO: https://github.com/Soulleslie/surge-rules/blob/main/safety/providers.json
 # SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
-# DOMAIN: 169
+# DOMAIN: 168
 # DOMAIN-KEYWORD: 9
-# DOMAIN-SUFFIX: 373
+# DOMAIN-SUFFIX: 372
 # IP-ASN: 3
 # IP-CIDR: 2
 # IP-CIDR6: 2
@@ -169,7 +169,6 @@ DOMAIN,tempfile.aiquickdraw.com
 DOMAIN,tempfile.redpandaai.co
 DOMAIN,texttospeech.googleapis.com
 DOMAIN,texttospeech.mtls.googleapis.com
-DOMAIN,token-plan.maas.qianwenaiapi.com
 DOMAIN,token-plan.maas.qwencloudapi.com
 DOMAIN,txcdn.peiyinapp.com
 DOMAIN,us-central1-speechifymobile.cloudfunctions.net
@@ -299,7 +298,6 @@ DOMAIN-SUFFIX,dify.ai
 DOMAIN-SUFFIX,dola.com
 DOMAIN-SUFFIX,domoai.app
 DOMAIN-SUFFIX,domoai.com
-DOMAIN-SUFFIX,doubao.link
 DOMAIN-SUFFIX,dreamgen.com
 DOMAIN-SUFFIX,dreamina.capcut.com
 DOMAIN-SUFFIX,dubverse.ai
