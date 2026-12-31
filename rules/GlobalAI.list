@@ -4,7 +4,7 @@
 # SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
 # DOMAIN: 174
 # DOMAIN-KEYWORD: 9
-# DOMAIN-SUFFIX: 395
+# DOMAIN-SUFFIX: 396
 # IP-ASN: 3
 # IP-CIDR: 2
 # IP-CIDR6: 2
@@ -556,6 +556,7 @@ DOMAIN-SUFFIX,together.xyz
 DOMAIN-SUFFIX,topview.ai
 DOMAIN-SUFFIX,topviewai.app
 DOMAIN-SUFFIX,trae.ai
+DOMAIN-SUFFIX,traecdn.ai
 DOMAIN-SUFFIX,treblo.com
 DOMAIN-SUFFIX,tripo3d.ai
 DOMAIN-SUFFIX,tron-sg.bytelemon.com
