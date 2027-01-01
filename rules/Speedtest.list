@@ -2,7 +2,7 @@
 # AUTHOR: rebuilt from original sources (source-checked)
 # REPO: https://github.com/Soulleslie/surge-rules/blob/main/safety/providers.json
 # SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
-# DOMAIN: 3509
+# DOMAIN: 3512
 # DOMAIN-KEYWORD: 1
 # DOMAIN-SUFFIX: 417
 # USER-AGENT: 1
@@ -524,6 +524,7 @@ DOMAIN,ookla.hk2.as6453.net
 DOMAIN,ookla.idnet.net
 DOMAIN,ookla.intracex.de
 DOMAIN,ookla.jgainterlinktelecom.com.br
+DOMAIN,ookla.kalafunga.net
 DOMAIN,ookla.kernwifi.com.au
 DOMAIN,ookla.kues-data.de
 DOMAIN,ookla.la.ca.sharktech.net
@@ -1569,6 +1570,7 @@ DOMAIN,speedtest.citynet.at
 DOMAIN,speedtest.citytelecom.ru
 DOMAIN,speedtest.cj2.nl
 DOMAIN,speedtest.clarkson.edu
+DOMAIN,speedtest.clickinformatica.net
 DOMAIN,speedtest.clicknconnect.co.in
 DOMAIN,speedtest.cloudinet.com.br
 DOMAIN,speedtest.cloudwifi.ca
@@ -2930,6 +2932,7 @@ DOMAIN,speedtestrr.vtal.net.br
 DOMAIN,speedtests.ord.your.org
 DOMAIN,speedtestsaha1.airtel.in
 DOMAIN,speedtestsantarem.zumtelecom.com.br
+DOMAIN,speedtestserver.nntitalia.it
 DOMAIN,speedtestsgc.csmtelecom.net.br
 DOMAIN,speedtestsgp.fpt.vn
 DOMAIN,speedtestshriganganagar.777network.net
