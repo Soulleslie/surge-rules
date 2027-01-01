@@ -4,7 +4,7 @@
 # SAFETY: reviewed allowlist plus source-backed DOMAIN/DOMAIN-SUFFIX; other new rules require review
 # DOMAIN: 3310
 # DOMAIN-KEYWORD: 53
-# DOMAIN-SUFFIX: 29036
+# DOMAIN-SUFFIX: 29037
 # IP-CIDR: 65
 # IP-CIDR6: 3
 # PROCESS-NAME: 8
@@ -28455,6 +28455,7 @@ DOMAIN-SUFFIX,tsuradou.noonvob.com
 DOMAIN-SUFFIX,tsyum.com
 DOMAIN-SUFFIX,tt
 DOMAIN-SUFFIX,tt-rss.org
+DOMAIN-SUFFIX,tt.ru
 DOMAIN-SUFFIX,tt1069.com
 DOMAIN-SUFFIX,ttcache.com
 DOMAIN-SUFFIX,ttcdn-us.com
