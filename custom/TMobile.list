@@ -4,3 +4,6 @@ DOMAIN-SUFFIX,t-mobile.com
 DOMAIN-SUFFIX,tmobile.com
 DOMAIN-SUFFIX,metrobyt-mobile.com
 DOMAIN-SUFFIX,mintmobile.com
+# 第三方托管的 T-Mobile 专用域名（只匹配这两个主机）
+DOMAIN,tmo-assets.fs.liveperson.com
+DOMAIN,tmobilees.mpeasylink.com
