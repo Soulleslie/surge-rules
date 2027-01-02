@@ -1,0 +1,144 @@
+{
+  "reviewed_at": "2027-01-02",
+  "baseline_commit": "0dcd460",
+  "summary": "Sukka apple_services 新增 4 条苹果推送（APNs）IPv6 网段，Apple 和 Global 同时暂扣。用户决定在 Apple 批准、在 Global 隔离。",
+  "authorization": "user decision in session on 2027-01-02",
+  "decisions": [
+    {
+      "list": "Apple",
+      "rule": "IP-CIDR6,2403:300:a42::/48,no-resolve",
+      "decision": "user-approved",
+      "reason": "苹果推送通知（APNs）的 IPv6 网段，与苹果官方文档一致；已被列表中的 /32 网段覆盖，分流不变",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/apple_services.conf",
+            "sha256": "9ff472834c727716cb4903d2fa30370e7a0f14bb1d40c84c4ce5438e38c6fd12",
+            "line": 38
+          }
+        ],
+        "official": "https://support.apple.com/en-us/102266"
+      }
+    },
+    {
+      "list": "Apple",
+      "rule": "IP-CIDR6,2403:300:a51::/48,no-resolve",
+      "decision": "user-approved",
+      "reason": "苹果推送通知（APNs）的 IPv6 网段，与苹果官方文档一致；已被列表中的 /32 网段覆盖，分流不变",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/apple_services.conf",
+            "sha256": "9ff472834c727716cb4903d2fa30370e7a0f14bb1d40c84c4ce5438e38c6fd12",
+            "line": 39
+          }
+        ],
+        "official": "https://support.apple.com/en-us/102266"
+      }
+    },
+    {
+      "list": "Apple",
+      "rule": "IP-CIDR6,2620:149:a44::/48,no-resolve",
+      "decision": "user-approved",
+      "reason": "苹果推送通知（APNs）的 IPv6 网段，与苹果官方文档一致；已被列表中的 /32 网段覆盖，分流不变",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/apple_services.conf",
+            "sha256": "9ff472834c727716cb4903d2fa30370e7a0f14bb1d40c84c4ce5438e38c6fd12",
+            "line": 40
+          }
+        ],
+        "official": "https://support.apple.com/en-us/102266"
+      }
+    },
+    {
+      "list": "Apple",
+      "rule": "IP-CIDR6,2a01:b740:a42::/48,no-resolve",
+      "decision": "user-approved",
+      "reason": "苹果推送通知（APNs）的 IPv6 网段，与苹果官方文档一致；已被列表中的 /32 网段覆盖，分流不变",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/apple_services.conf",
+            "sha256": "9ff472834c727716cb4903d2fa30370e7a0f14bb1d40c84c4ce5438e38c6fd12",
+            "line": 41
+          }
+        ],
+        "official": "https://support.apple.com/en-us/102266"
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "IP-CIDR6,2403:300:a42::/48,no-resolve",
+      "decision": "quarantined",
+      "reason": "苹果推送通知（APNs）的 IPv6 网段，由 Apple 列表处理；进入 Global 可能使推送走代理，与此前隔离 17.0.0.0/8 一致",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/apple_services.conf",
+            "sha256": "9ff472834c727716cb4903d2fa30370e7a0f14bb1d40c84c4ce5438e38c6fd12",
+            "line": 38
+          }
+        ],
+        "official": "https://support.apple.com/en-us/102266"
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "IP-CIDR6,2403:300:a51::/48,no-resolve",
+      "decision": "quarantined",
+      "reason": "苹果推送通知（APNs）的 IPv6 网段，由 Apple 列表处理；进入 Global 可能使推送走代理，与此前隔离 17.0.0.0/8 一致",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/apple_services.conf",
+            "sha256": "9ff472834c727716cb4903d2fa30370e7a0f14bb1d40c84c4ce5438e38c6fd12",
+            "line": 39
+          }
+        ],
+        "official": "https://support.apple.com/en-us/102266"
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "IP-CIDR6,2620:149:a44::/48,no-resolve",
+      "decision": "quarantined",
+      "reason": "苹果推送通知（APNs）的 IPv6 网段，由 Apple 列表处理；进入 Global 可能使推送走代理，与此前隔离 17.0.0.0/8 一致",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/apple_services.conf",
+            "sha256": "9ff472834c727716cb4903d2fa30370e7a0f14bb1d40c84c4ce5438e38c6fd12",
+            "line": 40
+          }
+        ],
+        "official": "https://support.apple.com/en-us/102266"
+      }
+    },
+    {
+      "list": "Global",
+      "rule": "IP-CIDR6,2a01:b740:a42::/48,no-resolve",
+      "decision": "quarantined",
+      "reason": "苹果推送通知（APNs）的 IPv6 网段，由 Apple 列表处理；进入 Global 可能使推送走代理，与此前隔离 17.0.0.0/8 一致",
+      "held_reason": "类型需人工审核",
+      "evidence": {
+        "sources": [
+          {
+            "url": "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/List/non_ip/apple_services.conf",
+            "sha256": "9ff472834c727716cb4903d2fa30370e7a0f14bb1d40c84c4ce5438e38c6fd12",
+            "line": 41
+          }
+        ],
+        "official": "https://support.apple.com/en-us/102266"
+      }
+    }
+  ]
+}
