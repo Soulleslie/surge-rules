@@ -1,7 +1,7 @@
 # NAME: China
 # AUTHOR: trusted upstream (structure-checked, not per-rule reviewed)
 # REPO: https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/China.list
-# UPDATED: 2027-01-01 08:59:53
+# UPDATED: 2027-01-02 08:57:18
 # SAFETY: domain types only; count bounds; never-direct guard; known exclusions removed
 # DOMAIN: 46
 # DOMAIN-KEYWORD: 1
