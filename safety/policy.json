@@ -42,8 +42,8 @@
     },
     "Apple": {
       "path": "safety/approved/Apple.list",
-      "sha256": "f16a13c8a2a64c093a0298a54a78448ff7b3897b7b8147ab8a1011c6936afcc5",
-      "count": 2086
+      "sha256": "0bcc7a31f705ea39ec0307f9dbecd6dc11df4a8e460a6968da33adff539d68d4",
+      "count": 2090
     },
     "SteamCN": {
       "path": "safety/approved/SteamCN.list",
@@ -201,8 +201,8 @@
       "count": 24611,
       "excluded": {
         "path": "safety/quarantine/Global.list",
-        "sha256": "f73b7065840401d764545205a0b98a9329dd76a2150635a845024aeec32926e9",
-        "count": 61
+        "sha256": "c6d8228c7767ff4d0d6ff4316a9f041b1b42190cb730f838003b1d7d558b1803",
+        "count": 65
       }
     },
     "GlobalAI": {
@@ -471,6 +471,12 @@
       "sha256": "427d61baf1f4a16b78d5ae7150b5d74eb32c1e0946281913d6fe5727a7ce3ccb",
       "approved": 5,
       "quarantined": 0
+    },
+    {
+      "path": "safety/reviews/2027-01-02-apple-apns-ipv6.json",
+      "sha256": "9e6657765b2eee88a6a7687c8171617afb5e09b61af668899960b3397136b609",
+      "approved": 4,
+      "quarantined": 4
     }
   ]
 }
